@@ -1029,7 +1029,25 @@ def c_31_dez():
     place(c, pill(F("کدوم رو هنوز انجام ندادی؟", "Black", 800, 58, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Political asylum? (Siasi) =======================
+def c_siasi():
+    c = background([(330, 900, 360, BLUE, 75), (760, 900, 320, (150, 160, 175), 45), (860, 420, 260, GOLD, 45), (540, 1480, 340, RED, 40)])
+    frame(c, "اقامت سیاسی؟", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("اقامتت سیاسیه؟", "Black", 960, 150, WHITE), 540, y) - 6
+    y = place(c, F("مطمئنی؟", "Black", 960, 140, GOLD), 540, y, sh=True) + 40
+    py = y
+    place(c, passport(260, "REISEAUSWEIS", col=(30, 86, 200), spine=(20, 62, 156), top=("REISEAUSWEIS", "1951")), 700, py + 20, sh=True, rot=-8)
+    place(c, passport(260, "REISEAUSWEIS", col=(124, 132, 146), spine=(96, 104, 118), top=("REISEAUSWEIS", "FÜR AUSLÄNDER")), 380, py + 40, sh=True, rot=7)
+    place(c, circle_badge(150, WHITE, emoji("❓", 96), ring=GOLD), 540, py + 150, sh=True)
+    y = py + 40 + int(260 * 1.38) + 70
+    y = place(c, pill(F("خیلیا اشتباه می‌کنن!", "Black", 860, 84, WHITE, pad=4), RED, 50, 18), 540, y, sh=True, rot=-2) + 34
+    y = place(c, pill(hstack([emoji("💬", 60), F("روی کارت تو چی نوشته؟", "Black", 760, 60, INK, pad=4)], 18), GOLD, 44, 16), 540, y, sh=True, rot=1) + 40
+    place(c, F("Art. 16a GG · §§ 3, 4 AsylG · §§ 25, 26 AufenthG", "SemiBold", 960, 34, SOFT, latin=True), 540, y)
+    return c
+
 JOBS = {
+    "Wegweiser-Siasi": c_siasi,
     "Wegweiser-31-Dezember": c_31_dez,
     "Wegweiser-App-Promo": c_app_promo_rechner,
     "Wegweiser-Wohngeld": c_wohngeld,
