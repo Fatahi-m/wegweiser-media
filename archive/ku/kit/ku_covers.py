@@ -643,6 +643,34 @@ JOBS.update({
     "Kurdi-BAMF-Heimatreise": c_heimatreise,
 })
 
+# ======================= Business-Eintrag (Wegweiser News web app) =======================
+def c_business_eintrag():
+    c = background(); frame(c, "ناساندنی بە خۆڕایی")
+    y = 295
+    y = place(c, F("بیزنسی خۆت هەیە", "Black", 960, 112, INK), 540, y) - 8
+    y = place(c, F("یان ئیڤێنت ڕێکدەخەیت؟", "Black", 980, 92, GREEN), 540, y) + 40
+    iy = y + 140
+    place(c, circle_badge(150, WHITE, emoji("🏪", 90), ring=GOLD), 870, iy + 30, sh=True, anchor="mid")
+    place(c, circle_badge(150, WHITE, emoji("🎉", 90), ring=GOLD), 210, iy + 30, sh=True, anchor="mid")
+    place(c, circle_badge(270, GOLD, emoji("📱", 170), ring=WHITE), 540, iy, sh=True, anchor="mid")
+    y = iy + 165
+    cw, chh = 880, 230
+    card = Image.new("RGBA", (cw, chh), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, cw - 1, chh - 1), 44, fill=WHITE)
+    d.rounded_rectangle((44, 28, cw - 44, 40), 6, fill=RED)
+    t = T("Wegweiser News", la("Black", 96), INK, pad=0)
+    card.alpha_composite(t, ((cw - t.width) // 2, 66))
+    sb = F("لە وێب ئەپلیکەیشنەکە بیناسێنە", "Bold", cw - 120, 44, MUTED, pad=0)
+    card.alpha_composite(sb, ((cw - sb.width) // 2, 66 + t.height + 16))
+    y = place(c, card, 540, y, sh=True, rot=-2) + 40
+    y = place(c, F("بە خۆڕایی", "Black", 900, 150, RED), 540, y - 10, sh=True) + 10
+    place(c, pill(F("تەنها بۆ ٥٠ ی یەکەم!", "Black", 820, 68, WHITE, pad=4), GREEN, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
+JOBS.update({
+    "Kurdi-Business-Eintrag": c_business_eintrag,
+})
+
 if __name__ == "__main__":
     only = sys.argv[1:]
     for n, f in JOBS.items():
