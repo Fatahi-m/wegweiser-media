@@ -16,7 +16,7 @@ T={'fa':('','logo-fa.png','FARSI','پول جاب‌سنتر <span class="g">۲۰
 for L,(cls,logo,nm,l1,num,unit,until,bar) in T.items():
     html=head+css+f'''</style></head><body class="{cls}"><div id="st"><div id="bg"></div><div id="rays" style="transform:rotate(8deg)"></div><div id="glow"></div><div id="floor"></div><div id="stars"></div>
 <div id="nb" style="top:44px"><img src="{logo}" style="width:120px;height:120px"><div class="t" style="font-size:48px">WEGWEISER<span>{nm}</span></div></div>
-<div class="hl" style="top:300px;font-size:110px;line-height:1.25">{l1}</div>
+<div class="hl" style="top:300px;font-size:{110 if L=='fa' else 90}px;line-height:1.25">{l1}</div>
 <div class="money"><span class="g">{num}</span><small>{unit}</small></div><div class="lock">🔒</div>
 <div class="until">{until}</div>
 <div class="bar">{bar}</div>

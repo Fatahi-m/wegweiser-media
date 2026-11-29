@@ -30,6 +30,17 @@ T={'fa':dict(
   h9=['با','<span class="g">۵۶۳','یورو</span>','میشه','زندگی','کرد؟'], b9s='نظرت رو بنویس', b9='توی کامنت 👇', f9='فالو یادت نره ♥',
   q='Quelle: Bundestag 27.11.2026 · Haushaltsbegleitgesetz 2027'),
 }
+T['ku']=dict(
+  h1=['پارەی','<span class="lt">Jobcenter</span>','<span class="g">٢٠٢٧</span>'], b1='٥٦٣', u1='یۆرۆ', w1='تا هاوینی ٢٠٢٨ زیاد ناکرێت', c1='Bundestag · 27.11.2026',
+  h2=['هەموو','بابەتەکان','<span class="g">بە تەواوی</span>'], s2='لە پەیج و ماڵپەڕەکەمان',
+  g3='Grundsicherungsgeld', d3='Regelsatz · بۆ کەسێکی تەنها', b3='٥٦٣', r3=[('30.06.2028','بێ گۆڕان'),('01.07.','گۆڕینی داهاتوو: مانگی ٧، نەک مانگی ١')],
+  g4='Kinderzuschlag', d4='یارمەتیی زیادەی منداڵ', b4='٢٩٧', s4='بۆ هەر منداڵێک مانگانە', r4=('✓','کەم ناکرێتەوە'),
+  g5='AsylbLG', d5='Asylbewerberleistungsgesetz', r5=[('−25 €','منداڵان: لە جانیوەری ٢٠٢٧ تەواو دەبێت'),('31.05.2027','لانی زۆر، بۆ دۆسیە پەسەندکراوەکان')],
+  g6='Wohngeld', d6='یارمەتیی کرێی خانوو', r6=[('✓','کەمکردنەوە نییە'),('✗','زیادکردنی جانیوەریش نییە')], w6='⚠️ تەنها ڕێککەوتنی حکوومەت، هێشتا یاسا نییە',
+  g7='Bundesrat', d7='یاسای Regelsatz', w7='⚠️ هێشتا پەسەندی کۆتایی نەکراوە', s7='هەواڵی نوێ هات، لێرە پێت دەڵێین',
+  h8=['حاسیبەی','<span class="g">بێبەرامبەر</span>'], s8='یارمەتیی کرێ و منداڵ', t8='لینک لە بایۆدایە 👆',
+  h9=['بە','<span class="g">٥٦٣','یۆرۆ</span>','دەژیت؟'], b9s='بیرۆکەت بنووسە', b9='لە کۆمێنت 👇', f9='فۆڵۆ لە بیر نەکەیت ♥',
+  q='Quelle: Bundestag 27.11.2026 · Haushaltsbegleitgesetz 2027')
 def W(ws): return ' '.join(f'<span class="w">{w}</span>' for w in ws)
 def page(lang,tt,TM):
     c=BASE[lang]; t=T[lang]; dg=lambda n:c['d'][n]; S=[]
@@ -40,13 +51,13 @@ def page(lang,tt,TM):
             o+=f' <div class="row" style="top:{top+i*165}px" data-t="{ts[i]}" data-a="rise"><span class="k {cls}">{k}</span><span class="tx">{tx}</span></div>\n'
         return o
     S.append(f'''<div class="sc" id="s1">
- <div class="hl" style="top:360px;font-size:104px">{W(t['h1'])}</div>
+ <div class="hl" style="top:360px;font-size:{TM.get('h1f',104)}px">{W(t['h1'])}</div>
  <div class="big2" style="top:560px" data-t="1.2" data-a="pop"><span class="g">{t['b1']}</span><span class="u">{t['u1']}</span></div>
  <div class="warn" style="top:830px" data-t="{TM['s1w']}" data-a="pop">{t['w1']}</div>
  <div class="src" style="top:1010px" data-t="{TM['s1w']+0.8:.1f}" data-a="pop">{t['c1']}</div>
 </div>''')
     S.append(f'''<div class="sc" id="s2">
- <div class="hl" style="top:400px;font-size:84px">{W(t['h2'])}</div>
+ <div class="hl" style="top:400px;font-size:{TM.get('h2f',84)}px">{W(t['h2'])}</div>
  <div class="de" style="top:640px;direction:rtl;font:700 56px V" data-t="0.8" data-a="pop">{t['s2']}</div>
  <div class="ar adr" style="top:780px" data-t="1.4" data-a="rise"><i>WEB</i>{c['url']}</div>
  <div class="ar adr" style="top:930px" data-t="2.0" data-a="rise"><i>IG</i>{c['ig']}</div>
