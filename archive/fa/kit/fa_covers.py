@@ -1046,7 +1046,51 @@ def c_siasi():
     place(c, F("Art. 16a GG · §§ 3, 4 AsylG · §§ 25, 26 AufenthG", "SemiBold", 960, 34, SOFT, latin=True), 540, y)
     return c
 
+# ======================= 5 Briefe – yellow envelope (Mahnbescheid) & co =======================
+def yellow_envelope(w):
+    h = int(w * 0.62); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k
+    d.rounded_rectangle((0, 0, W2 - 1, H2 - 1), 26 * k, fill=(250, 208, 46))
+    d.polygon([(8 * k, 8 * k), (W2 - 8 * k, 8 * k), (W2 // 2, int(H2 * 0.5))], fill=(232, 186, 22))
+    t = T("Förmliche Zustellung", la("Bold", int(H2 * 0.075)), (120, 90, 10), pad=0)
+    s.alpha_composite(t, (int(W2 * 0.07), int(H2 * 0.56)))
+    lw, lh = int(W2 * 0.62), int(H2 * 0.26); lx, ly = int(W2 * 0.07), int(H2 * 0.68)
+    d.rounded_rectangle((lx, ly, lx + lw, ly + lh), 12 * k, fill=(253, 250, 238))
+    a = T("Amtsgericht", la("Black", int(lh * 0.36)), INK, pad=0); s.alpha_composite(a, (lx + 18 * k, ly + int(lh * 0.1)))
+    m = T("Mahnbescheid", la("Black", int(lh * 0.32)), RED, pad=0); s.alpha_composite(m, (lx + 18 * k, ly + int(lh * 0.55)))
+    return s.resize((w, h), Image.LANCZOS)
+
+def c_5_briefe():
+    c = background([(540, 820, 430, GOLD, 55), (860, 1380, 320, RED, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "نامه‌های مهم", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("پاکت زرد اومده؟", "Black", 960, 110, WHITE), 540, y) - 6
+    y = place(c, F("همون روز بازش کن!", "Black", 980, 116, GOLD), 540, y, sh=True) + 40
+    iy = y
+    place(c, yellow_envelope(500), 540, iy, sh=True, rot=-4)
+    place(c, circle_badge(190, RED, F("۲ هفته", "Black", 150, 50, WHITE, pad=2), ring=WHITE), 870, iy + 130, sh=True, anchor="mid")
+    place(c, circle_badge(140, WHITE, emoji("⏰", 84), ring=GOLD), 200, iy + 100, sh=True, anchor="mid")
+    y = iy + 350
+    rows = [("۱", "پاکت زرد دادگاه", "Mahnbescheid"), ("۲", "تصمیم رسمی", "Bescheid"),
+            ("۳", "قبل از تصمیم، حرف تو", "Anhörung"), ("۴", "نامه با مهلت", "Ausländerbehörde"),
+            ("۵", "واقعیه، کلاهبرداری نیست", "Rundfunkbeitrag")]
+    RW, RH = 920, 88
+    for i, (n, fa_t, de_t) in enumerate(rows):
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(62, GOLD, F(n, "Black", 48, 42, INK, pad=2))
+        it.alpha_composite(num, (RW - 28 - 62, (RH - 62) // 2))
+        txt = F(fa_t, "Black", 460, 42, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 62 - 16 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 32), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (28, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 14
+    y += 20
+    place(c, pill(F("کدوم از این نامه‌ها برات اومده؟", "Black", 860, 54, WHITE, pad=4), RED, 44, 16), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-5-Briefe": c_5_briefe,
     "Wegweiser-Siasi": c_siasi,
     "Wegweiser-31-Dezember": c_31_dez,
     "Wegweiser-App-Promo": c_app_promo_rechner,
