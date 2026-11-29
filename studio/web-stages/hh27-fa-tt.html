@@ -227,7 +227,7 @@ const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*M
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;}; const ST=[];
 for(let i=0;i<70;i++){ const e=document.createElement('i'); e.style.left=rnd()*1080+'px'; e.style.top=rnd()*1500+'px'; $('#stars').appendChild(e); ST.push({e,s:0.4+rnd()*1.1,ph:rnd()*6.28,sp:0.6+rnd()*1.6}); }
 const TT=document.body.classList.contains('tt');
-window.SC=[[0.0, 10.54], [10.54, 16.97], [16.97, 27.64], [27.64, 34.78], [34.78, 46.23], [46.23, 54.47], [54.47, 61.33], [61.33, 69.3], [69.3, 76.79]]; const N=SC.length;
+window.SC=[[0.0, 10.54], [10.54, 16.97], [16.97, 27.64], [27.64, 34.78], [34.78, 46.23], [46.23, 54.47], [54.47, 61.33], [61.33, 68.8], [68.8, 76.29]]; const N=SC.length;
 function words(root,t,start,step){ root.querySelectorAll('.w').forEach((w,k)=>{ const q=eo((t-start-k*step)/0.45); w.style.opacity=q; w.style.transform=`translateY(${(1-q)*40}px)`; w.style.filter=`blur(${(1-q)*14}px)`; }); }
 window.render=function(T0){
   $('#rays').style.transform=`rotate(${T0*2.2}deg)`; $('#floor').style.backgroundPosition=`0 ${(T0*40)%110}px`;
