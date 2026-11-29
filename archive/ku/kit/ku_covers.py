@@ -671,6 +671,33 @@ JOBS.update({
     "Kurdi-Business-Eintrag": c_business_eintrag,
 })
 
+# ======================= App promo – matches the video's hook (Wohngeld/Kinderzuschlag calculators) =======================
+def c_app_promo():
+    c = background(); frame(c, "بە خۆڕایی")
+    y = 290
+    y = place(c, F("دەتەوێت بزانیت", "Black", 960, 112, INK), 540, y) - 8
+    y = place(c, F("چەند Wohngeld وەردەگریت؟", "Black", 980, 100, GREEN), 540, y) + 50
+    iy = y + 125
+    place(c, circle_badge(150, WHITE, emoji("🏠", 88), ring=GOLD), 210, iy + 10, sh=True, anchor="mid")
+    place(c, circle_badge(150, WHITE, emoji("💶", 88), ring=GOLD), 870, iy + 10, sh=True, anchor="mid")
+    place(c, circle_badge(250, GOLD, emoji("📲", 155), ring=WHITE), 540, iy, sh=True, anchor="mid")
+    y = iy + 175
+    rows = [("🧮", "حیسابکەری Wohngeld", GREEN), ("👨‍👩‍👧", "حیسابکەری Kinderzuschlag", GOLD), ("⏳", "پارەکەت کەی دێت؟", RED)]
+    for i, (e, t, col) in enumerate(rows):
+        r = Image.new("RGBA", (860, 118), (0, 0, 0, 0)); d = ImageDraw.Draw(r)
+        d.rounded_rectangle((0, 0, 859, 117), 36, fill=WHITE, outline=col, width=5)
+        b = circle_badge(84, col, emoji(e, 48)); r.alpha_composite(b, (860 - 17 - 84, 17))
+        tx = F(t, "Black", 700, 56, INK); r.alpha_composite(tx, (860 - 17 - 84 - 26 - tx.width, (118 - tx.height) // 2))
+        y = place(c, r, 540, y, sh=True, rot=(-1 if i % 2 else 1)) + 14
+    y += 26
+    y = place(c, pill(F("هەمووی لە یەک شوێن، بە کوردی", "Black", 860, 62, WHITE, pad=4), RED, 46, 16), 540, y, sh=True, rot=-1) + 14
+    place(c, T("www.wegweiser-news.de", la("Black", 50), GREEN, pad=4), 540, y)
+    return c
+
+JOBS.update({
+    "Kurdi-App-Promo": c_app_promo,
+})
+
 if __name__ == "__main__":
     only = sys.argv[1:]
     for n, f in JOBS.items():
