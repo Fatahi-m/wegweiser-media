@@ -1089,7 +1089,36 @@ def c_5_briefe():
     place(c, pill(F("کدوم از این نامه‌ها برات اومده؟", "Black", 860, 54, WHITE, pad=4), RED, 44, 16), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= § 30 Ehegatte =======================
+def c_30_ehegatte():
+    c = background([(540, 900, 440, GREEN, 45), (860, 420, 300, GOLD, 50), (220, 1420, 320, RED, 45)])
+    frame(c, "اقامت همسر", handle="@wegweiser_farsi")
+    y = 300
+    rings = hstack([emoji("💍", 110)], 0)
+    y = place(c, rings, 540, y, sh=True) + 4
+    y = place(c, F("اقامتت به خاطر همسرته؟", "Black", 960, 100, WHITE), 540, y) + 2
+    y = place(c, F("اگه جدا بشی چی میشه؟", "Black", 960, 104, GOLD), 540, y, sh=True) + 26
+    card = rcard(560, "§ 30 AufenthG")
+    place(c, card, 540, y, sh=True, rot=-3)
+    y += int(560 * 0.63) + 60
+    RW, RH = 900, 112
+    rows = [("۱", "جدایی", "§ 31 AufenthG"), ("۲", "اقامت دائم", "§ 9 AufenthG"), ("۳", "پاس آلمانی", "§ 10 StAG")]
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(70, GOLD, F(n, "Black", 52, 46, INK, pad=2))
+        it.alpha_composite(num, (RW - 24 - 70, (RH - 70) // 2))
+        txt = F(fa_t, "Black", 440, 52, INK, pad=4)
+        it.alpha_composite(txt, (RW - 24 - 70 - 20 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 36), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 18
+    place(c, pill(F("چند ساله با پاراگراف ۳۰ اینجایی؟", "Black", 860, 52, WHITE, pad=4), RED, 40, 16), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-30-Ehegatte": c_30_ehegatte,
     "Wegweiser-5-Briefe": c_5_briefe,
     "Wegweiser-Siasi": c_siasi,
     "Wegweiser-31-Dezember": c_31_dez,
