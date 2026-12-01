@@ -1117,7 +1117,43 @@ def c_30_ehegatte():
     place(c, pill(F("چند ساله با پاراگراف ۳۰ اینجایی؟", "Black", 860, 52, WHITE, pad=4), RED, 40, 16), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Hinzuverdienst – Jobcenter Freibeträge =======================
+def c_hinzuverdienst():
+    c = background([(540, 820, 430, RED, 50), (860, 1380, 320, GOLD, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "کار کنار جاب‌سنتر", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("۲۰۰ یورو بیشتر کار کردی؟", "Black", 960, 100, WHITE), 540, y) - 6
+    y = place(c, F("فقط ۲۰ یورو مال توئه!", "Black", 980, 110, GOLD), 540, y, sh=True) + 36
+    iy = y
+    # 200 € struck through -> arrow -> 20 € coin
+    big = T("200 €", la("Black", 120), (214, 222, 238), pad=6)
+    bx = Image.new("RGBA", (big.width + 40, big.height + 20), (0, 0, 0, 0)); bx.alpha_composite(big, (20, 10))
+    ImageDraw.Draw(bx).line((10, bx.height * 0.72, bx.width - 10, bx.height * 0.32), fill=RED, width=16)
+    # RTL flow: 200 € on the right -> arrow pointing left -> 20 € coin on the left
+    place(c, bx, 770, iy + 40, sh=True, rot=-4)
+    place(c, arrow_down(80, 100, GOLD).rotate(-90, expand=True), 515, iy + 120, anchor="mid")
+    place(c, circle_badge(270, GOLD, T("20 €", la("Black", 90), INK, pad=2), ring=WHITE), 270, iy + 120, sh=True, anchor="mid")
+    y = iy + 300
+    y = place(c, F("سه پله‌ی حقوق کنار جاب‌سنتر", "Black", 900, 60, WHITE), 540, y) + 16
+    rows = [("۱", "کامل مال خودته", "0 – 100 €"), ("۲", "بیست درصد مال خودته", "100 – 520 €"),
+            ("۳", "سی درصد مال خودته", "520 – 1.000 €")]
+    RW, RH = 920, 112
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(66, GOLD, F(n, "Black", 50, 44, INK, pad=2))
+        it.alpha_composite(num, (RW - 28 - 66, (RH - 66) // 2))
+        txt = F(fa_t, "Black", 470, 46, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 66 - 18 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 36), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 20
+    y += 34
+    place(c, pill(F("تله‌ی جاب‌سنتر + ترفند قانونی", "Black", 860, 58, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Hinzuverdienst": c_hinzuverdienst,
     "Wegweiser-30-Ehegatte": c_30_ehegatte,
     "Wegweiser-5-Briefe": c_5_briefe,
     "Wegweiser-Siasi": c_siasi,
