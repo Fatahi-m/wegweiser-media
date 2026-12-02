@@ -1152,7 +1152,39 @@ def c_hinzuverdienst():
     place(c, pill(F("تله‌ی جاب‌سنتر + ترفند قانونی", "Black", 860, 58, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Minijob-Rechte =======================
+def check_badge(d_, col=GREEN):
+    k = 3; s = d_ * k; b = Image.new("RGBA", (s, s), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+    bd.ellipse((0, 0, s - 1, s - 1), fill=col)
+    bd.line([(s * 0.27, s * 0.52), (s * 0.44, s * 0.68), (s * 0.74, s * 0.34)], fill=WHITE, width=int(s * 0.11), joint="curve")
+    return b.resize((d_, d_), Image.LANCZOS)
+
+def c_minijob_rechte():
+    c = background([(540, 760, 420, GOLD, 40), (880, 1400, 320, GREEN, 45), (200, 1250, 300, RED, 45)])
+    frame(c, "حقوق Minijob", handle="@wegweiser_farsi")
+    y = 300
+    top = hstack([emoji("💼", 96), pill(T("Minijob", la("Black", 104), INK, pad=4), GOLD, 40, 8)], 22)
+    y = place(c, top, 540, y, sh=True) + 18
+    y = place(c, F("رئیست بهت دروغ میگه!", "Black", 960, 104, WHITE), 540, y) + 2
+    y = place(c, F("این حق‌ها مال توئه", "Black", 960, 86, GOLD), 540, y, sh=True) + 60
+    RW, RH = 920, 150
+    rows = [("🏖️", "مرخصی با حقوق"), ("🤒", "پول دوران مریضی"), ("📅", "حقوق تعطیلات رسمی")]
+    for em, fa_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 34, fill=WHITE)
+        ck = check_badge(88)
+        it.alpha_composite(ck, (RW - 28 - 88, (RH - 88) // 2))
+        txt = F(fa_t, "Black", 560, 56, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 88 - 24 - txt.width, (RH - txt.height) // 2))
+        e = emoji(em, 80)
+        it.alpha_composite(e, (36, (RH - e.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 36
+    y += 50
+    place(c, pill(F("حتی با Minijob — حقِ توئه!", "Black", 880, 60, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-2)
+    return c
+
 JOBS = {
+    "Wegweiser-Minijob-Rechte": c_minijob_rechte,
     "Wegweiser-Hinzuverdienst": c_hinzuverdienst,
     "Wegweiser-30-Ehegatte": c_30_ehegatte,
     "Wegweiser-5-Briefe": c_5_briefe,
