@@ -76,3 +76,32 @@ ku: «چی لەسەر کاغەزەکەت نووسراوە؟» · same cards · s
 
 ## Fact check (separate subagent, 02.12.2026) – no hard errors; warnings fixed
 See the session report: conditions added (Gestattung years only with refugee/subsidiary status; "usually" right to stay; 25a/25b numbers; paragraph "on the card"; Erstausstattung via Jobcenter, own share possible, replacement = own money/at most loan; REAG/GARP "up to", children half; minister statement ≠ law; embassy receipt; hardship exception).
+
+## v3 voice – FINAL for AI Studio (user 02.12.2026: he records in AI Studio; German words allowed in the text) – fa
+```
+روی کاغذِ اِقامَتِت چی نوشته؟ Aufenthaltsgestattung، Duldung، یا Aufenthaltserlaubnis؟ این سه تا، زمین تا آسمون با هم فرق دارن.
+اینجا Wegweiser Farsi‌ئه. جزئیاتِ کاملِ همه‌ی این مطالب، فقط توی پیج و سایتِ ماست.
+یک: Gestattung یعنی پرونده‌ی پناهندگیت هنوز بازه، توی BAMF یا دادگاه. تا جوابِ آخر، معمولاً حقِ موندن داری.
+خبرِ خوب: اگه آخرش پناهندگی یا subsidiär بگیری، همین سال‌های انتظار برای Niederlassungserlaubnis و پاسِ آلمانی حساب میشه.
+دو: Duldung اِقامَت نیست. فقط یعنی فعلاً دیپورتت نمی‌کنن. سفر به خارج هم ممنوعه.
+ولی راهِ بیرون اومدن داره: Paragraf fünfundzwanzig a، اگه زیرِ بیست و هفت سالی و سه سال اینجا مدرسه رفتی. یا Paragraf fünfundzwanzig b، بعد از شش سال، با بچه چهار سال، با کار و زبان.
+سه: Aufenthaltserlaubnis یعنی یه اِقامَتِ واقعی داری. مهم‌ترین چیزش، پاراگرافیه که روی کارت، زیرِ Anmerkungen نوشته شده.
+همون پاراگراف تعیین می‌کنه که می‌تونی خانواده‌ت رو بیاری یا نه، و کِی Niederlassungserlaubnis و پاس می‌گیری.
+روی سایتِ ما، Wegweiser News، یه بخش هست به اسمِ «روی کارتت چی نوشته؟». نوشته‌ی روی کارتت رو بزن، فوری می‌بینی یعنی چی.
+مهم: Aufenthaltserlaubnis رو همیشه قبل از تموم شدنش، برای تمدید درخواست بده.
+تو کدومش رو داری؟ یک، دو یا سه؟ کامنت کن. فالو یادت نره.
+```
+## v3 voice – ku
+```
+لەسەر کاغەزی ئیقامەکەت چی نووسراوە؟ Aufenthaltsgestattung، Duldung، یان Aufenthaltserlaubnis؟ ئەم سێیانە، زەوی تا ئاسمان جیاوازن.
+ئێرە Wegweiser Kurdi ـە. وردەکاریی تەواوی هەموو ئەم بابەتانە، تەنها لە پەیج و ماڵپەڕەکەماندایە.
+یەک: Gestattung واتە دۆسیەی پەنابەرییەکەت هێشتا کراوەیە، لە BAMF یان لە دادگا. تا وەڵامی کۆتایی، زۆرجار مافی مانەوەت هەیە.
+هەواڵی خۆش: ئەگەر لە کۆتاییدا پەنابەری یان subsidiär وەربگریت، ئەم ساڵانەی چاوەڕوانی بۆ Niederlassungserlaubnis و پاسپۆرتی ئەڵمانی حِساب دەکرێن.
+دوو: Duldung ئیقامە نییە. تەنها واتە ئێستا دیپۆرتت ناکەن. سەفەر بۆ دەرەوەش قەدەغەیە.
+بەڵام ڕێگای دەرچوونی هەیە: Paragraf fünfundzwanzig a، ئەگەر لە خوار بیست و حەوت ساڵیت و سێ ساڵ لێرە چوویتە قوتابخانە. یان Paragraf fünfundzwanzig b، دوای شەش ساڵ، بە منداڵەوە چوار ساڵ، بە کار و زمان.
+سێ: Aufenthaltserlaubnis واتە ئیقامەیەکی ڕاستەقینەت هەیە. گِرِنگترین شتی، ئەو پاراگرافەیە کە لەسەر کارتەکە، لە ژێر Anmerkungen نووسراوە.
+هەر ئەو پاراگرافە دیاری دەکات کە دەتوانیت خێزانەکەت بهێنیت یان نا، و کەی Niederlassungserlaubnis و پاسپۆرت وەردەگریت.
+لە ماڵپەڕەکەماندا، Wegweiser News، بەشێک هەیە بە ناوی «چی لەسەر کارتەکەت نووسراوە؟». نووسینی سەر کارتەکەت بنووسە، یەکسەر دەبینیت واتای چییە.
+گِرِنگ: Aufenthaltserlaubnis هەمیشە پێش تەواوبوونی، داوای درێژکردنەوەی بکە.
+تۆ کامیانت هەیە؟ یەک، دوو یان سێ؟ لە کۆمێنت بِنووسە. فۆڵۆ لە بیر نەکەیت.
+```
