@@ -16,3 +16,8 @@
 - both | Familiennachzug: Kind wird 18 – BVerwG 22.10.2026 (1 C 22.25): keine Extra-Frist, sofort Antrag stellen (law watch) – https://www.asyl.net/start
 - ku | Kinderzuschlag: Sofortzuschlag 25 € bleibt – aber nicht für Kinder im AsylbLG (nach 27.11. bestätigen) (law watch) – https://www.gegen-hartz.de/news/kuerzungen-vorerst-vom-tisch-bei-wohngeld-familien-und-alleinerziehende-koennen-aufatmen-vorerst
 - fa | Elterngeld neu für Geburten ab 01.11.2027 (Kabinett 13.11., ⚠️ noch nicht Gesetz) (law watch) – https://www.bundesregierung.de/breg-de/aktuelles/kabinett-reform-elterngeld-2460372
+
+## 2026-12-02 (law watch)
+- both | KI-Migrationsverwaltungsgesetz: BAMF/Ausländerbehörde dürfen deine Angaben mit öffentlichen Internetdaten vergleichen (⚠️ geplant, Anhörung 23.11.) – "was du online postest, kann zählen" (law watch) – https://dserver.bundestag.de/brd/2026/0452-26.pdf
+- both | Bundesrat 18.12.: Kindergeld 267 €, Grundsicherung-Nullrunde, Steuerzinsen – dated news, post 19./20.12. only with the confirmed result (law watch) – https://www.berlin.de/rbmskzl/politik/senatskanzlei/bundesangelegenheiten/der-bundesrat/vorschau-auf-die-bundesratssitzung-1616077.php
+- both | Grundsicherungsgeld Januar 2027: kein Cent mehr (Bundestag 27.11. beschlossen) – what still rises: Mindestlohn/Minijob 633 € (law watch) – https://www.buerger-geld.org/news/grundsicherung/haushalt-2027-beschlossen-familien-im-grundsicherungsgeld-bekommen-im-januar-keinen-cent-mehr/
