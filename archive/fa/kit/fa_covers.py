@@ -1183,7 +1183,38 @@ def c_minijob_rechte():
     place(c, pill(F("حتی با Minijob — حقِ توئه!", "Black", 880, 60, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-2)
     return c
 
+# ======================= Jobcenter – 5 Fehler =======================
+def c_jobcenter_5_fehler():
+    c = background([(540, 760, 430, RED, 50), (860, 1400, 320, GOLD, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "جاب‌سنتر", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("این ۵ اشتباه رو نکن!", "Black", 960, 108, WHITE), 540, y) - 6
+    y = place(c, F("جاب‌سنتر پولت رو قطع می‌کنه!", "Black", 980, 92, GOLD), 540, y, sh=True) + 30
+    iy = y
+    place(c, circle_badge(200, RED, T("0 €", la("Black", 76), WHITE, pad=2), ring=WHITE), 540, iy + 100, sh=True, anchor="mid")
+    place(c, circle_badge(130, WHITE, emoji("✂️", 76), ring=GOLD), 300, iy + 90, sh=True, anchor="mid")
+    place(c, circle_badge(130, WHITE, emoji("💶", 76), ring=GOLD), 780, iy + 90, sh=True, anchor="mid")
+    y = iy + 230
+    rows = [("۱", "جا انداختن قرار ملاقات", "Termin"), ("۲", "رد کردن کار", "Arbeit"),
+            ("۳", "ندادن مدارک", "Unterlagen"), ("۴", "خبر ندادن درآمد", "Einkommen"),
+            ("۵", "سفر بدون اجازه", "Reise")]
+    RW, RH = 920, 96
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(64, GOLD, F(n, "Black", 50, 44, INK, pad=2))
+        it.alpha_composite(num, (RW - 28 - 64, (RH - 64) // 2))
+        txt = F(fa_t, "Black", 500, 46, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 64 - 18 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 34), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 24
+    place(c, pill(F("شماره‌ی ۴ رو هر روز انجام میدن!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Jobcenter-5-Fehler": c_jobcenter_5_fehler,
     "Wegweiser-Minijob-Rechte": c_minijob_rechte,
     "Wegweiser-Hinzuverdienst": c_hinzuverdienst,
     "Wegweiser-30-Ehegatte": c_30_ehegatte,
