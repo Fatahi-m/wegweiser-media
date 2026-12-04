@@ -1213,7 +1213,41 @@ def c_jobcenter_5_fehler():
     place(c, pill(F("شماره‌ی ۴ رو هر روز انجام میدن!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= 7 Aufenthalte ohne Familiennachzug =======================
+def no_sign(d_, col=RED):
+    k = 3; s = d_ * k; b = Image.new("RGBA", (s, s), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+    w = int(s * 0.085); bd.ellipse((w // 2, w // 2, s - w // 2, s - w // 2), outline=col, width=w)
+    o = s * 0.5 * 0.707 - w * 0.2
+    bd.line([(s / 2 - o, s / 2 - o), (s / 2 + o, s / 2 + o)], fill=col, width=w)
+    return b.resize((d_, d_), Image.LANCZOS)
+
+def c_7_familiennachzug():
+    c = background([(540, 860, 440, RED, 55), (860, 1400, 320, GOLD, 45), (200, 520, 280, BLUE, 60)])
+    frame(c, "آوردن خانواده", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("با این ۷ اقامت", "Black", 960, 124, WHITE), 540, y) - 4
+    y = place(c, F("نمی‌تونی خانواده‌ت رو بیاری!", "Black", 980, 92, GOLD), 540, y, sh=True) + 70
+    D = 470; iy = y
+    disc = Image.new("RGBA", (D, D), (0, 0, 0, 0)); ImageDraw.Draw(disc).ellipse((0, 0, D - 1, D - 1), fill=(255, 255, 255, 30))
+    fam = hstack([emoji("👨", 140), emoji("👩", 140), emoji("👧", 108)], 4)
+    disc.alpha_composite(fam, ((D - fam.width) // 2, (D - fam.height) // 2 + 10))
+    disc.alpha_composite(no_sign(D))
+    place(c, disc, 540, iy, sh=True)
+    place(c, circle_badge(150, WHITE, emoji("🇩🇪", 84), ring=GOLD), 870, iy + 90, sh=True, anchor="mid")
+    y = iy + D + 90
+    # 7 numbered badges, RTL order (1 on the right), 7 highlighted
+    nums = "۱۲۳۴۵۶۷"; xs = [930 - i * 130 for i in range(7)]
+    for i, (x, n) in enumerate(zip(xs, nums)):
+        last = i == 6
+        b = circle_badge(112 if last else 100, GOLD if last else WHITE,
+                         F(n, "Black", 80, 66 if last else 58, INK, pad=2), ring=RED if last else None)
+        place(c, b, x, y + 56, sh=last, anchor="mid")
+    y += 200
+    place(c, pill(F("شماره‌ی ۷ رو خیلیا اشتباه فکر می‌کنن!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-7-Familiennachzug": c_7_familiennachzug,
     "Wegweiser-Jobcenter-5-Fehler": c_jobcenter_5_fehler,
     "Wegweiser-Minijob-Rechte": c_minijob_rechte,
     "Wegweiser-Hinzuverdienst": c_hinzuverdienst,
