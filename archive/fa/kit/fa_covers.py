@@ -1246,7 +1246,41 @@ def c_7_familiennachzug():
     place(c, pill(F("شماره‌ی ۷ رو خیلیا اشتباه فکر می‌کنن!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Pass abgelehnt – 5 Gründe =======================
+def c_pass_abgelehnt():
+    c = background([(540, 820, 430, RED, 55), (860, 1420, 320, GOLD, 45), (200, 560, 280, BLUE, 60)])
+    frame(c, "پاس آلمانی", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("درخواست پاست رد شد؟", "Black", 960, 104, WHITE), 540, y) - 6
+    y = place(c, F("۵ دلیل اصلیش اینه!", "Black", 960, 96, GOLD), 540, y, sh=True) + 26
+    iy = y
+    pp = passport(220)
+    place(c, pp, 300, iy, sh=True, rot=6)
+    st = pill(T("ABGELEHNT", la("Black", 58), RED, pad=2), WHITE, 26, 10, r=14, outline=RED, ow=8)
+    place(c, st, 330, iy + 160, sh=True, rot=14, anchor="mid")
+    place(c, circle_badge(150, WHITE, T("5", la("Black", 96), RED, pad=2), ring=GOLD), 690, iy + 90, sh=True, anchor="mid")
+    place(c, circle_badge(120, WHITE, emoji("❌", 64), ring=RED), 850, iy + 230, sh=True, anchor="mid")
+    y = iy + 340
+    rows = [("۱", "جاب‌سنتر", "Jobcenter"), ("۲", "پرونده‌ی کیفری", "Vorstrafe"),
+            ("۳", "اقامت اشتباه", "Aufenthalt"), ("۴", "هویت روشن نیست", "Identität"),
+            ("۵", "زبان و تست", "Sprache + Test")]
+    RW, RH = 920, 96
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(64, GOLD, F(n, "Black", 50, 44, INK, pad=2))
+        it.alpha_composite(num, (RW - 28 - 64, (RH - 64) // 2))
+        txt = F(fa_t, "Black", 480, 46, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 64 - 18 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 34), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 18
+    place(c, pill(F("شماره‌ی ۴ رو خیلیا نمی‌دونن!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Pass-Abgelehnt": c_pass_abgelehnt,
     "Wegweiser-7-Familiennachzug": c_7_familiennachzug,
     "Wegweiser-Jobcenter-5-Fehler": c_jobcenter_5_fehler,
     "Wegweiser-Minijob-Rechte": c_minijob_rechte,
