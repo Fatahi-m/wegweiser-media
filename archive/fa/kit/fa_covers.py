@@ -1279,7 +1279,58 @@ def c_pass_abgelehnt():
     place(c, pill(F("شماره‌ی ۴ رو خیلیا نمی‌دونن!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Inkasso-Brief – 5 Dinge prüfen =======================
+def inkasso_letter(w):
+    h = int(w * 1.0); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k
+    d.rounded_rectangle((0, 0, W2 - 1, H2 - 1), 22 * k, fill=(250, 249, 244))
+    t = T("INKASSO GmbH", la("Black", int(H2 * 0.085)), (60, 66, 80), pad=0); s.alpha_composite(t, (int(W2 * 0.08), int(H2 * 0.08)))
+    d.line((int(W2 * 0.08), int(H2 * 0.21), int(W2 * 0.92), int(H2 * 0.21)), fill=(210, 206, 196), width=3 * k)
+    t = T("Zahlungsaufforderung", la("Bold", int(H2 * 0.07)), (60, 66, 80), pad=0); s.alpha_composite(t, (int(W2 * 0.08), int(H2 * 0.27)))
+    for i, f in enumerate([0.84, 0.7, 0.78, 0.5]):
+        y = int(H2 * (0.45 + i * 0.09)); d.rounded_rectangle((int(W2 * 0.08), y, int(W2 * f), y + 12 * k), 6 * k, fill=(224, 222, 214))
+    t = T("Gesamt: ??? €", la("Black", int(H2 * 0.09)), RED, pad=0); s.alpha_composite(t, (int(W2 * 0.08), int(H2 * 0.83)))
+    return s.resize((w, h), Image.LANCZOS)
+
+def magnifier(d_):
+    k = 3; s = d_ * k; b = Image.new("RGBA", (s, s), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+    r = int(s * 0.34); cx = cy = int(s * 0.38)
+    bd.line((cx + r * 0.7, cy + r * 0.7, s * 0.95, s * 0.95), fill=(70, 44, 20), width=int(s * 0.09))
+    bd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, 70), outline=GOLD, width=int(s * 0.06))
+    q = T("?", la("Black", int(r * 1.3)), RED, pad=0); b.alpha_composite(q, (cx - q.width // 2, cy - q.height // 2))
+    return b.resize((d_, d_), Image.LANCZOS)
+
+def c_inkasso():
+    c = background([(540, 800, 430, RED, 50), (860, 1400, 320, GOLD, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "نامه‌ی Inkasso", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("نامه‌ی Inkasso اومده؟", "Black", 960, 100, WHITE), 540, y) - 6
+    y = place(c, F("یه یورو هم نده!", "Black", 960, 112, GOLD), 540, y, sh=True) + 24
+    iy = y
+    place(c, inkasso_letter(330), 450, iy, sh=True, rot=-5)
+    place(c, magnifier(230), 690, iy + 200, sh=True, anchor="mid")
+    place(c, circle_badge(130, WHITE, emoji("✋", 74), ring=RED), 200, iy + 110, sh=True, anchor="mid")
+    y = iy + 370
+    rows = [("۱", "شرکت واقعیه؟", "Register"), ("۲", "بدهی مال توئه؟", "Forderung"),
+            ("۳", "هزینه‌ها سقف قانونی دارن", "Kosten"), ("۴", "بدهی‌ها کهنه میشن", "Verjährung"),
+            ("۵", "قسط نده، امضا نکن", "Ratenzahlung")]
+    RW, RH = 920, 96
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(64, GOLD, F(n, "Black", 50, 44, INK, pad=2))
+        it.alpha_composite(num, (RW - 28 - 64, (RH - 64) // 2))
+        txt = F(fa_t, "Black", 520, 46, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 64 - 18 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 34), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 18
+    place(c, pill(F("شماره‌ی ۵ بزرگ‌ترین اشتباهه!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Inkasso": c_inkasso,
     "Wegweiser-Pass-Abgelehnt": c_pass_abgelehnt,
     "Wegweiser-7-Familiennachzug": c_7_familiennachzug,
     "Wegweiser-Jobcenter-5-Fehler": c_jobcenter_5_fehler,
