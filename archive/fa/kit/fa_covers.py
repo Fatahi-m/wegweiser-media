@@ -1329,7 +1329,53 @@ def c_inkasso():
     place(c, pill(F("شماره‌ی ۵ بزرگ‌ترین اشتباهه!", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Schwarzarbeit – nur der Chef profitiert =======================
+def balance_scale(w, tilt=11):
+    """Simple balance scale; the RIGHT pan hangs low (heavy side)."""
+    h = int(w * 0.78); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k; cx = W2 // 2; py = int(H2 * 0.16)
+    # base + post
+    d.polygon([(cx - 26 * k, py), (cx + 26 * k, py), (cx + 70 * k, H2 - 40 * k), (cx - 70 * k, H2 - 40 * k)], fill=WHITE)
+    d.rounded_rectangle((cx - 150 * k, H2 - 46 * k, cx + 150 * k, H2 - 6 * k), 20 * k, fill=WHITE)
+    # beam
+    L = W2 * 0.3; a = math.radians(tilt)
+    lx, ly = cx - L * math.cos(a), py - L * math.sin(a); rx, ry = cx + L * math.cos(a), py + L * math.sin(a)
+    d.line((lx, ly, rx, ry), fill=WHITE, width=16 * k)
+    d.ellipse((cx - 26 * k, py - 26 * k, cx + 26 * k, py + 26 * k), fill=GOLD)
+    pans = []
+    for (x, y) in [(lx, ly), (rx, ry)]:
+        pw = W2 * 0.16; pyy = y + H2 * 0.24
+        d.line((x, y, x - pw * 0.8, pyy), fill=WHITE, width=5 * k); d.line((x, y, x + pw * 0.8, pyy), fill=WHITE, width=5 * k)
+        d.chord((x - pw, pyy - pw * 0.45, x + pw, pyy + pw * 0.45), 0, 180, fill=WHITE)
+        pans.append((x / k, pyy / k, pw / k))
+    return s.resize((w, h), Image.LANCZOS), pans
+
+def c_schwarzarbeit():
+    c = background([(540, 900, 440, RED, 45), (860, 1420, 320, GOLD, 40), (200, 560, 280, BLUE, 60)])
+    frame(c, "کار در آلمان", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("کار سیاه؟", "Black", 960, 150, WHITE), 540, y) - 10
+    y = place(c, F("فقط صاحبکار سود می‌بره!", "Black", 980, 100, GOLD), 540, y, sh=True) + 50
+    SW = 880; sc, pans = balance_scale(SW)
+    x0 = 540 - SW // 2; iy = y + 40
+    # coins on the heavy (right) pan, empty-ish left pan
+    (lx, ly, lw), (rx, ry, rw) = pans
+    stack = Image.new("RGBA", (240, 190), (0, 0, 0, 0))
+    for (cx_, cy_) in [(40, 148), (120, 148), (200, 148), (80, 96), (160, 96), (120, 44)]:
+        stack.alpha_composite(coin(40), (cx_ - 40, cy_ - 40 + 2))
+    sc.alpha_composite(stack, (int(rx - 120), int(ry - 185)))
+    zero = T("0 €", la("Black", 54), RED, pad=2)
+    sc.alpha_composite(zero, (int(lx - zero.width / 2), int(ly + 4)))
+    place(c, sc, 540, iy, sh=True)
+    # labels under pans (RTL: employer on the right)
+    place(c, pill(F("صاحبکار", "Black", 300, 52, INK, pad=4), WHITE, 34, 12), x0 + rx, iy + ry + 150, sh=True, anchor="mid")
+    place(c, pill(F("تو", "Black", 200, 52, WHITE, pad=4), RED, 40, 12), x0 + lx, iy + ly + 150, sh=True, anchor="mid")
+    y = iy + sc.height + 40
+    place(c, pill(F("۵ دلیل و راه بهتر", "Black", 860, 64, WHITE, pad=4), RED, 50, 20), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Schwarzarbeit": c_schwarzarbeit,
     "Wegweiser-Inkasso": c_inkasso,
     "Wegweiser-Pass-Abgelehnt": c_pass_abgelehnt,
     "Wegweiser-7-Familiennachzug": c_7_familiennachzug,
