@@ -1374,7 +1374,23 @@ def c_schwarzarbeit():
     place(c, pill(F("۵ دلیل و راه بهتر", "Black", 860, 64, WHITE, pad=4), RED, 50, 20), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= § 25b – 5 Dinge =======================
+def c_25b():
+    c = background([(540, 820, 440, GOLD, 40), (860, 1420, 320, RED, 45), (200, 520, 280, BLUE, 60)])
+    frame(c, "اقامت 25b", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("روی کارتت نوشته؟", "Black", 960, 104, WHITE), 540, y) - 4
+    y = place(c, T("§ 25b", la("Black", 190), GOLD, pad=6), 540, y, sh=True) + 10
+    y = place(c, rcard(720, para="§ 25b", remark="AufenthG"), 540, y, sh=True, rot=-3) + 30
+    y = place(c, F("این ۵ چیز رو بدون!", "Black", 960, 96, GOLD), 540, y, sh=True) + 30
+    y = place(c, F("کدوم نوعش رو داری؟", "Black", 900, 62, WHITE), 540, y) + 18
+    tags = [pill(T(t, la("Black", 60), INK, pad=4), GOLD if i == 2 else WHITE, 34, 8) for i, t in enumerate(["Abs. 6", "Abs. 4", "Abs. 1"])]
+    y = place(c, hstack(tags, 24), 540, y, sh=True) + 34
+    place(c, pill(F("خانواده، اقامت دائم و پاس آلمانی", "Black", 860, 54, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-25b": c_25b,
     "Wegweiser-Schwarzarbeit": c_schwarzarbeit,
     "Wegweiser-Inkasso": c_inkasso,
     "Wegweiser-Pass-Abgelehnt": c_pass_abgelehnt,
