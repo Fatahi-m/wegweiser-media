@@ -1389,7 +1389,26 @@ def c_25b():
     place(c, pill(F("خانواده، اقامت دائم و پاس آلمانی", "Black", 860, 54, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= § 25a – Jugendliche mit Duldung =======================
+def c_25a():
+    c = background([(540, 860, 440, GOLD, 40), (880, 1400, 320, RED, 45), (180, 520, 280, BLUE, 60)])
+    frame(c, "اقامت 25a", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("زیر ۲۷ سالی و Duldung داری؟", "Black", 960, 84, WHITE), 540, y) + 6
+    y = place(c, T("§ 25a", la("Black", 200), GOLD, pad=6), 540, y, sh=True) + 6
+    cy = y
+    y = place(c, rcard(720, para="§ 25a", remark="AufenthG"), 540, y, sh=True, rot=-3)
+    st = pill(F("زیر ۲۷ سال!", "Black", 380, 64, WHITE, pad=4), RED, 34, 12, r=18, outline=WHITE, ow=5)
+    place(c, st, 790, y - 40, sh=True, rot=8, anchor="mid")
+    y += 40
+    y = place(c, F("شاید همین الان حق اقامت داری!", "Black", 960, 84, GOLD), 540, y, sh=True) + 22
+    tags = [pill(T(t, la("Black", 60), INK, pad=4), GOLD if i == 1 else WHITE, 34, 8) for i, t in enumerate(["Abs. 2", "Abs. 1"])]
+    y = place(c, hstack(tags, 24), 540, y, sh=True) + 30
+    place(c, pill(F("شرایط رو همین حالا چک کن", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-25a": c_25a,
     "Wegweiser-25b": c_25b,
     "Wegweiser-Schwarzarbeit": c_schwarzarbeit,
     "Wegweiser-Inkasso": c_inkasso,
