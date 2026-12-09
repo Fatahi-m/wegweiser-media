@@ -21,3 +21,8 @@
 - both | KI-Migrationsverwaltungsgesetz: BAMF/Ausländerbehörde dürfen deine Angaben mit öffentlichen Internetdaten vergleichen (⚠️ geplant, Anhörung 23.11.) – "was du online postest, kann zählen" (law watch) – https://dserver.bundestag.de/brd/2026/0452-26.pdf
 - both | Bundesrat 18.12.: Kindergeld 267 €, Grundsicherung-Nullrunde, Steuerzinsen – dated news, post 19./20.12. only with the confirmed result (law watch) – https://www.berlin.de/rbmskzl/politik/senatskanzlei/bundesangelegenheiten/der-bundesrat/vorschau-auf-die-bundesratssitzung-1616077.php
 - both | Grundsicherungsgeld Januar 2027: kein Cent mehr (Bundestag 27.11. beschlossen) – what still rises: Mindestlohn/Minijob 633 € (law watch) – https://www.buerger-geld.org/news/grundsicherung/haushalt-2027-beschlossen-familien-im-grundsicherungsgeld-bekommen-im-januar-keinen-cent-mehr/
+
+## 2026-12-09 (law watch)
+- both | Wohngeld 2027 nach dem Bundestag-Beschluss 11.12.: keine Erhöhung, Freibetrag Schwerbehinderung (GdB 50–90 / PG 1–2?) – nur mit dem beschlossenen Text posten, Bundesrat folgt (law watch) – https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714
+- both | Über 60 + Jobcenter: Schutz vor Zwangsrente endet 31.12. – aber Regierung will die Regel abschaffen (⚠️ geplant); was du tun kannst (Widerspruch 1 Monat) (law watch) – https://www.ihre-vorsorge.de/rente/nachrichten/grundsicherungsgeld-zwangsverrentung-ab-2027-unwahrscheinlich
+- fa | Kindergeld 267 €? Stand Dezember: noch nicht beschlossen – was im Januar sicher kommt und was nicht (Korrektur-Angle zum 2027-Video) (law watch) – https://www.bundestakt.de/gesetze/einkommensteuerreformgesetz-2027-338787
