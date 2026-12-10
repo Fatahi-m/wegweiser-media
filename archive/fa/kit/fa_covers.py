@@ -1407,6 +1407,20 @@ def c_25a():
     place(c, pill(F("شرایط رو همین حالا چک کن", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= § 25 Abs. 3 – Abschiebungsverbot =======================
+def c_25_3():
+    c = background([(540, 860, 440, GOLD, 40), (860, 1420, 320, RED, 45), (200, 520, 280, BLUE, 60)])
+    frame(c, "اقامت 25.3", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("پناهندگی رد شد، ولی...", "Black", 960, 100, WHITE), 540, y) - 4
+    y = place(c, T("§ 25.3", la("Black", 180), GOLD, pad=6), 540, y, sh=True) + 6
+    y = place(c, rcard(720, para="§ 25 Abs. 3"), 540, y + 10, sh=True, rot=-3)
+    st = pill(T("Abschiebungsverbot", la("Black", 54), RED, pad=4), WHITE, 30, 12, r=18, outline=RED, ow=8)
+    y = place(c, st, 540, y - 6, sh=True, rot=4, anchor="mid") + 50
+    y = place(c, F("این ۵ چیز رو بدون!", "Black", 960, 104, GOLD), 540, y, sh=True) + 40
+    place(c, pill(F("کار، خانواده، سفر و پاس آلمانی", "Black", 860, 54, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
     "Wegweiser-25a": c_25a,
     "Wegweiser-25b": c_25b,
@@ -1448,6 +1462,7 @@ JOBS = {
     "Wegweiser-Karte": c_karte,
     "Wegweiser-25-2": c_25_2,
     "Wegweiser-Aufenthalt-25-5-a-b": c_25_5ab,
+    "Wegweiser-25-3": c_25_3,
 }
 
 if __name__ == "__main__":
