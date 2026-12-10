@@ -36,7 +36,7 @@ CSS = r'''
 T = {
  'ku': dict(name='KURDI', h1='کەی دەتوانیت داوای | <g>ئیقامەی هەمیشەیی</g> | یان <g>پاسپۆرت</g> بکەیت؟',
    c1=('🏠', 'ئیقامەی هەمیشەیی', 'Niederlassungserlaubnis'), c2=('🇩🇪', 'پاسپۆرتی ئەڵمانی', 'Einbürgerung'),
-   h2='وەڵامەکەی | <g>هەر ئێستا</g>', n2='٢', u2='خولەک', h3='وێگوایزەر <g>کوردی</g>', p3='هەموو بابەتەکان بە تەواوی',
+   h2='وەڵامەکەی | <g>هەر ئێستا</g>', n2='٢', u2='خولەک', h3='هەموو بابەتەکان <g>بە تەواوی</g> | لە پەیج و ماڵپەڕەکەمان', p3='هەموو بابەتەکان بە تەواوی',
    h4='زۆرێک لە ئێوە <g>دەپرسن</g>', cms=['کەی دەتوانم داوای ئیقامەی هەمیشەیی بکەم؟', 'من ٥ ساڵە لێرەم، پاسپۆرت؟', 'بە § 25 Abs. 2 کەی؟', 'B1 م هەیە، بەسە؟'],
    h5='ئامرازێکی <g>نوێ</g>', nw='نوێ', p5='بێ ئەوەی لە کەس بپرسیت',
    st='هەنگاو', s1='بڕۆ <g>ماڵپەڕەکە</g>', s2='هەڵبژێرە: <g>ئیقامە</g> یان <g>پاسپۆرت</g>', s3='ئێستا چ <g>ئیقامەیەکت</g> هەیە؟', s4='چەند پرسیارێکی <g>سادە</g>',
@@ -46,7 +46,7 @@ T = {
    handle='@wegweiser_kurdi'),
  'fa': dict(name='FARSI', h1='کی می‌تونی درخواست | <g>اقامت دائم</g> | یا <g>پاسپورت</g> بدی؟',
    c1=('🏠', 'اقامت دائم', 'Niederlassungserlaubnis'), c2=('🇩🇪', 'پاسپورت آلمانی', 'Einbürgerung'),
-   h2='جوابش رو | <g>همین الان</g>', n2='۲', u2='دقیقه', h3='وگ‌وایزر <g>فارسی</g>', p3='همه‌ی مطالب به‌طور کامل',
+   h2='جوابش رو | <g>همین الان</g>', n2='۲', u2='دقیقه', h3='همه‌ی مطالب <g>کامل</g> | توی پیج و سایت ما', p3='همه‌ی مطالب به‌طور کامل',
    h4='خیلی از شما <g>می‌پرسید</g>', cms=['کی می‌تونم اقامت دائم بگیرم؟', 'من ۵ ساله اینجام، پاسپورت؟', 'با § 25 Abs. 2 کی؟', 'B1 دارم، کافیه؟'],
    h5='یه ابزار <g>جدید</g>', nw='جدید', p5='بدون اینکه از کسی بپرسی',
    st='مرحله', s1='برو توی <g>سایت</g>', s2='انتخاب کن: <g>اقامت</g> یا <g>پاسپورت</g>', s3='الان چه <g>اقامتی</g> داری؟', s4='چند سؤال <g>ساده</g>',
@@ -81,7 +81,7 @@ sc[0]=`<div class="hl" style="top:330px;font-size:96px">${HL(T.h1)}</div>
 sc[1]=`<div class="hl" style="top:250px">${HL(T.h2)}</div>
  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(255,255,255,.15)" stroke-width="6" fill="none"/><circle id="rg" cx="50" cy="50" r="44" stroke="url(#gg)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f5b400"/></linearGradient></defs></svg><div class="n"><b class="g">${T.n2}</b><span>${T.u2}</span></div></div>`;
 sc[2]=`<div class="logo" id="lg3" style="top:380px"><img src="logo-${L}.png"><div class="wm">WEG<span>WEISER</span></div><div class="ln"></div><div class="nw">${T.name}</div></div>
- <div class="hl" id="h3" style="top:1180px;font-size:80px">${HL(T.h3)}</div>
+ <div class="hl" id="h3" style="top:1130px;font-size:66px">${HL(T.h3)}</div>
  <div class="url" id="u3" style="top:1420px;font-size:60px;height:120px">wegweiser-news.de</div>`;
 sc[3]=`<div class="hl" style="top:220px">${HL(T.h4)}</div>
  ${T.cms.map((c,k)=>`<div class="cm" id="cm${k}" style="top:${520+k*300}px;${k%2?'left:60px':'right:60px'}"><span class="av" style="background:${AV[k]}">${'ZMSH'[k]}</span><div class="tx"><small>@follower_${k+1}</small><b>${c}</b></div><span class="h">♥ ${[12,8,21,5][k]}</span></div>`).join('')}`;
