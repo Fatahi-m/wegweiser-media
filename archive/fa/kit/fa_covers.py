@@ -1421,7 +1421,42 @@ def c_25_3():
     place(c, pill(F("کار، خانواده، سفر و پاس آلمانی", "Black", 860, 54, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Januar 2027 – 3 Dinge teurer + Mindestlohn =======================
+def c_januar_2027():
+    c = background([(540, 820, 430, RED, 50), (860, 1380, 320, GREEN, 45), (200, 1400, 300, BLUE, 60)])
+    frame(c, "از ۱ ژانویه", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("از ۱ ژانویه", "Black", 960, 104, WHITE), 540, y) - 6
+    y = place(c, F("۳ تا چیز گرون میشه!", "Black", 980, 116, GOLD), 540, y, sh=True) + 24
+    iy = y
+    place(c, calendar_page(230, month="JANUAR 2027", day="1"), 540, iy, sh=True, rot=-4)
+    place(c, circle_badge(140, RED, emoji("📈", 84), ring=WHITE), 230, iy + 120, sh=True, anchor="mid")
+    place(c, circle_badge(140, WHITE, emoji("💸", 84), ring=GOLD), 850, iy + 120, sh=True, anchor="mid")
+    y = iy + 270
+    rows = [("⛽", "بنزین و گازوئیل", "+17 ct/l"), ("🚆", "Deutschlandticket", "66,80 €"),
+            ("🏥", "Krankenkasse", "Zusatzbeitrag ↑")]
+    RW, RH = 920, 104
+    for em, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        e = emoji(em, 66)
+        it.alpha_composite(e, (RW - 30 - e.width, (RH - e.height) // 2))
+        latin = all(ord(ch) < 128 for ch in fa_t)
+        txt = T(fa_t, la("Black", 46), INK, pad=4) if latin else F(fa_t, "Black", 470, 48, INK, pad=4)
+        it.alpha_composite(txt, (RW - 30 - 66 - 20 - txt.width, (RH - txt.height) // 2))
+        de = pill(T(de_t, la("Bold", 34), WHITE, pad=2), RED, 18, 8, r=18)
+        it.alpha_composite(de, (24, (RH - de.height) // 2))
+        # RTL reading order: emoji on the right, item next, price change on the left
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 22
+    good = hstack([T("14,60 €", la("Black", 56), INK, pad=4),
+                   F("خبر خوب: Mindestlohn", "Black", 560, 54, INK, pad=4), emoji("💶", 60)], 20)
+    y = place(c, pill(good, GREEN, 40, 16, r=30), 540, y, sh=True, rot=1) + 30
+    place(c, pill(F("کدومش بیشتر بهت فشار میاره؟", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Januar-2027": c_januar_2027,
     "Wegweiser-25a": c_25a,
     "Wegweiser-25b": c_25b,
     "Wegweiser-Schwarzarbeit": c_schwarzarbeit,
