@@ -1455,7 +1455,39 @@ def c_januar_2027():
     place(c, pill(F("کدومش بیشتر بهت فشار میاره؟", "Black", 860, 56, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Weihnachtsgeld + Jobcenter =======================
+def c_weihnachtsgeld_jobcenter():
+    c = background([(540, 820, 430, RED, 50), (860, 1400, 320, GREEN, 45), (200, 1420, 300, GOLD, 45)])
+    frame(c, "جاب‌سنتر", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, T("Weihnachtsgeld", la("Black", 112), GOLD, pad=6), 540, y, sh=True) - 2
+    y = place(c, F("گرفتی و از جاب‌سنتر پول می‌گیری؟", "Black", 960, 76, WHITE), 540, y) + 30
+    iy = y
+    place(c, circle_badge(250, WHITE, emoji("🎁", 150), ring=GOLD), 540, iy + 125, sh=True, anchor="mid")
+    place(c, circle_badge(140, RED, emoji("🎄", 84), ring=WHITE), 820, iy + 140, sh=True, anchor="mid")
+    place(c, circle_badge(140, WHITE, emoji("💶", 84), ring=GOLD), 260, iy + 140, sh=True, anchor="mid")
+    y = iy + 290
+    RW, RH = 920, 128
+    rows = [(check_badge(84), "فقط همون ماهی که پول اومده", "حساب میشه"),
+            (no_sign(84), "پخش روی ۶ ماه", "قانون قدیمیه"),
+            (emoji("⚠️", 80), "پخش کرد؟ ظرف یک ماه", "Widerspruch")]
+    for ic, l1, l2 in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 32, fill=WHITE)
+        it.alpha_composite(ic, (RW - 26 - ic.width, (RH - ic.height) // 2))
+        txt = F(l1, "Black", 560, 48, INK, pad=4)
+        it.alpha_composite(txt, (RW - 26 - 84 - 22 - txt.width, (RH - txt.height) // 2))
+        latin = all(ord(ch) < 128 for ch in l2)
+        lab = T(l2, la("Bold", 34), WHITE, pad=2) if latin else F(l2, "Black", 220, 34, WHITE, pad=2)
+        de = pill(lab, RED if latin else (70, 90, 120), 16, 8, r=18)
+        it.alpha_composite(de, (22, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 18
+    y += 26
+    place(c, pill(T("§ 11 SGB II", la("Black", 58), WHITE, pad=4), RED, 46, 16), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Weihnachtsgeld-Jobcenter": c_weihnachtsgeld_jobcenter,
     "Wegweiser-Januar-2027": c_januar_2027,
     "Wegweiser-25a": c_25a,
     "Wegweiser-25b": c_25b,
