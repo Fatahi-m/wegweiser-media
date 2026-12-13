@@ -29,21 +29,23 @@ def page(L,i,sl):
     bg='radial-gradient(120% 90% at 50% 15%,#1f7a4a,#0b3a22 60%,#06210f)' if K else 'radial-gradient(120% 90% at 50% 15%,#1d3f8f,#0b1b4d 60%,#050c26)'
     h='@wegweiser_kurdi · wegweiser-news.de/ku' if K else '@wegweiser_farsi · wegweiser-news.de/fa'
     nm='KURDI' if K else 'FARSI'
+    hn='@wegweiser_kurdi' if K else '@wegweiser_farsi'
+    site='wegweiser-news.de/ku' if K else 'wegweiser-news.de/fa'
     kind,t,body=sl
     css=f'''<meta charset=utf-8><style>
 @font-face{{font-family:V;src:url({W}/Vazirmatn-Black.ttf);font-weight:900}}@font-face{{font-family:V;src:url({W}/Vazirmatn-Bold.ttf);font-weight:700}}
 *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1350px;background:{bg};color:#fff;font-family:V;direction:rtl;position:relative;overflow:hidden}}
-.g{{color:#ffd166}}.wm{{position:absolute;left:50%;top:50%;width:900px;margin:-450px;opacity:.05}}
-.hd{{position:absolute;top:50px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between;direction:ltr}}.hd img{{width:84px}}.hd b{{font:900 34px V;letter-spacing:2px}}.hd b i{{font-style:normal;font-size:20px;letter-spacing:5px;opacity:.8}}
-.pg{{font:900 30px V;opacity:.7}}
-.ft{{position:absolute;bottom:46px;left:0;right:0;text-align:center;direction:ltr;font:700 26px V;opacity:.8}}
-.box{{position:absolute;left:80px;right:80px;top:210px;bottom:130px;display:flex;flex-direction:column;justify-content:center}}
+.g{{color:#ffd166}}.wm{{position:absolute;left:50%;top:50%;width:900px;margin:-450px;opacity:.07}}
+.hd{{position:absolute;top:34px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px;direction:ltr}}.hd img{{width:118px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}}.hd .nm{{display:flex;flex-direction:column;text-align:left}}.hd b{{font:900 46px/1.05 V;letter-spacing:2px}}.hd b i{{font-style:normal;font-size:26px;letter-spacing:6px;color:#ffd166}}.hd small{{font:700 26px V;opacity:.85;margin-top:6px}}
+.pg{{position:absolute;top:44px;left:44px;font:900 26px V;opacity:.6;direction:ltr}}
+.ft{{position:absolute;bottom:34px;left:60px;right:60px;text-align:center;direction:ltr;font:900 28px V;padding:16px 20px;border-radius:40px;background:rgba(0,0,0,.28);border:2px solid rgba(255,209,102,.7)}}.ft span{{color:#ffd166}}
+.box{{position:absolute;left:80px;right:80px;top:200px;bottom:120px;display:flex;flex-direction:column;justify-content:center}}
 .n{{width:110px;height:110px;border-radius:30px;background:#ffd166;color:#1a1405;font:900 64px/110px V;text-align:center;margin-bottom:30px}}
 h1{{font:900 66px/1.35 V;margin-bottom:34px}}p{{font:700 37px/1.65 V;margin-bottom:22px}}
 .li{{display:flex;gap:24px;align-items:flex-start;font:700 42px/1.5 V;margin-bottom:26px}}.li span{{flex:none;width:62px;height:62px;border-radius:50%;background:rgba(255,209,102,.18);border:3px solid #ffd166;color:#ffd166;font:900 36px/56px V;text-align:center}}
 </style>'''
     logo=f'{W}/logo-{L}.png'
-    hd=f'<img class=wm src="{logo}"><div class=hd><img src="{logo}"><b>WEGWEISER <i>{nm}</i></b><span class=pg>{i+1}/{len(S[L])}</span></div>'
+    hd=f'<img class=wm src="{logo}"><span class=pg>{i+1}/{len(S[L])}</span><div class=hd><img src="{logo}"><div class=nm><b>WEGWEISER <i>{nm}</i></b><small>{hn}</small></div></div>'
     if kind=='cover':
         inner=f'<h1 style="font-size:82px;text-align:center">{t}</h1><p style="text-align:center;font-size:44px;opacity:.9">{body}</p><p style="text-align:center;margin-top:60px"><span style="background:#ffd166;color:#1a1405;padding:16px 40px;border-radius:50px;font:900 40px V">{"بخوێنەوە 👈" if K else "ورق بزن 👈"}</span></p>'
     elif kind=='list':
@@ -54,8 +56,8 @@ h1{{font:900 66px/1.35 V;margin-bottom:34px}}p{{font:700 37px/1.65 V;margin-bott
     else:
         lab=('هۆکاری ' if K else 'دلیل ')
         inner=(f'<div class=n>{kind}</div>' if kind else '')+f'<h1>{t}</h1>'+''.join(f'<p>{x}</p>' for x in body)
-    src='<div style="position:absolute;bottom:90px;left:0;right:0;text-align:center;direction:ltr;font:700 22px V;opacity:.6">Vosoughi, Roy &amp; Aral, Science 2018</div>' if i==2 else ''
-    return css+hd+f'<div class=box>{inner}</div>'+src+f'<div class=ft>{h}</div>'
+    src='<div style="position:absolute;bottom:118px;left:0;right:0;text-align:center;direction:ltr;font:700 22px V;opacity:.6">Vosoughi, Roy &amp; Aral, Science 2018</div>' if i==2 else ''
+    return css+hd+f'<div class=box>{inner}</div>'+src+f'<div class=ft>IG · TikTok <span>{hn}</span> &nbsp;|&nbsp; {site}</div>'
 if __name__=='__main__':
     out=sys.argv[1]
     for L in S:
