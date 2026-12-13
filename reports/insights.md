@@ -1,10 +1,10 @@
-# Insights for the topic agent – week from 07.12.2026 (from weekly report 06.12.2026)
+# Insights for the topic agent – week from 14.12.2026 (from weekly report 13.12.2026)
 
-1. **"You CAN / there is a way" residence angle is the proven hit – 2 weeks in a row.** Duldung "3 of 4 types have a path" (fa 38.2K / ku 12.4K, 44 comments each) after "Einbürgerung without NE" (now fa 47.6K / ku 32.8K). Plan 2 per page this week, e.g. Gestattung → which way to a residence, Beschäftigungsduldung → § 25b, Ausbildungsduldung → residence, "Asyl abgelehnt – these 3 ways are still open". Check PLAYBOOK §7 for repeats.
-2. **Hook formula:** "[your status]? → X of Y have a way 👇" + ✅/❌ list + comment question about the viewer's own card/status at the end. These got 44–94 comments; news without such a question 2–12.
-3. **Money news with a concrete number posted within 3 days of the decision works on Farsi** (Regelsatz 563 € fa 15.5K). Next candidates: what changes on 01.01.2027 for Jobcenter/Kindergeld/Mindestlohn (verify in laws/), Wohngeld 2027.
-4. **Fact-check "fake news" format works on both pages** (Kindergeld 300 € bonus fake: fa 7.9K / ku 6.4K, top like rates). Use one per week when a rumour circulates.
-5. **Kurdish TikTok: post every day and don't skip Kurdish versions.** ku missed 02.12, 03.12, 05.12 (Jan-prices went to IG only); fa missed 02.12, 03.12. One TikTok per page per day at ~17–18 h.
-6. **Hidden-money topics need a stronger "you lose money" hook** – Bildung & Teilhabe had the best save/share rate (2 % / 2 %) but only 2.7K views. Lead with the amount + "most people never claim it".
-7. **Instagram: refill the Farsi queue now (only 4 left → empty ~10.12)** with the TikTok winners (Duldung types, Einbürgerung without NE, Regelsatz/1-January news). IG reach is flat at ~200–350 plays whatever the topic; date-bound "until 31.12" is still the best IG reel on both pages → one more date-bound IG reel before 20.12.
-8. **Likes are fine** (fa 4.7 %, ku 7.1 %, both up). Measure success by views per video and comments, not like rate.
+1. **Residence path / Einbürgerung / permanent residence = core format (3 weeks in a row).** This week: "Two permanent residences – NE or § 9a?" fa 45.9K in 1 day / ku 19.0K, "Pass ohne Heimatpass" fa 41.4K / ku 14.2K. Plan at least 3 per page this week, e.g. "Niederlassungserlaubnis mit § 25 Abs. 2 – wann?", "Einbürgerung mit Jobcenter – geht das?", "Ehepartner mit einbürgern", "§ 25b vs § 25a – welche passt?". Check PLAYBOOK §7 for repeats.
+2. **Hook formula that works:** "[your situation]? → you can still …" or "Germany has TWO … – which is better for YOU?" + ✅/❌ list + a comment question about the viewer's own card at the end (50–66 comments vs 5–8 without).
+3. **No party-politics news** (AfD prime minister: fa 3.5K / ku 2.0K). Only cover politics if a residence/Jobcenter rule concretely changes – and then lead with the rule, not the party.
+4. **Post a TikTok every day on both pages.** 08.12, 09.12 and 13.12 were empty on both (4 videos instead of 7). Prepare 2 spare evergreen videos per page so no day stays empty.
+5. **Kurdi captions must be Kurdish** – the Kurdi AfD TikTok went out with the Persian caption, hashtags and /fa link. Check language + link (/ku) before every Kurdi post.
+6. **Posting time is flexible:** Sat 14:05 gave the best video of the week; 14–19 h all fine. Consistency matters more than the hour.
+7. **Instagram:** put the TikTok winners on Farsi IG now (Pass-3-Fehler, Pass-ohne-Heimatpass, Duldung-4-Arten, two permanent residences are still missing). Avoid duplicates (Kurdi "1 January prices" went out twice) and sync queue-ku.json with what is live.
+8. **Likes are fine:** like rate dips when a video goes wide; weekly likes are at a record (fa +8.3K, ku +5.1K). Judge by views and comments.
