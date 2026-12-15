@@ -18,7 +18,7 @@ for L,(cls,logo,nm,l1,l2) in T.items():
 <div id="nb" style="top:44px"><img src="{logo}" style="width:120px;height:120px"><div class="t" style="font-size:48px">WEGWEISER<span>{nm}</span></div></div>
 <div class="hl" style="top:270px;font-size:96px;line-height:1.3">{l1}<br><span style="font-size:62px">{l2}</span></div>
 <div class="pp" style="background:linear-gradient(150deg,#1f2937,#0f172a);gap:20px"><b style="font-size:44px">ANMELDUNG</b><i style="font-size:140px;font-style:normal">🏠</i><small>Meldebehörde</small></div>
-<div class="stamp" style="left:330px;font-size:64px">BIS 50.000 €</div>
+<div class="stamp" style="left:330px;font-size:64px;direction:ltr">BIS 50.000 €</div>
 <div class="para" style="font-size:150px">§ 54 BMG</div>
 <div class="tags"><span>Bußgeld</span><span>Post</span><span>Jobcenter</span></div>
 <div id="vig"></div></div><script>let seed=7;const rnd=()=>{{seed=(seed*16807)%2147483647;return seed/2147483647}};const st=document.getElementById('stars');
