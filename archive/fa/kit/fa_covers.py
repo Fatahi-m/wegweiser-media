@@ -1486,7 +1486,41 @@ def c_weihnachtsgeld_jobcenter():
     place(c, pill(T("§ 11 SGB II", la("Black", 58), WHITE, pad=4), RED, 46, 16), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Check promo (Niederlassung / Einbürgerung check tool) =======================
+def light_dot(d_, col):
+    k = 3; s = d_ * k; b = Image.new("RGBA", (s, s), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+    bd.ellipse((0, 0, s - 1, s - 1), fill=col, outline=WHITE, width=int(s * 0.07))
+    bd.ellipse((s * 0.22, s * 0.16, s * 0.46, s * 0.36), fill=(255, 255, 255, 110))
+    return b.resize((d_, d_), Image.LANCZOS)
+
+def c_check_promo():
+    c = background([(540, 820, 430, GREEN, 50), (860, 1400, 320, GOLD, 45), (200, 1420, 300, RED, 45)])
+    frame(c, "ابزار رایگان", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("کی می‌تونی درخواست بدی؟", "Black", 960, 100, WHITE), 540, y) - 4
+    y = place(c, F("اقامت دائم یا پاسپورت", "Black", 960, 92, GOLD), 540, y, sh=True) + 26
+    iy = y
+    place(c, rcard(380, para="?"), 330, iy + 20, sh=True, rot=6)
+    place(c, passport(190), 790, iy, sh=True, rot=-7)
+    place(c, circle_badge(150, WHITE, emoji("⏱️", 90), ring=GOLD), 590, iy + 250, sh=True, anchor="mid")
+    y = iy + 330
+    y = place(c, pill(F("توی ۲ دقیقه خودت چک کن", "Black", 860, 60, INK, pad=4), GOLD, 44, 16), 540, y, sh=True) + 34
+    RW, RH = 920, 112
+    rows = [((46, 204, 135), "سبز: می‌تونی درخواست بدی"), (GOLD, "زرد: یکی دو شرط کمه"), (RED, "قرمز: هنوز نه")]
+    for col, txt_ in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 32, fill=WHITE)
+        dot = light_dot(78, col)
+        it.alpha_composite(dot, (RW - 28 - 78, (RH - 78) // 2))
+        txt = F(txt_, "Black", 740, 52, INK, pad=4)
+        it.alpha_composite(txt, (RW - 28 - 78 - 24 - txt.width, (RH - txt.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 20
+    place(c, pill(hstack([T("wegweiser-news.de/fa", la("Bold", 46), WHITE, pad=4), emoji("🔗", 50)], 14), RED, 40, 16), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Check-Promo": c_check_promo,
     "Wegweiser-Weihnachtsgeld-Jobcenter": c_weihnachtsgeld_jobcenter,
     "Wegweiser-Januar-2027": c_januar_2027,
     "Wegweiser-25a": c_25a,
