@@ -26,3 +26,9 @@
 - both | Wohngeld 2027 nach dem Bundestag-Beschluss 11.12.: keine Erhöhung, Freibetrag Schwerbehinderung (GdB 50–90 / PG 1–2?) – nur mit dem beschlossenen Text posten, Bundesrat folgt (law watch) – https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-wohngeldgesetz-1238714
 - both | Über 60 + Jobcenter: Schutz vor Zwangsrente endet 31.12. – aber Regierung will die Regel abschaffen (⚠️ geplant); was du tun kannst (Widerspruch 1 Monat) (law watch) – https://www.ihre-vorsorge.de/rente/nachrichten/grundsicherungsgeld-zwangsverrentung-ab-2027-unwahrscheinlich
 - fa | Kindergeld 267 €? Stand Dezember: noch nicht beschlossen – was im Januar sicher kommt und was nicht (Korrektur-Angle zum 2027-Video) (law watch) – https://www.bundestakt.de/gesetze/einkommensteuerreformgesetz-2027-338787
+
+## 2026-12-16 (law watch)
+- both | Wohngeld 2027 entschieden: keine Kürzung, keine Erhöhung, Freibetrag nur GdB 100/Pflegegrad 3+, nur noch aufs Konto – post 19./20.12. only after the Bundesrat result of 18.12. (law watch) – https://www.gegen-hartz.de/news/wohngeld-reform-2027-beschlossen-tabelle-zeigt-was-sich-jetzt-ab-2027-aendert
+- both | AsylbLG: 25 € Sofortzuschlag für Kinder fällt ab Januar 2027 weg (bestehende Bewilligungen bis spätestens 31.05.2027) – Bundesrat 18.12. abwarten (law watch) – https://www.gegen-hartz.de/?p=255816
+- both | Tanken ab Januar: Tankrabatt + 12-Uhr-Regel enden, Preisdeckel frühestens 06.01. und nur per Verordnung (Bundesrat 18.12., evtl. Vermittlungsausschuss) (law watch) – https://www.mobiflip.de/spritpreisdeckel-beschlossen-was-sich-2027-beim-tanken-aendert/
+- fa | Kindergeld im Januar: 259 € statt 267 € – Steuerreform immer noch nicht beschlossen (Korrektur-Angle) (law watch) – https://wirtschaftsjournal.com/kindergeld-267-euro-2027-steuerreform-streit-zeitplan/
