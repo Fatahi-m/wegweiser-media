@@ -1519,7 +1519,38 @@ def c_check_promo():
     place(c, pill(hstack([T("wegweiser-news.de/fa", la("Bold", 46), WHITE, pad=4), emoji("🔗", 50)], 14), RED, 40, 16), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Pass – 3 Fehler (5 Jahre, noch kein Pass) =======================
+def c_pass_3_fehler():
+    c = background([(540, 820, 430, RED, 50), (860, 1420, 320, GOLD, 45), (200, 560, 280, BLUE, 60)])
+    frame(c, "پاس آلمانی", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("۵ ساله آلمانی ولی", "Black", 960, 100, WHITE), 540, y) - 8
+    y = place(c, F("هنوز پاسپورت نگرفتی؟", "Black", 960, 100, WHITE), 540, y) - 2
+    y = place(c, F("این ۳ اشتباه رو نکن!", "Black", 960, 96, GOLD), 540, y, sh=True) + 24
+    iy = y
+    place(c, passport(220), 300, iy, sh=True, rot=6)
+    place(c, circle_badge(160, WHITE, T("3", la("Black", 104), RED, pad=2), ring=GOLD), 700, iy + 80, sh=True, anchor="mid")
+    place(c, circle_badge(120, WHITE, emoji("❌", 64), ring=RED), 860, iy + 230, sh=True, anchor="mid")
+    y = iy + 330
+    LIGHT_R = (236, 64, 58)
+    rows = [("فقط اقامت قانونی حسابه", "Duldung zählt nicht"),
+            ("A2 کافی نیست", "mind. B1 + Einbürgerungstest"),
+            ("با این اقامت‌ها مستقیم نمیشه", "§ 25 Abs. 3 · § 24 · Studium")]
+    for main, sub in rows:
+        card = Image.new("RGBA", (940, 150), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+        cd.rounded_rectangle((0, 0, 939, 149), 38, fill=(248, 246, 240))
+        inner = Image.new("RGBA", (44, 44), (0, 0, 0, 0)); xd = ImageDraw.Draw(inner)
+        xd.line((4, 4, 40, 40), fill=WHITE, width=11); xd.line((40, 4, 4, 40), fill=WHITE, width=11)
+        b = circle_badge(100, LIGHT_R, inner); card.alpha_composite(b, (940 - 28 - 100, 25))
+        m = F(main, "Black", 740, 52, INK, pad=2); card.alpha_composite(m, (790 - m.width, 12))
+        sb = F(sub, "SemiBold", 740, 38, (70, 86, 110), latin=True, pad=2); card.alpha_composite(sb, (790 - sb.width, 88))
+        y = place(c, card, 540, y, sh=True) + 16
+    y += 16
+    place(c, pill(hstack([T("§ 10 StAG", la("Black", 50), WHITE, pad=4), F("منبع:", "Black", 300, 50, WHITE, pad=4)], 16), RED, 44, 16), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Pass-3-Fehler": c_pass_3_fehler,
     "Wegweiser-Check-Promo": c_check_promo,
     "Wegweiser-Weihnachtsgeld-Jobcenter": c_weihnachtsgeld_jobcenter,
     "Wegweiser-Januar-2027": c_januar_2027,
