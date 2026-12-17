@@ -1549,7 +1549,38 @@ def c_pass_3_fehler():
     place(c, pill(hstack([T("§ 10 StAG", la("Black", 50), WHITE, pad=4), F("منبع:", "Black", 300, 50, WHITE, pad=4)], 16), RED, 44, 16), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Pass ohne Heimatpass (Identitätsnachweis in Stufen) =======================
+def c_pass_ohne_heimatpass():
+    c = background([(540, 820, 430, BLUE, 55), (860, 1420, 320, GOLD, 45), (200, 560, 280, GREEN, 50)])
+    frame(c, "پاس آلمانی", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("پاسپورت کشورت رو نداری؟", "Black", 960, 96, WHITE), 540, y) - 6
+    y = place(c, F("بازم می‌تونی پاس بگیری!", "Black", 960, 96, GOLD), 540, y, sh=True) + 24
+    iy = y
+    place(c, passport(200), 300, iy, sh=True, rot=6)
+    place(c, circle_badge(150, WHITE, emoji("🪪", 90), ring=GOLD), 690, iy + 80, sh=True, anchor="mid")
+    place(c, circle_badge(120, WHITE, emoji("✅", 64), ring=GREEN), 850, iy + 220, sh=True, anchor="mid")
+    y = iy + 300
+    y = place(c, pill(F("۴ مرحله برای اثبات هویت", "Black", 860, 56, INK, pad=4), GOLD, 44, 16), 540, y, sh=True) + 26
+    rows = [("۱", "پاسپورت یا کارت ملی", "Pass / ID-Karte"),
+            ("۲", "مدارک رسمی دیگه", "Geburtsurkunde · Führerschein"),
+            ("۳", "مدارک غیررسمی", "Zeugnis · Heiratsurkunde"),
+            ("۴", "شاهد و حرف خودت", "Zeugen · eigene Angaben")]
+    RW, RH = 940, 132
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 34, fill=(248, 246, 240))
+        num = circle_badge(80, GOLD, F(n, "Black", 60, 52, INK, pad=2))
+        it.alpha_composite(num, (RW - 28 - 80, (RH - 80) // 2))
+        m = F(fa_t, "Black", 700, 50, INK, pad=2); it.alpha_composite(m, (RW - 28 - 80 - 22 - m.width, 10))
+        sb = F(de_t, "SemiBold", 700, 34, (70, 86, 110), latin=True, pad=2); it.alpha_composite(sb, (RW - 28 - 80 - 22 - sb.width, 76))
+        y = place(c, it, 540, y, sh=True) + 10
+    y += 2
+    place(c, pill(hstack([T("§ 10 StAG · BVerwG 1 C 36.19", la("Black", 40), WHITE, pad=4), F("منبع:", "Black", 300, 40, WHITE, pad=4)], 14), RED, 40, 14), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Pass-ohne-Heimatpass": c_pass_ohne_heimatpass,
     "Wegweiser-Pass-3-Fehler": c_pass_3_fehler,
     "Wegweiser-Check-Promo": c_check_promo,
     "Wegweiser-Weihnachtsgeld-Jobcenter": c_weihnachtsgeld_jobcenter,
