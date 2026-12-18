@@ -1579,7 +1579,44 @@ def c_pass_ohne_heimatpass():
     place(c, pill(hstack([T("§ 10 StAG · BVerwG 1 C 36.19", la("Black", 40), WHITE, pad=4), F("منبع:", "Black", 300, 40, WHITE, pad=4)], 14), RED, 40, 14), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Duldung – 4 Arten (§ 60a–60d) =======================
+def c_duldung_4_arten():
+    c = background([(540, 820, 430, GREEN, 45), (860, 1420, 320, GOLD, 45), (200, 560, 280, RED, 50)])
+    frame(c, "دولدونگ", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("دولدونگ داری؟", "Black", 960, 120, WHITE), 540, y) - 6
+    y = place(c, F("۳ تا از ۴ نوعش راه اقامت داره!", "Black", 920, 84, GOLD), 540, y, sh=True) + 40
+    iy = y
+    place(c, circle_badge(170, WHITE, F("۴", "Black", 120, 120, INK, pad=2), ring=GOLD), 540, iy + 95, sh=True, anchor="mid")
+    place(c, circle_badge(130, GREEN, emoji("🪪", 74), ring=WHITE), 290, iy + 95, sh=True, anchor="mid")
+    place(c, circle_badge(130, WHITE, emoji("📄", 74), ring=GOLD), 790, iy + 95, sh=True, anchor="mid")
+    y = iy + 230
+    LIGHT_R = (236, 64, 58)
+    def xmark():
+        inner = Image.new("RGBA", (40, 40), (0, 0, 0, 0)); xd = ImageDraw.Draw(inner)
+        xd.line((4, 4, 36, 36), fill=WHITE, width=10); xd.line((36, 4, 4, 36), fill=WHITE, width=10)
+        return circle_badge(84, LIGHT_R, inner)
+    rows = [(True, "§ 60a", "دولدونگ معمولی", "6 Jahre (mit Kind 4) → § 25b"),
+            (False, "§ 60b", "هویت نامشخص", "keine Arbeit · Zeit zählt nicht"),
+            (True, "§ 60c", "دولدونگ آموزشی", "Ausbildung + Arbeit → § 19d"),
+            (True, "§ 60d", "دولدونگ کاری", "30 Monate → § 25b Abs. 6")]
+    RW, RH = 940, 140
+    for ok, para, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 34, fill=(248, 246, 240))
+        b = check_badge(84) if ok else xmark()
+        it.alpha_composite(b, (RW - 26 - 84, (RH - 84) // 2))
+        m = F(fa_t, "Black", 470, 52, INK, pad=2); it.alpha_composite(m, (RW - 26 - 84 - 22 - m.width, 12))
+        sb = F(de_t, "SemiBold", 600, 34, (70, 86, 110), latin=True, pad=2); it.alpha_composite(sb, (RW - 26 - 84 - 22 - sb.width, 84))
+        pp = pill(T(para, la("Black", 50), INK if ok else WHITE, pad=2), GOLD if ok else LIGHT_R, 22, 8, r=22)
+        it.alpha_composite(pp, (24, 18))
+        y = place(c, it, 540, y, sh=True) + 20
+    y += 24
+    place(c, pill(hstack([T("§§ 60a–60d AufenthG", la("Black", 44), WHITE, pad=4), F("منبع:", "Black", 300, 44, WHITE, pad=4)], 14), RED, 40, 14), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
+    "Wegweiser-Duldung-4-Arten": c_duldung_4_arten,
     "Wegweiser-Pass-ohne-Heimatpass": c_pass_ohne_heimatpass,
     "Wegweiser-Pass-3-Fehler": c_pass_3_fehler,
     "Wegweiser-Check-Promo": c_check_promo,
