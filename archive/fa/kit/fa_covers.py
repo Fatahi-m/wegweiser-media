@@ -1615,7 +1615,41 @@ def c_duldung_4_arten():
     place(c, pill(hstack([T("§§ 60a–60d AufenthG", la("Black", 44), WHITE, pad=4), F("منبع:", "Black", 300, 44, WHITE, pad=4)], 14), RED, 40, 14), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Strom + Benzin 2027 =======================
+def c_strom_benzin_2027():
+    c = background([(540, 820, 430, GOLD, 45), (860, 1420, 320, GREEN, 45), (200, 560, 280, RED, 50)])
+    frame(c, "۲۰۲۷", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("۲۰۲۷ برق ارزون میشه", "Black", 960, 108, WHITE), 540, y) - 6
+    y = place(c, F("بنزین چی؟", "Black", 960, 120, GOLD), 540, y, sh=True) + 34
+    iy = y
+    place(c, circle_badge(220, WHITE, emoji("⚡", 140), ring=GOLD), 330, iy + 115, sh=True, anchor="mid")
+    place(c, circle_badge(220, RED, emoji("⛽", 140), ring=WHITE), 750, iy + 115, sh=True, anchor="mid")
+    place(c, circle_badge(120, WHITE, emoji("💶", 70), ring=GREEN), 540, iy + 200, sh=True, anchor="mid")
+    y = iy + 290
+    LIGHT_R = (236, 64, 58)
+    def xmark():
+        inner = Image.new("RGBA", (40, 40), (0, 0, 0, 0)); xd = ImageDraw.Draw(inner)
+        xd.line((4, 4, 36, 36), fill=WHITE, width=10); xd.line((36, 4, 4, 36), fill=WHITE, width=10)
+        return circle_badge(84, LIGHT_R, inner)
+    rows = [(check_badge(84), "برق: مالیات کم میشه", "≈ 2 ct / kWh", GREEN),
+            (check_badge(84), "بنزین: سقف قیمت میاد", "Spritpreisdeckel", GOLD),
+            (xmark(), "تخفیف بنزین تموم میشه", "Tankrabatt ≈ 17 ct", LIGHT_R)]
+    RW, RH = 940, 140
+    for b, fa_t, de_t, col in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 34, fill=(248, 246, 240))
+        it.alpha_composite(b, (RW - 26 - 84, (RH - 84) // 2))
+        m = F(fa_t, "Black", 700, 52, INK, pad=2); it.alpha_composite(m, (RW - 26 - 84 - 22 - m.width, 12))
+        sb = F(de_t, "SemiBold", 700, 38, (70, 86, 110), latin=True, pad=2); it.alpha_composite(sb, (RW - 26 - 84 - 22 - sb.width, 82))
+        y = place(c, it, 540, y, sh=True) + 20
+    y += 16
+    y = place(c, pill(F("قیمت برقت رو چک کن!", "Black", 860, 58, INK, pad=4), GOLD, 44, 16), 540, y, sh=True, rot=-1) + 24
+    place(c, pill(hstack([T("Bundesregierung", la("Black", 44), WHITE, pad=4), F("منبع:", "Black", 300, 44, WHITE, pad=4)], 14), RED, 40, 14), 540, y, sh=True, rot=1)
+    return c
+
 JOBS = {
+    "Wegweiser-Strom-Benzin-2027": c_strom_benzin_2027,
     "Wegweiser-Duldung-4-Arten": c_duldung_4_arten,
     "Wegweiser-Pass-ohne-Heimatpass": c_pass_ohne_heimatpass,
     "Wegweiser-Pass-3-Fehler": c_pass_3_fehler,
