@@ -46,6 +46,7 @@ Goal: the user only picks topics and approves texts; Claude makes voice + video;
 - (06.12.2026, weekly report) "You CAN / X of Y have a way" residence videos are the repeatable hit (Duldung types fa 38.2K / ku 12.4K after Einbürgerung-ohne-NE fa 47.6K / ku 32.8K): identity hook + ✅/❌ list + comment question about the viewer's own status. Instagram reach is flat (~200–350 plays) regardless of topic; the TikTok winners must also go into queue.json/queue-ku.json. Skipped TikTok days (fa 2, ku 3 this week) are the main lost reach.
 
 - (13.12.2026, weekly report) Residence path / Einbürgerung / permanent-residence "you can / which is better" videos are the core TikTok format (3 weeks, fa 30–47K, ku 14–19K); party-politics news (AfD) flopped on both (3.5K / 2.0K) → politics only when a concrete residence/Jobcenter rule changes. Kurdi posts must carry the Kurdish caption and /ku link (check before posting).
+- (20.12.2026, weekly report) Data source: vidIQ credits (150/month) run out before the weekly report – they are empty until 13.01.2027. Per-video numbers need Metricool with Instagram + TikTok connected (brand 7395074, only YouTube so far); other agents should not spend vidIQ credits in the week before the Sunday report.
 
 ## More lessons from the WEGWEISER chat (the user's main working chat, Oct–Nov 2026)
 - **Cover intro (how it was done, 26.10):** render the reel, then overlay the cover for the first sentence (~8 s) with a gentle zoom and fade out:
