@@ -1648,7 +1648,46 @@ def c_strom_benzin_2027():
     place(c, pill(hstack([T("Bundesregierung", la("Black", 44), WHITE, pad=4), F("منبع:", "Black", 300, 44, WHITE, pad=4)], 14), RED, 40, 14), 540, y, sh=True, rot=1)
     return c
 
+# ======================= Nebenkosten-Nachzahlung – Jobcenter/Sozialamt =======================
+def nk_bill(w):
+    h = int(w * 1.0); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k
+    d.rounded_rectangle((0, 0, W2 - 1, H2 - 1), 22 * k, fill=(250, 249, 244))
+    t = T("Nebenkosten-", la("Black", int(H2 * 0.08)), (60, 66, 80), pad=0); s.alpha_composite(t, (int(W2 * 0.08), int(H2 * 0.07)))
+    t = T("abrechnung", la("Black", int(H2 * 0.08)), (60, 66, 80), pad=0); s.alpha_composite(t, (int(W2 * 0.08), int(H2 * 0.17)))
+    d.line((int(W2 * 0.08), int(H2 * 0.3), int(W2 * 0.92), int(H2 * 0.3)), fill=(210, 206, 196), width=3 * k)
+    for i, f in enumerate([0.84, 0.7, 0.78, 0.55]):
+        y = int(H2 * (0.38 + i * 0.09)); d.rounded_rectangle((int(W2 * 0.08), y, int(W2 * f), y + 12 * k), 6 * k, fill=(224, 222, 214))
+    t = T("Nachzahlung: ? €", la("Black", int(H2 * 0.085)), RED, pad=0); s.alpha_composite(t, (int(W2 * 0.08), int(H2 * 0.8)))
+    return s.resize((w, h), Image.LANCZOS)
+
+def c_nachzahlung_jobcenter():
+    c = background([(540, 800, 430, GOLD, 45), (860, 1400, 320, RED, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "قبض Nachzahlung", handle="@wegweiser_farsi")
+    y = 296
+    y = place(c, F("قبض Nachzahlung اومده؟", "Black", 960, 96, WHITE), 540, y) - 6
+    y = place(c, F("صبر کن! شاید لازم نباشه خودت بدی", "Black", 980, 70, GOLD), 540, y, sh=True) + 26
+    iy = y
+    place(c, nk_bill(320), 470, iy, sh=True, rot=-5)
+    place(c, circle_badge(170, WHITE, emoji("🏛️", 100), ring=GOLD), 820, iy + 150, sh=True, anchor="mid")
+    place(c, coin(70), 190, iy + 120, sh=True, anchor="mid")
+    y = iy + 365
+    rows = [("Jobcenter", "زیر سن بازنشستگی", GOLD), ("Sozialamt", "بازنشسته", GOLD), ("Wohngeld", "می‌گیری؟ باز هم می‌تونی", GREEN)]
+    RW, RH = 940, 112
+    for de_t, fa_t, col in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 32, fill=(248, 246, 240))
+        b = check_badge(72, GREEN); it.alpha_composite(b, (RW - 24 - 72, (RH - 72) // 2))
+        m = F(fa_t, "Black", 480, 48, INK, pad=2); it.alpha_composite(m, (RW - 24 - 72 - 20 - m.width, (RH - m.height) // 2))
+        dp = pill(T(de_t, la("Black", 40), INK, pad=2), col, 22, 8, r=22); it.alpha_composite(dp, (24, (RH - dp.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y = place(c, F("حتی اگه ازشون پول نمی‌گیری!", "Black", 940, 54, WHITE), 540, y + 2) + 12
+    y = place(c, pill(F("همون ماهی که قبض رسید درخواست بده", "Black", 880, 52, WHITE, pad=4), RED, 40, 16), 540, y, sh=True, rot=-1) + 18
+    place(c, pill(T("§ 22 SGB II  ·  § 35 SGB XII", la("Bold", 36), INK, pad=4), GOLD, 30, 10), 540, y, sh=True, rot=1)
+    return c
+
 JOBS = {
+    "Wegweiser-Nachzahlung-Jobcenter": c_nachzahlung_jobcenter,
     "Wegweiser-Strom-Benzin-2027": c_strom_benzin_2027,
     "Wegweiser-Duldung-4-Arten": c_duldung_4_arten,
     "Wegweiser-Pass-ohne-Heimatpass": c_pass_ohne_heimatpass,
