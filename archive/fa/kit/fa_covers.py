@@ -1029,6 +1029,51 @@ def c_31_dez():
     place(c, pill(F("کدوم رو هنوز انجام ندادی؟", "Black", 800, 58, WHITE, pad=4), RED, 46, 18), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Nebenkostenabrechnung – 4 checks =======================
+def nk_bill_check(w):
+    h = int(w * 1.3); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k
+    d.rounded_rectangle((0, 0, W2 - 1, H2 - 1), 22 * k, fill=(250, 250, 252))
+    d.rounded_rectangle((0, 0, W2 - 1, int(H2 * 0.2)), 22 * k, fill=NAVY)
+    d.rectangle((0, int(H2 * 0.12), W2 - 1, int(H2 * 0.2)), fill=NAVY)
+    t = T("Nebenkosten", la("Black", int(H2 * 0.075)), WHITE, pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.04)))
+    t = T("abrechnung", la("Bold", int(H2 * 0.05)), SOFT, pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.125)))
+    f = la("SemiBold", int(H2 * 0.045)); fb = la("Black", int(H2 * 0.05))
+    rows = [("Heizung", "… €"), ("Wasser", "… €"), ("Müll", "… €"), ("Hausmeister", "… €")]
+    for i, (a, b) in enumerate(rows):
+        yy = int(H2 * (0.26 + i * 0.1))
+        s.alpha_composite(T(a, f, (70, 90, 120), pad=0), (int(W2 * 0.08), yy))
+        tb = T(b, f, INK, pad=0); s.alpha_composite(tb, (int(W2 * 0.92) - tb.width, yy))
+        d.line((W2 * 0.08, yy + H2 * 0.075, W2 * 0.92, yy + H2 * 0.075), fill=(220, 225, 235), width=2 * k)
+    d.rounded_rectangle((W2 * 0.06, H2 * 0.7, W2 * 0.94, H2 * 0.82), 12 * k, fill=(255, 236, 234))
+    s.alpha_composite(T("Nachzahlung", fb, RED, pad=0), (int(W2 * 0.1), int(H2 * 0.725)))
+    tb = T("?", fb, RED, pad=0); s.alpha_composite(tb, (int(W2 * 0.9) - tb.width, int(H2 * 0.725)))
+    s.alpha_composite(T("§ 556 BGB", la("Bold", int(H2 * 0.045)), (120, 135, 160), pad=0), (int(W2 * 0.08), int(H2 * 0.88)))
+    return s.resize((w, h), Image.LANCZOS)
+
+def c_nebenkosten():
+    c = background([(540, 860, 430, GOLD, 50), (860, 1380, 320, RED, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "هزینه‌های خونه", handle="@wegweiser_farsi")
+    y = 290
+    y = place(c, F("Nebenkostenabrechnung", "Black", 960, 92, WHITE, latin=True, pad=4), 540, y) - 2
+    y = place(c, F("اومده؟ اول چک کن، بعد بپرداز!", "Black", 980, 84, GOLD), 540, y, sh=True) + 28
+    iy = y
+    place(c, nk_bill_check(360), 540, iy, sh=True, rot=-3)
+    place(c, circle_badge(150, WHITE, emoji("🧾", 90), ring=GOLD), 220, iy + 150, sh=True, anchor="mid")
+    place(c, circle_badge(150, RED, emoji("🔍", 90), ring=WHITE), 860, iy + 150, sh=True, anchor="mid")
+    y = iy + int(360 * 1.3) + 60
+    rows = [("📅", "صاحبخونه ۱۲ ماه وقت داره"), ("❌", "تعمیرات جزوش نیست"),
+            ("📐", "متراژت درسته؟"), ("✍️", "اعتراض: کتبی، تا ۱۲ ماه")]
+    RW, RH = 920, 100
+    for i, (e, t) in enumerate(rows):
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        em = emoji(e, 58); it.alpha_composite(em, (RW - 30 - em.width, (RH - em.height) // 2))
+        txt = F(t, "Black", RW - 160, 52, INK, pad=4)
+        it.alpha_composite(txt, (RW - 30 - 58 - 22 - txt.width, (RH - txt.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 14
+    return c
+
 # ======================= Political asylum? (Siasi) =======================
 def c_siasi():
     c = background([(330, 900, 360, BLUE, 75), (760, 900, 320, (150, 160, 175), 45), (860, 420, 260, GOLD, 45), (540, 1480, 340, RED, 40)])
@@ -1707,6 +1752,7 @@ JOBS = {
     "Wegweiser-30-Ehegatte": c_30_ehegatte,
     "Wegweiser-5-Briefe": c_5_briefe,
     "Wegweiser-Siasi": c_siasi,
+    "Wegweiser-Nebenkostenabrechnung": c_nebenkosten,
     "Wegweiser-31-Dezember": c_31_dez,
     "Wegweiser-App-Promo": c_app_promo_rechner,
     "Wegweiser-Wohngeld": c_wohngeld,
