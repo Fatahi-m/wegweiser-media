@@ -1074,6 +1074,48 @@ def c_nebenkosten():
         y = place(c, it, 540, y, sh=True) + 14
     return c
 
+# ======================= Rundfunkbeitrag – Befreiung =======================
+def rb_bill(w):
+    h = int(w * 0.95); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k
+    d.rounded_rectangle((0, 0, W2 - 1, H2 - 1), 22 * k, fill=(250, 250, 252))
+    d.rounded_rectangle((0, 0, W2 - 1, int(H2 * 0.24)), 22 * k, fill=NAVY)
+    d.rectangle((0, int(H2 * 0.14), W2 - 1, int(H2 * 0.24)), fill=NAVY)
+    t = T("Rundfunkbeitrag", la("Black", int(H2 * 0.09)), WHITE, pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.07)))
+    t = T("18 €", la("Black", int(H2 * 0.30)), INK, pad=0); tx, ty = (W2 - t.width) // 2, int(H2 * 0.33)
+    s.alpha_composite(t, (tx, ty))
+    t2 = T("/ Monat", la("Bold", int(H2 * 0.075)), (110, 125, 150), pad=0); s.alpha_composite(t2, ((W2 - t2.width) // 2, int(H2 * 0.70)))
+    d.line((tx - 20 * k, ty + t.height * 0.85, tx + t.width + 20 * k, ty + t.height * 0.15), fill=RED, width=16 * k)
+    t3 = T("§ 4 RBStV", la("Bold", int(H2 * 0.06)), (120, 135, 160), pad=0); s.alpha_composite(t3, ((W2 - t3.width) // 2, int(H2 * 0.85)))
+    return s.resize((w, h), Image.LANCZOS)
+
+def c_rundfunk():
+    c = background([(540, 860, 430, GOLD, 50), (860, 1380, 320, GREEN, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "معافیت", handle="@wegweiser_farsi")
+    y = 295
+    y = place(c, F("هنوز Rundfunkbeitrag میدی؟", "Black", 960, 92, WHITE), 540, y) - 4
+    y = place(c, F("شاید معاف باشی!", "Black", 980, 120, GOLD), 540, y, sh=True) + 30
+    iy = y
+    place(c, rb_bill(440), 540, iy, sh=True, rot=-3)
+    place(c, circle_badge(150, WHITE, emoji("📺", 90), ring=GOLD), 205, iy + 200, sh=True, anchor="mid")
+    place(c, circle_badge(150, GREEN, emoji("✅", 90), ring=WHITE), 875, iy + 200, sh=True, anchor="mid")
+    y = iy + int(440 * 0.95) + 80
+    rows = [("✅", "Bürgergeld"), ("✅", "Sozialhilfe"), ("✅", "AsylbLG")]
+    RW, RH = 300, 96
+    items = []
+    for e, t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        em = emoji(e, 50); it.alpha_composite(em, (RW - 22 - em.width, (RH - em.height) // 2))
+        txt = T(t, la("Black", 42), INK, pad=4)
+        if txt.width > RW - 100: txt = txt.resize((RW - 100, int(txt.height * (RW - 100) / txt.width)), Image.LANCZOS)
+        it.alpha_composite(txt, (RW - 22 - 50 - 14 - txt.width, (RH - txt.height) // 2))
+        items.append(it)
+    y = place(c, hstack(items[::-1], 18), 540, y, sh=True) + 50
+    y = place(c, pill(F("درخواست با نامه‌ی Bescheid", "Black", 820, 60, WHITE, pad=4), BLUE, 46, 16), 540, y, sh=True, rot=1) + 34
+    place(c, pill(F("فقط Wohngeld یا ALG I؟ معاف نیستی", "Black", 860, 52, WHITE, pad=4), RED, 40, 14), 540, y, sh=True, rot=-1)
+    return c
+
 # ======================= Political asylum? (Siasi) =======================
 def c_siasi():
     c = background([(330, 900, 360, BLUE, 75), (760, 900, 320, (150, 160, 175), 45), (860, 420, 260, GOLD, 45), (540, 1480, 340, RED, 40)])
@@ -1753,6 +1795,7 @@ JOBS = {
     "Wegweiser-5-Briefe": c_5_briefe,
     "Wegweiser-Siasi": c_siasi,
     "Wegweiser-Nebenkostenabrechnung": c_nebenkosten,
+    "Wegweiser-Rundfunkbeitrag-Befreiung": c_rundfunk,
     "Wegweiser-31-Dezember": c_31_dez,
     "Wegweiser-App-Promo": c_app_promo_rechner,
     "Wegweiser-Wohngeld": c_wohngeld,
