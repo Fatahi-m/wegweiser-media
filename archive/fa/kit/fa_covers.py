@@ -1116,6 +1116,43 @@ def c_rundfunk():
     place(c, pill(F("فقط Wohngeld یا ALG I؟ معاف نیستی", "Black", 860, 52, WHITE, pad=4), RED, 40, 14), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Krankschreibung – sick note & dismissal =======================
+def ks_note(w):
+    h = int(w * 0.95); k = 2; s = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    W2, H2 = w * k, h * k
+    d.rounded_rectangle((0, 0, W2 - 1, H2 - 1), 22 * k, fill=(250, 250, 252))
+    d.rounded_rectangle((0, 0, W2 - 1, int(H2 * 0.24)), 22 * k, fill=RED)
+    d.rectangle((0, int(H2 * 0.14), W2 - 1, int(H2 * 0.24)), fill=RED)
+    t = T("Krankschreibung", la("Black", int(H2 * 0.09)), WHITE, pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.07)))
+    t = T("6 Wochen", la("Black", int(H2 * 0.17)), INK, pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.32)))
+    t = T("100 % Lohn", la("Black", int(H2 * 0.11)), GREEN, pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.54)))
+    t = T("danach Krankengeld ~70 %", la("Bold", int(H2 * 0.065)), (110, 125, 150), pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.71)))
+    t = T("EntgFG · KSchG", la("Bold", int(H2 * 0.06)), (120, 135, 160), pad=0); s.alpha_composite(t, ((W2 - t.width) // 2, int(H2 * 0.85)))
+    return s.resize((w, h), Image.LANCZOS)
+
+def c_krankschreibung():
+    c = background([(540, 860, 430, RED, 45), (860, 1380, 320, GOLD, 45), (200, 1420, 300, BLUE, 60)])
+    frame(c, "کار و بیماری", handle="@wegweiser_farsi")
+    y = 295
+    y = place(c, F("مریضی، پس اخراجت نمی‌کنن؟", "Black", 960, 92, WHITE), 540, y) - 4
+    y = place(c, F("اشتباهه!", "Black", 980, 130, GOLD), 540, y, sh=True) + 28
+    iy = y
+    place(c, ks_note(420), 540, iy, sh=True, rot=-3)
+    place(c, circle_badge(150, WHITE, emoji("🤒", 90), ring=GOLD), 205, iy + 190, sh=True, anchor="mid")
+    place(c, circle_badge(150, RED, emoji("⚠️", 90), ring=WHITE), 875, iy + 190, sh=True, anchor="mid")
+    y = iy + int(420 * 0.95) + 60
+    rows = [("📞", "روز اول، قبل از کار خبر بده"), ("💶", "۶ هفته حقوق کامل"),
+            ("⚠️", "اخراج ممکنه، ولی سخته"), ("⏰", "شکایت: فقط ۳ هفته وقت")]
+    RW, RH = 920, 96
+    for e, t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        em = emoji(e, 56); it.alpha_composite(em, (RW - 30 - em.width, (RH - em.height) // 2))
+        txt = F(t, "Black", RW - 160, 50, INK, pad=4)
+        it.alpha_composite(txt, (RW - 30 - 56 - 22 - txt.width, (RH - txt.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 14
+    return c
+
 # ======================= Political asylum? (Siasi) =======================
 def c_siasi():
     c = background([(330, 900, 360, BLUE, 75), (760, 900, 320, (150, 160, 175), 45), (860, 420, 260, GOLD, 45), (540, 1480, 340, RED, 40)])
@@ -1785,6 +1822,7 @@ JOBS = {
     "Wegweiser-25a": c_25a,
     "Wegweiser-25b": c_25b,
     "Wegweiser-Schwarzarbeit": c_schwarzarbeit,
+    "Wegweiser-Krankschreibung": c_krankschreibung,
     "Wegweiser-Inkasso": c_inkasso,
     "Wegweiser-Pass-Abgelehnt": c_pass_abgelehnt,
     "Wegweiser-7-Familiennachzug": c_7_familiennachzug,
