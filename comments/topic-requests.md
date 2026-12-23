@@ -32,3 +32,9 @@
 - both | AsylbLG: 25 € Sofortzuschlag für Kinder fällt ab Januar 2027 weg (bestehende Bewilligungen bis spätestens 31.05.2027) – Bundesrat 18.12. abwarten (law watch) – https://www.gegen-hartz.de/?p=255816
 - both | Tanken ab Januar: Tankrabatt + 12-Uhr-Regel enden, Preisdeckel frühestens 06.01. und nur per Verordnung (Bundesrat 18.12., evtl. Vermittlungsausschuss) (law watch) – https://www.mobiflip.de/spritpreisdeckel-beschlossen-was-sich-2027-beim-tanken-aendert/
 - fa | Kindergeld im Januar: 259 € statt 267 € – Steuerreform immer noch nicht beschlossen (Korrektur-Angle) (law watch) – https://wirtschaftsjournal.com/kindergeld-267-euro-2027-steuerreform-streit-zeitplan/
+
+## 2026-12-23 (law watch)
+- both | Minderjährig gekommen, Eltern holen? BVerwG 17.12.2026: Einbürgerung oder 18. Geburtstag beendet den Elternnachzug (§ 36 Abs. 1) – früh beantragen, vor Einbürgerung beraten lassen (law watch) – https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/bverwg-1c32-25-elternnachzug-eingebuergerte-fluechtlinge-2026-12-17
+- both | Medikamente ab 01.01.2027 teurer (Zuzahlung 7,50–15 €, Krankenhaus 15 €/Tag) – aber Belastungsgrenze 2 % / 1 % bleibt → Befreiung bei der Krankenkasse (law watch) – https://www.aponet.de/artikel/medikamente-werden-2027-teurer-zuzahlung-steigt-um-50-prozent-34196
+- ku | Syrer: BAMF prüft Widerruf jetzt auch bei Frauen/Familien mit Sozialleistungen (Berichte 15.–17.12., Verwaltungspraxis, kein neues Gesetz) – Anhörung § 73b AsylG nicht ignorieren, Frist 2 Wochen (law watch) – https://www.gegen-hartz.de/news/buergergeld-bundesamt-nimmt-syrer-verstaerkt-ins-visier
+- both | Wohngeld 2027 jetzt endgültig (Bundesrat 18.12.): 4 Änderungen ab Januar (law watch) – https://www.gegen-hartz.de/news/bundesrat-stimmt-zu-das-aendert-sich-beim-antrag-auf-wohngeld
