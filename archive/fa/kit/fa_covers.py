@@ -1810,6 +1810,36 @@ def c_nachzahlung_jobcenter():
     place(c, pill(T("§ 22 SGB II  ·  § 35 SGB XII", la("Bold", 36), INK, pad=4), GOLD, 30, 10), 540, y, sh=True, rot=1)
     return c
 
+# ======================= § 36 – Eltern / Familiennachzug =======================
+def c_36_eltern():
+    c = background([(540, 880, 440, BLUE, 55), (860, 420, 300, GOLD, 50), (220, 1420, 320, GREEN, 45)])
+    frame(c, "آوردن پدر و مادر", handle="@wegweiser_farsi")
+    y = 300
+    fam = hstack([emoji("👵", 104), emoji("👴", 104)], 16)
+    y = place(c, fam, 540, y, sh=True) + 4
+    y = place(c, F("پدر و مادرت رو بیاری آلمان؟", "Black", 960, 96, WHITE), 540, y) + 2
+    y = place(c, F("سه تا راه قانونی", "Black", 960, 110, GOLD), 540, y, sh=True) + 26
+    card = rcard(540, "§ 36 AufenthG")
+    place(c, card, 540, y, sh=True, rot=-3)
+    y += int(540 * 0.63) + 56
+    RW, RH = 920, 112
+    rows = [("۱", "والدینِ بچه‌ی پناهنده‌ی زیر ۱۸", "Abs. 1"),
+            ("۲", "والدینِ متخصص‌ها", "Abs. 3"),
+            ("۳", "بقیه فقط در سختی شدید", "Abs. 2")]
+    for n, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=WHITE)
+        num = circle_badge(70, GOLD, F(n, "Black", 52, 46, INK, pad=2))
+        it.alpha_composite(num, (RW - 24 - 70, (RH - 70) // 2))
+        txt = F(fa_t, "Black", 600, 46, INK, pad=4)
+        it.alpha_composite(txt, (RW - 24 - 70 - 20 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 36), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 18
+    place(c, pill(F("خرج زندگی و بیمه باید تأمین باشه", "Black", 860, 50, WHITE, pad=4), RED, 40, 16), 540, y, sh=True, rot=-1)
+    return c
+
 JOBS = {
     "Wegweiser-Nachzahlung-Jobcenter": c_nachzahlung_jobcenter,
     "Wegweiser-Strom-Benzin-2027": c_strom_benzin_2027,
@@ -1830,6 +1860,7 @@ JOBS = {
     "Wegweiser-Minijob-Rechte": c_minijob_rechte,
     "Wegweiser-Hinzuverdienst": c_hinzuverdienst,
     "Wegweiser-30-Ehegatte": c_30_ehegatte,
+    "Wegweiser-36-Eltern": c_36_eltern,
     "Wegweiser-5-Briefe": c_5_briefe,
     "Wegweiser-Siasi": c_siasi,
     "Wegweiser-Nebenkostenabrechnung": c_nebenkosten,
