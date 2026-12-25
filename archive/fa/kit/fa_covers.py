@@ -1840,7 +1840,43 @@ def c_36_eltern():
     place(c, pill(F("خرج زندگی و بیمه باید تأمین باشه", "Black", 860, 50, WHITE, pad=4), RED, 40, 16), 540, y, sh=True, rot=-1)
     return c
 
+# ======================= Niederlassung ohne B1 – Krankheit/Behinderung (§ 9 Abs. 2) =======================
+def c_behinderung_daimi():
+    c = background([(540, 860, 440, GREEN, 45), (860, 420, 300, GOLD, 50), (200, 1420, 320, BLUE, 60)])
+    frame(c, "اقامت دائم", handle="@wegweiser_farsi")
+    y = 300
+    y = place(c, F("بیماری یا معلولیت داری؟", "Black", 960, 104, WHITE), 540, y) - 6
+    y = place(c, F("اقامت دائم بدون B1 و تست!", "Black", 960, 96, GOLD), 540, y, sh=True) + 34
+    iy = y
+    place(c, rcard(460, "§ 9 AufenthG"), 540, iy, sh=True, rot=-3)
+    place(c, circle_badge(150, WHITE, emoji("🩺", 86), ring=GOLD), 230, iy + 250, sh=True, anchor="mid")
+    place(c, circle_badge(150, BLUE, emoji("♿", 86), ring=WHITE), 860, iy + 40, sh=True, anchor="mid")
+    y = iy + int(460 * 0.63) + 60
+    LIGHT_R = (236, 64, 58)
+    def xmark():
+        inner = Image.new("RGBA", (40, 40), (0, 0, 0, 0)); xd = ImageDraw.Draw(inner)
+        xd.line((4, 4, 36, 36), fill=WHITE, width=10); xd.line((36, 4, 4, 36), fill=WHITE, width=10)
+        return circle_badge(80, LIGHT_R, inner)
+    rows = [(xmark(), "مدرک B1 لازم نیست", "kein B1"),
+            (xmark(), "تست لازم نیست", "kein Test"),
+            (check_badge(80), "اقامت انسانی هم", "§ 26 Abs. 4")]
+    RW, RH = 920, 112
+    for b, fa_t, de_t in rows:
+        it = Image.new("RGBA", (RW, RH), (0, 0, 0, 0)); d = ImageDraw.Draw(it)
+        d.rounded_rectangle((0, 0, RW - 1, RH - 1), 30, fill=(248, 246, 240))
+        it.alpha_composite(b, (RW - 24 - 80, (RH - 80) // 2))
+        txt = F(fa_t, "Black", 520, 50, INK, pad=4)
+        it.alpha_composite(txt, (RW - 24 - 80 - 20 - txt.width, (RH - txt.height) // 2))
+        de = T(de_t, la("Bold", 36), (70, 90, 120), pad=4)
+        it.alpha_composite(de, (30, (RH - de.height) // 2))
+        y = place(c, it, 540, y, sh=True) + 16
+    y += 14
+    y = place(c, pill(hstack([emoji("📄", 52), F("گواهی پزشک یادت نره!", "Black", 760, 54, INK, pad=4)], 14), GOLD, 40, 14), 540, y, sh=True, rot=-1) + 18
+    place(c, pill(hstack([T("§ 9 Abs. 2 AufenthG", la("Black", 40), WHITE, pad=4), F("منبع:", "Black", 300, 40, WHITE, pad=4)], 14), RED, 36, 12), 540, y, sh=True, rot=1)
+    return c
+
 JOBS = {
+    "Wegweiser-Behinderung-Daimi": c_behinderung_daimi,
     "Wegweiser-Nachzahlung-Jobcenter": c_nachzahlung_jobcenter,
     "Wegweiser-Strom-Benzin-2027": c_strom_benzin_2027,
     "Wegweiser-Duldung-4-Arten": c_duldung_4_arten,
