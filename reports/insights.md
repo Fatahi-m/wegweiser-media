@@ -1,11 +1,9 @@
-# Insights for the topic agent – week from 21.12.2026 (from weekly report 20.12.2026)
-(This week's report had NO per-video data – vidIQ credits empty until 13.01.2027, Metricool without IG/TikTok. Rules below keep the proven ones from 13.12 and add what the account totals show.)
+# Insights for the topic agent – week from 28.12.2026 (from weekly report 27.12.2026)
 
-1. **Residence path / Einbürgerung / permanent residence stays the core format.** Farsi TikTok had its best follower week (+1.0K, likes +8.8K) on the back of these videos. Plan at least 3 per page this week (the prepared ones fit: Einbürgerung 8 Jahre?, NE/Einbürgerung ohne B1, Härtefallkommission § 23a, Pass/Identität BVerwG). Check PLAYBOOK §7 for repeats.
-2. **Hook formula:** "[your situation]? → you can still …" or "Germany has TWO … – which is better for YOU?" + ✅/❌ list + a comment question about the viewer's own card at the end.
-3. **Kurdi needs attention:** TikTok +300 followers (Farsi +1,000), weekly likes −40 % (3.1K vs 5.1K), Kurdi IG only +6. Give Kurdi the same strongest topics first (not a reduced set) and check every Kurdi caption is Kurdish with the /ku link.
-4. **Kurdi Instagram: post the TikTok winners now** – Check-Promo, Pass-3-Fehler, Duldung-4-Arten, Nachzahlung-Jobcenter, Strom-Benzin-2027 are still unposted in queue-ku.json. Pass-ohne-Heimatpass may already be live (07.12) → verify before posting, no duplicates. And no empty days (16. and 17.12 had no Kurdi reel).
-5. **Year-end / 1 January money topics** (Strom/Benzin 2027, Kindergeld 2027, Regelsatz, Wohngeld 2027) are dated – post them by 31.12 at the latest, then drop them.
-6. **No party-politics news**; politics only when a residence/Jobcenter rule concretely changes, lead with the rule.
-7. **Post a TikTok every day on both pages** (Farsi 5 / Kurdi 6 this week, target 7). Keep 2 spare evergreen residence videos per page.
-8. **Likes:** judge by views and comments, not like rate – Farsi weekly likes are at a record.
+1. **Volume first:** last week only 1 TikTok per page → follower growth fell (fa +400 instead of +1,000, ku +100). Prepare at least 5 ready TikTok videos per page for this week (target 1/day) and refill queue.json (0 left – Farsi IG was empty on 26./27.12).
+2. **Core format = "your status → you CAN / there is still a way":** Härtefallkommission 78.5K, Anmeldung bei Freunden 48.6K, NE/Einbürgerung ohne B1 36.7K (fa) / 13.4K (ku). Plan ≥3 such residence videos per page.
+3. **Kurdi only grows with the positive residence promise:** same videos get 1.5–1.9K on Kurdi TikTok, only "ohne B1" got 13.4K. Give Kurdi the "you can" residence topics first; skip pure warnings/news for Kurdi.
+4. **End every video with a concrete comment question** (e.g. "which card do you have? 1/2/3") or "send this to someone who needs it" – not only "details in the web-app/link in bio" (those got 7 and 16 comments vs 17–39).
+5. **Avoid narrow paragraphs** (§ 36 Eltern, 25 Abs. 4a/4b): weakest again (IG 2.4 % like rate). Dated EU-law news (Duldung 2027) only 10.6K/3.7K – use as a short news item, not a main slot.
+6. **Kurdi Instagram:** 14 videos wait in queue-ku.json but only 2 were posted this week – post 1/day, starting with Duldung-4-Arten, Pass-3-Fehler, Check-Promo; continue the Safar travel series (best Kurdi IG likes).
+7. **Likes are fine** (fa TikTok ≈ 3 %, ku ≈ 5 %, IG 4.5–6.5 %, stable). Judge videos by views, shares and comments.

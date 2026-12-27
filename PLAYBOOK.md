@@ -47,6 +47,7 @@ Goal: the user only picks topics and approves texts; Claude makes voice + video;
 
 - (13.12.2026, weekly report) Residence path / Einbürgerung / permanent-residence "you can / which is better" videos are the core TikTok format (3 weeks, fa 30–47K, ku 14–19K); party-politics news (AfD) flopped on both (3.5K / 2.0K) → politics only when a concrete residence/Jobcenter rule changes. Kurdi posts must carry the Kurdish caption and /ku link (check before posting).
 - (20.12.2026, weekly report) Data source: vidIQ credits (150/month) run out before the weekly report – they are empty until 13.01.2027. Per-video numbers need Metricool with Instagram + TikTok connected (brand 7395074, only YouTube so far); other agents should not spend vidIQ credits in the week before the Sunday report.
+- (27.12.2026, weekly report) Posting volume is now the bottleneck: with only 1 TikTok per page in the week (holidays) Farsi TikTok growth fell from +1,000 to +400 and Kurdi to +100. Keep ≥5 finished TikTok videos per page in reserve and never let queue.json/queue-ku.json run empty. Kurdi TikTok reaches 10–50× less than Farsi with the same video except for positive "you can without …" residence videos (ohne B1: 13.4K) – Kurdi gets those first.
 
 ## More lessons from the WEGWEISER chat (the user's main working chat, Oct–Nov 2026)
 - **Cover intro (how it was done, 26.10):** render the reel, then overlay the cover for the first sentence (~8 s) with a gentle zoom and fade out:
