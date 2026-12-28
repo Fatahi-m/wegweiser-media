@@ -89,3 +89,15 @@ fa/Wegweiser-25-3-Reel.mp4 | § 25 Abs. 3 (Abschiebungsverbot): 5 Dinge | Persis
 - ku | 2026-11-08 | Kurdi-Siasi-Reel.mp4 | ئیقامەی سیاسی؟ 16a / Flüchtling / subsidiär / 25.3 / § 26 Abs. 3 – ohne Cover-Intro, neue Audio-Kette
 - fa | 2026-11-08 | Wegweiser-Siasi-Reel.mp4 | اقامت سیاسی؟ 16a / Flüchtling / subsidiär / 25.3 / § 26 Abs. 3 – ohne Cover-Intro, neue Audio-Kette
 - fa | 2026-11-10 | Wegweiser-Karte-Reel.mp4 | اقامت داری؟ روی کارتت چی نوشته (25.5, 25a, 25b, 26.3/4, 9a) + Web-App-Hinweis
+- fa | 2026-12-19 | Wegweiser-Haertefallkommission-Reel.mp4 | Härtefallkommission § 23a AufenthG – letzte Chance vor Abschiebung (web-stages, gen-khfk.py)
+- ku | 2026-12-19 | Kurdi-Haertefallkommission-Reel.mp4 | Härtefallkommission § 23a AufenthG (web-stages, gen-khfk.py)
+- fa | 2026-12-19 | Wegweiser-Ohne-B1-Reel.mp4 | Einbürgerung/NE ohne B1: § 10 Abs. 6 StAG, § 9 Abs. 2 AufenthG (gen-kb1.py)
+- ku | 2026-12-19 | Kurdi-Ohne-B1-Reel.mp4 | Einbürgerung/NE ohne B1 (gen-kb1.py)
+- fa | 2026-12-20 | Wegweiser-Identitaet-nur-Pass-Reel.mp4 | Identität nur mit Pass? BVerwG 1 C 27.24, nach Aufenthaltsart (gen-kpass.py)
+- ku | 2026-12-20 | Kurdi-Identitaet-nur-Pass-Reel.mp4 | Identität nur mit Pass? BVerwG 1 C 27.24 (gen-kpass.py)
+- fa | 2026-12-23 | Wegweiser-Duldung-EU-2027-Reel.mp4 | Duldung: EU-Rückkehrverordnung 2026/2280 ab 17.10.2027 (gen-kdul.py)
+- ku | 2026-12-23 | Kurdi-Duldung-EU-2027-Reel.mp4 | Duldung: EU-Rückkehrverordnung 2026/2280 (gen-kdul.py)
+- fa | 2026-12-28 | Wegweiser-Stromzaehler-31-12-Reel.mp4 | Zählerstand am 31.12. fotografieren, Stromsteuer 2027 (gen-kstrom.py)
+- ku | 2026-12-28 | Kurdi-Stromzaehler-31-12-Reel.mp4 | Zählerstand am 31.12., Stromsteuer 2027 (gen-kstrom.py)
+- fa | 2026-12-28 | Wegweiser-Abschiebungsverbot-Ledige-Reel.mp4 | Abschiebungsverbot & Alleinstehende: Gerücht-Check, BAMF-Widerrufsprüfungen (gen-kav.py)
+- ku | 2026-12-28 | Kurdi-Abschiebungsverbot-Ledige-Reel.mp4 | Abschiebungsverbot & Alleinstehende (gen-kav.py)
