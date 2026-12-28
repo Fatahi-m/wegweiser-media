@@ -101,3 +101,5 @@ fa/Wegweiser-25-3-Reel.mp4 | § 25 Abs. 3 (Abschiebungsverbot): 5 Dinge | Persis
 - ku | 2026-12-28 | Kurdi-Stromzaehler-31-12-Reel.mp4 | Zählerstand am 31.12., Stromsteuer 2027 (gen-kstrom.py)
 - fa | 2026-12-28 | Wegweiser-Abschiebungsverbot-Ledige-Reel.mp4 | Abschiebungsverbot & Alleinstehende: Gerücht-Check, BAMF-Widerrufsprüfungen (gen-kav.py)
 - ku | 2026-12-28 | Kurdi-Abschiebungsverbot-Ledige-Reel.mp4 | Abschiebungsverbot & Alleinstehende (gen-kav.py)
+- fa | 2026-12-28 | Wegweiser-Sprachkurs-Visum-Reel.mp4 | Sprachkursvisum § 16f AufenthG: Bedingungen, Kosten, Chancen (gen-kvisa.py)
+- ku | 2026-12-28 | Kurdi-Sprachkurs-Visum-Reel.mp4 | Sprachkursvisum § 16f AufenthG (gen-kvisa.py)
