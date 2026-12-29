@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="fa"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:V;src:url(assets/fonts/Vazirmatn-Black.ttf);font-weight:900}
+@font-face{font-family:V;src:url(assets/fonts/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:I;src:url(assets/fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:I;src:url(assets/fonts/Inter-Bold.otf);font-weight:700}
+:root{--gold:#f5c451;--gold2:#ffdf8a;--navy:#081638;--ink:#fff;--muted:rgba(255,255,255,.62);--red:#ff4757;--green:#2ed47a;--amber:#ffb020}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#040b1f}
+#root{position:relative;width:100%;height:100%;font-family:V,I;color:var(--ink);overflow:hidden}
+.L{direction:ltr;unicode-bidi:isolate;font-family:I}
+.gold{color:var(--gold)}
+/* ---------- world ---------- */
+#world{position:absolute;inset:0}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 1100px at 50% 40%,#17357d 0%,#0b1f52 42%,#050d26 78%,#030817 100%)}
+#beam{position:absolute;left:50%;top:-200px;width:1400px;height:1500px;margin-left:-700px;background:radial-gradient(closest-side,rgba(245,196,81,.16),transparent 70%);filter:blur(30px)}
+#compass{position:absolute;left:50%;top:44%;width:1500px;height:1500px;margin:-750px 0 0 -750px;opacity:.07}
+#compass svg{width:100%;height:100%}
+#grid{position:absolute;left:-200px;right:-200px;bottom:-40px;height:620px;background:linear-gradient(rgba(245,196,81,.18) 2px,transparent 2px) 0 0/100% 70px,linear-gradient(90deg,rgba(245,196,81,.18) 2px,transparent 2px) 0 0/90px 100%;transform:perspective(700px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);opacity:.5}
+.bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,223,138,.9),rgba(255,223,138,0) 70%)}
+#vig{position:absolute;inset:0;background:radial-gradient(1300px 1700px at 50% 45%,transparent 50%,rgba(0,0,0,.6) 100%)}
+/* chrome */
+#hdr{position:absolute;top:70px;left:70px;display:flex;align-items:center;gap:18px;direction:ltr}
+#hdr img{width:92px;height:92px}
+#hdr b{font:900 34px I;letter-spacing:2px;display:block}#hdr i{font:700 22px I;letter-spacing:7px;color:var(--gold);font-style:normal}
+#src{position:absolute;top:84px;right:70px;text-align:right;direction:rtl;font:700 28px V;line-height:1.45;color:var(--muted)}
+#src b{color:#fff;font-weight:900}
+#ftr{position:absolute;bottom:120px;left:0;right:0;text-align:center;font:700 28px/1.55 I;direction:ltr;color:rgba(255,255,255,.7)}
+#ftr b{color:var(--gold)}
+/* captions */
+.cap{position:absolute;left:80px;right:80px;top:1330px;text-align:center;font:900 64px/1.45 V;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.cw{display:inline-block;opacity:.42;color:#fff;margin:0 .13em}
+.cw.L{font-family:I;font-size:58px;direction:ltr;unicode-bidi:isolate}
+#capline{position:absolute;left:50%;top:1300px;width:520px;height:3px;margin-left:-260px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.65}
+/* ---------- shared visual parts ---------- */
+.stage{position:absolute;left:0;right:0;top:250px;height:1040px;perspective:1600px}
+.ctr{position:absolute;left:50%;top:50%}
+.paper{position:absolute;width:560px;height:740px;border-radius:18px;background:linear-gradient(170deg,#ffffff,#e9ecf2);box-shadow:0 60px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.6);color:#1c2333;direction:ltr;padding:54px 56px;overflow:hidden}
+.paper .hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #1c2333;padding-bottom:18px}
+.paper .hd b{font:900 30px I}.paper .hd span{font:700 17px/1.35 I;color:#667;text-align:right}
+.paper h3{font:900 46px I;margin-top:34px}
+.paper .ln{height:16px;border-radius:8px;background:#d4d9e3;margin-top:22px}
+.paper .wm{position:absolute;left:50%;top:56%;font:900 120px I;color:rgba(28,35,51,.06);transform:translate(-50%,-50%) rotate(-28deg);letter-spacing:10px}
+.stamp{position:absolute;padding:14px 34px;border:9px solid var(--red);border-radius:16px;color:var(--red);font:900 72px I;letter-spacing:3px;background:rgba(255,71,87,.06);white-space:nowrap;direction:ltr}
+.card{position:absolute;border-radius:34px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.22);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.ico{display:grid;place-items:center;border-radius:28px;background:linear-gradient(160deg,var(--gold2),#e9a92a);color:#1a1405;font:900 60px I;box-shadow:0 14px 30px rgba(233,169,42,.35)}
+.ico svg{width:58%;height:58%;fill:none;stroke:#1a1405;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.big{position:absolute;left:40px;right:40px;text-align:center;font:900 120px/1.2 V}
+.chip{position:absolute;left:170px;right:170px;height:112px;border-radius:28px;display:flex;align-items:center;gap:24px;padding:0 32px;direction:ltr;font:900 44px I}
+.chip i{font-style:normal;width:92px;height:58px;border-radius:14px;background:var(--gold);color:#1a1405;display:grid;place-items:center;font:900 26px I}
+/* v4 map */
+#map{position:absolute;left:90px;top:60px;width:500px;height:677px}
+#map svg{width:100%;height:100%;overflow:visible}
+.st{fill:rgba(255,255,255,.08);stroke:rgba(245,196,81,.55);stroke-width:1.4}
+/* v5 flow */
+.node{position:absolute;left:150px;right:150px;height:170px;display:flex;align-items:center;gap:30px;padding:0 36px}
+.node .ico{width:110px;height:110px;flex:none}
+.node .tx{font:900 50px V;line-height:1.25}.node .tx small{display:block;font:700 30px I;color:var(--muted);direction:ltr;text-align:right}
+.arr{position:absolute;left:50%;width:6px;margin-left:-3px;height:90px;border-radius:3px;background:linear-gradient(var(--gold),rgba(245,196,81,.2));transform-origin:50% 0}
+/* v7 tiles */
+.tile{position:absolute;width:420px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.tile .ico{width:104px;height:104px}
+.tile .tx{font:900 44px V;line-height:1.2}
+/* v10 routes */
+.rt{position:absolute;width:430px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.rt .ico{width:90px;height:90px}
+.rt .tx{font:900 38px V}.rt small{font:700 26px I;color:var(--muted);direction:ltr}
+.seal{position:absolute;left:50%;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a4fa8,#0e2463);border:6px solid var(--gold);box-shadow:0 0 60px rgba(245,196,81,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr;text-align:center}
+.seal b{font:900 30px/1.2 I}.seal span{font:900 58px I;color:var(--gold)}
+.ln2{position:absolute;height:5px;border-radius:3px;background:linear-gradient(90deg,rgba(245,196,81,.15),var(--gold));transform-origin:0 50%}
+/* misc */
+.xbig{position:absolute;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font:900 90px I;box-shadow:0 0 50px rgba(255,71,87,.5)}
+.redc{position:absolute;left:120px;right:120px;height:200px;display:flex;align-items:center;gap:32px;padding:0 40px;border-color:rgba(255,71,87,.5)!important;background:linear-gradient(160deg,rgba(255,71,87,.22),rgba(255,71,87,.06))!important}
+.redc .ico{width:112px;height:112px;background:linear-gradient(160deg,#ff7a85,#e3263a);color:#fff;flex:none}
+.redc .ico svg{stroke:#fff}
+.redc .tx{font:900 54px V}
+#ring{position:absolute;left:50%;top:150px;width:520px;height:520px;margin-left:-260px}
+#ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+</style>
+
+<style>
+.lg{display:inline-grid;place-items:center;width:78px;height:78px;border-radius:20px;flex:none}
+.lg svg{width:66%;height:66%}
+.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.tt{background:#000;border:1px solid rgba(255,255,255,.25)}
+.wb{background:linear-gradient(160deg,#ffdf8a,#e9a92a)}
+.lg.big2{width:120px;height:120px;border-radius:30px}
+.fl{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;vertical-align:middle;margin-right:10px}
+.fl svg{width:66%;height:66%}
+#ftr{font-size:27px}#ftr span.it{display:inline-flex;align-items:center;margin:0 14px}
+.agenda{position:absolute;left:140px;right:140px;height:170px;display:flex;align-items:center;gap:34px;padding:0 40px}
+.agenda .ico{width:110px;height:110px;flex:none}.agenda .tx{font:900 60px V;flex:1}.agenda .num{font:900 54px I;color:rgba(245,196,81,.5)}
+.badge{position:absolute;left:50%;width:600px;margin-left:-300px;height:190px;border-radius:40px;background:linear-gradient(160deg,var(--gold2),#e3a024);color:#1a1405;display:grid;place-items:center;font:900 100px I;direction:ltr;box-shadow:0 30px 80px rgba(245,196,81,.35);overflow:hidden}
+.badge .sh{position:absolute;top:-50px;left:-200px;width:120px;height:300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(20deg)}
+.row2{position:absolute;left:110px;right:110px;height:180px;display:flex;align-items:center;gap:30px;padding:0 38px}
+.row2 .ico{width:110px;height:110px;flex:none}.row2 .tx{font:900 52px V;flex:1}
+.row2 .no,.half .no{font:900 40px V;color:var(--red)}.row2 .ok,.half .ok{font:900 40px V;color:var(--green)}
+.row2 .tag2{font:900 46px I;padding:8px 22px;border-radius:16px;background:var(--gold);color:#1a1405}
+.icr{background:linear-gradient(160deg,#ff8a93,#e3263a)!important}.icr svg{stroke:#fff!important}
+.icg{background:linear-gradient(160deg,#5ee8a0,#16a34a)!important}.icg svg{stroke:#fff!important}
+.okc{border-color:rgba(46,212,122,.5)!important}.bad{border-color:rgba(255,71,87,.5)!important}
+.pillc{position:absolute;width:280px;height:100px;border-radius:50px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:2px solid rgba(245,196,81,.55);display:grid;place-items:center;font:900 46px V}
+.day{display:flex;flex-direction:column;align-items:center;gap:16px}.day .dn{font:900 32px I;color:var(--muted)}
+.day .dc{position:relative;width:100%;height:180px;border-radius:18px;background:rgba(255,255,255,.08);overflow:hidden}
+.day .dc i{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:18px;background:linear-gradient(0deg,#e3a024,#ffdf8a);transform:scaleY(0);transform-origin:50% 100%}
+.tile2{position:absolute;top:150px;width:400px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.tile2 .ico{width:150px;height:150px}.tile2 .tx{font:900 50px V}
+.tile2 .xs{position:absolute;top:-30px;right:-30px;width:110px;height:110px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:900 60px I;box-shadow:0 0 40px rgba(255,71,87,.6)}
+.mk{position:absolute;top:350px;width:120px;text-align:center;display:flex;flex-direction:column;align-items:center}.mk b{font:900 80px I}.mk span{font:900 32px V;color:var(--muted)}
+.mini{position:absolute;top:60px;width:240px;height:260px;border-radius:34px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.mini .ico{width:110px;height:110px}.mini span{font:900 38px V;text-align:center}
+.half{position:absolute;top:740px;width:430px;height:170px;display:flex;align-items:center;gap:22px;padding:0 28px}
+.half .ico{width:96px;height:96px;flex:none}.half .tx{font:900 46px V;flex:1}
+.barrow{position:absolute;left:110px;right:110px;display:flex;flex-direction:column;gap:18px}
+.barrow .bl{font:900 46px V}.barrow .bt{position:relative;height:80px;border-radius:24px;background:rgba(255,255,255,.08);overflow:hidden}
+.barrow .bt i{position:absolute;right:0;top:0;bottom:0;border-radius:24px}
+.road{position:absolute;left:100px;right:100px;height:250px;display:flex;align-items:center;gap:34px;padding:0 40px}
+.road .ico{width:130px;height:130px;flex:none}.road .tx b{font:900 54px V;display:block}
+.road .subs{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}.road .subs span{padding:8px 22px;border-radius:30px;background:rgba(245,196,81,.18);border:2px solid rgba(245,196,81,.5);font:900 34px V}
+.road .subs span.L{font-family:I}
+.pp{position:absolute;top:60px;width:90px;height:150px}.pp svg{width:100%;height:100%;fill:none;stroke:#cfe0ff;stroke-width:1.6}
+</style>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="175.44" data-width="1080" data-height="1920" data-motion-blur="on">
+<div id="world" class="clip" data-start="0" data-duration="175.44" data-track-index="0" data-layout-allow-overlap data-layout-allow-overflow>
+  <div id="bg"></div><div id="beam"></div>
+  <div id="compass"><img src="assets/logo-fa.png" style="width:100%;height:100%" /></div>
+  <div id="grid"></div><div id="bks"><div class="bk" style="left:926px;top:1346px;width:22px;height:22px;opacity:0.31"></div><div class="bk" style="left:388px;top:578px;width:24px;height:24px;opacity:0.32"></div><div class="bk" style="left:381px;top:392px;width:22px;height:22px;opacity:0.26"></div><div class="bk" style="left:185px;top:1303px;width:9px;height:9px;opacity:0.36"></div><div class="bk" style="left:811px;top:1127px;width:13px;height:13px;opacity:0.37"></div><div class="bk" style="left:129px;top:321px;width:9px;height:9px;opacity:0.22"></div><div class="bk" style="left:495px;top:1428px;width:8px;height:8px;opacity:0.42"></div><div class="bk" style="left:668px;top:1102px;width:26px;height:26px;opacity:0.44"></div><div class="bk" style="left:478px;top:1511px;width:17px;height:17px;opacity:0.32"></div><div class="bk" style="left:174px;top:1136px;width:16px;height:16px;opacity:0.29"></div><div class="bk" style="left:170px;top:1649px;width:16px;height:16px;opacity:0.26"></div><div class="bk" style="left:470px;top:1250px;width:17px;height:17px;opacity:0.16"></div><div class="bk" style="left:221px;top:1020px;width:11px;height:11px;opacity:0.45"></div><div class="bk" style="left:791px;top:336px;width:8px;height:8px;opacity:0.45"></div><div class="bk" style="left:1px;top:637px;width:14px;height:14px;opacity:0.47"></div><div class="bk" style="left:107px;top:1162px;width:20px;height:20px;opacity:0.49"></div><div class="bk" style="left:813px;top:1059px;width:10px;height:10px;opacity:0.35"></div><div class="bk" style="left:406px;top:1794px;width:16px;height:16px;opacity:0.27"></div><div class="bk" style="left:637px;top:881px;width:8px;height:8px;opacity:0.49"></div><div class="bk" style="left:241px;top:475px;width:15px;height:15px;opacity:0.40"></div><div class="bk" style="left:22px;top:322px;width:22px;height:22px;opacity:0.43"></div><div class="bk" style="left:363px;top:1596px;width:25px;height:25px;opacity:0.22"></div><div class="bk" style="left:390px;top:1698px;width:12px;height:12px;opacity:0.30"></div><div class="bk" style="left:785px;top:438px;width:20px;height:20px;opacity:0.30"></div><div class="bk" style="left:435px;top:200px;width:16px;height:16px;opacity:0.45"></div><div class="bk" style="left:622px;top:240px;width:14px;height:14px;opacity:0.22"></div><div class="bk" style="left:205px;top:286px;width:12px;height:12px;opacity:0.22"></div><div class="bk" style="left:528px;top:219px;width:18px;height:18px;opacity:0.44"></div><div class="bk" style="left:790px;top:350px;width:10px;height:10px;opacity:0.18"></div><div class="bk" style="left:497px;top:231px;width:19px;height:19px;opacity:0.28"></div></div><div id="vig"></div>
+  <div id="hdr"><img src="assets/logo-fa.png" /><div><b>WEGWEISER</b><i>FARSI</i></div></div>
+  <div id="src">منبع: <b class="L">§ 16f AufenthG</b> · <b class="L">Auswärtiges Amt</b><br>به‌روز: دسامبر ۲۰۲۶</div>
+  <div id="capline"></div>
+  <div id="ftr"><span class="it"><span class="fl wb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#1a1405" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="#1a1405" stroke-width="2"/></svg></span><b>wegweiser-news.de/fa</b></span><span class="it"><span class="fl ig"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></span>@wegweiser_farsi</span><span class="it"><span class="fl tt"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#25f4ee" stroke-width="2.4" transform="translate(-1 1)"/><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#fe2c55" stroke-width="2.4" transform="translate(1 -1)"/><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.4 4.3 5 4.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>@wegweiser_farsi</span></div>
+</div>
+<div id="s0" class="clip stage" data-start="0.00" data-duration="2.75" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s0glb" style="position:absolute;left:190px;top:120px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c5bc0,#0d2563 60%,#071640);box-shadow:0 0 120px rgba(80,140,255,.35),inset -40px -40px 120px rgba(0,0,0,.5)"></div>
+<svg id="s0arc" viewBox="0 0 1080 1000" style="position:absolute;left:0;top:0;width:1080px;height:1000px"><path id="s0p" d="M180 760 Q540 120 900 420" fill="none" stroke="#f5c451" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000" stroke-linecap="round"/><circle cx="900" cy="420" r="16" fill="#f5c451" id="s0dot"/></svg>
+<div id="s0pl" style="position:absolute;left:150px;top:720px;font-size:110px;transform-origin:50% 50%">✈️</div>
+<div id="s0de" style="position:absolute;left:840px;top:300px;padding:10px 24px;border-radius:18px;background:#fff;color:#111;font:900 40px I;direction:ltr;box-shadow:0 20px 40px rgba(0,0,0,.4)">DE</div>
+<div id="s0t" class="big" style="top:850px;font-size:110px" dir="rtl">ویزای <span class="gold">زبان</span></div></div>
+<div id="s1" class="clip stage" data-start="2.80" data-duration="7.30" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow><div id="s1i0" class="card agenda" style="top:60px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></div><div class="tx">چیه؟</div><div class="num L">01</div></div><div id="s1i1" class="card agenda" style="top:270px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></div><div class="tx">کی؟</div><div class="num L">02</div></div><div id="s1i2" class="card agenda" style="top:480px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M18 6a7 7 0 1 0 0 12M4 10h10M4 14h10"/></svg></div><div class="tx">چقدر؟</div><div class="num L">03</div></div><div id="s1i3" class="card agenda" style="top:690px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.3 1 6.2L12 17l-5.5 3 1-6.2L3 9.5l6.3-.9z"/></svg></div><div class="tx">شانس‌ها</div><div class="num L">04</div></div></div>
+<div id="s2" class="clip stage" data-start="10.20" data-duration="5.60" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<img id="s2logo" src="assets/logo-fa.png" style="position:absolute;left:380px;top:20px;width:320px;height:320px;filter:drop-shadow(0 20px 50px rgba(245,196,81,.35))" />
+<div id="s2ring" style="position:absolute;left:350px;top:-10px;width:380px;height:380px;border-radius:50%;border:4px solid var(--gold);opacity:.6"></div>
+<div id="s2t" class="big" style="top:390px;font-size:76px" dir="rtl">همه‌ی جزئیات <span class="gold">کامل</span></div>
+<div id="s2a" class="card chip" style="top:560px"><span class="lg wb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#1a1405" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="#1a1405" stroke-width="2"/></svg></span>wegweiser-news.de/fa</div>
+<div id="s2b" class="card chip" style="top:700px"><span class="lg ig"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></span>@wegweiser_farsi</div>
+<div id="s2c" class="card chip" style="top:840px"><span class="lg tt"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#25f4ee" stroke-width="2.4" transform="translate(-1 1)"/><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#fe2c55" stroke-width="2.4" transform="translate(1 -1)"/><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.4 4.3 5 4.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>@wegweiser_farsi</div></div>
+<div id="s3" class="clip stage" data-start="16.00" data-duration="2.75" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s3k" style="position:absolute;left:0;right:0;top:250px;text-align:center;font:900 104px I;direction:ltr"><span class="lt" style="display:inline-block">S</span><span class="lt" style="display:inline-block">p</span><span class="lt" style="display:inline-block">r</span><span class="lt" style="display:inline-block">a</span><span class="lt" style="display:inline-block">c</span><span class="lt" style="display:inline-block">h</span><span class="lt" style="display:inline-block">k</span><span class="lt" style="display:inline-block">u</span><span class="lt" style="display:inline-block">r</span><span class="lt" style="display:inline-block">s</span><span class="lt" style="display:inline-block">v</span><span class="lt" style="display:inline-block">i</span><span class="lt" style="display:inline-block">s</span><span class="lt" style="display:inline-block">u</span><span class="lt" style="display:inline-block">m</span></div>
+<div id="s3bar" style="position:absolute;left:190px;right:190px;top:410px;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+<div id="s3p" class="badge" style="top:470px">§ 16f<div class="sh" id="s3sh"></div></div>
+<div id="s3s" style="position:absolute;left:0;right:0;top:700px;text-align:center;font:900 46px I;direction:ltr;color:var(--muted)">AufenthG</div></div>
+<div id="s4" class="clip stage" data-start="18.70" data-duration="9.50" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s4b" class="card" style="position:absolute;left:290px;top:30px;width:500px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border-color:rgba(245,196,81,.6)"><div class="ico" style="width:140px;height:140px"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div><div style="font:900 52px V" dir="rtl">فقط یادگیری آلمانی</div></div>
+<div id="s4x1" class="card row2" style="top:470px" dir="rtl"><div class="ico icr" style=""><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="tx">پذیرش دانشگاه</div><div class="no">لازم نیست</div></div>
+<div id="s4x2" class="card row2" style="top:680px" dir="rtl"><div class="ico icr" style=""><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></div><div class="tx">قرارداد کار</div><div class="no">لازم نیست</div></div></div>
+<div id="s5" class="clip stage" data-start="28.40" data-duration="8.70" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow><div id="s5g" style="position:absolute;left:320px;top:0;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c5bc0,#0d2563 60%,#071640);box-shadow:0 0 100px rgba(80,140,255,.35)"><svg viewBox="0 0 24 24" style="width:100%;height:100%;fill:none;stroke:rgba(245,196,81,.6);stroke-width:.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div id="s5t" class="big" style="top:470px;font-size:58px" dir="rtl">هر کشوری که <span class="gold">ویزا لازم داره</span></div><div id="s5c0" class="pillc" style="left:90px;top:600px">ایران</div><div id="s5c1" class="pillc" style="left:400px;top:600px">افغانستان</div><div id="s5c2" class="pillc" style="left:710px;top:600px">عراق</div><div id="s5c3" class="pillc" style="left:240px;top:730px">سوریه</div><div id="s5c4" class="pillc" style="left:560px;top:730px">ترکیه</div><div id="s5m" style="position:absolute;left:0;right:0;top:870px;text-align:center;font:900 44px V;color:var(--muted)" dir="rtl">+ همه‌ی کشورهای دیگه</div></div>
+<div id="s6" class="clip stage" data-start="37.05" data-duration="2.35" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s6a" class="card row2 okc" style="top:150px" dir="rtl"><div class="ico icg" style=""><svg viewBox="0 0 24 24"><path d="M4 21h16v-8H4zM4 16c2 1 4 1 6 0s4-1 6 0 4 1 4 0M12 13V9M12 6v.01"/></svg></div><div class="tx">سن خاص</div><div class="ok">مهم نیست</div></div>
+<div id="s6b" class="card row2 okc" style="top:380px" dir="rtl"><div class="ico icg" style=""><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="18" r="3"/><path d="M7 8h10M7 11h6"/></svg></div><div class="tx">مدرک زبان از قبل</div><div class="ok">لازم نیست</div></div></div>
+<div id="s7" class="clip stage" data-start="39.40" data-duration="2.10" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s7b" style="position:absolute;left:290px;top:120px;width:500px;height:420px"><div class="ico" style="width:100%;height:100%;border-radius:60px;background:linear-gradient(160deg,#e9eef8,#9fb0d4)"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></div></div>
+<div id="s7m" style="position:absolute;left:640px;top:420px;width:230px;height:230px"><div class="ico" style="width:100%;height:100%;border-radius:50%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div></div>
+<div id="s7t" class="big" style="top:690px;font-size:84px" dir="rtl">هدفت <span class="gold">واقعیه؟</span></div></div>
+<div id="s8" class="clip stage" data-start="41.50" data-duration="5.90" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s8a" class="card row2" style="top:30px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div><div class="tx">کمی آلمانی از قبل</div><div class="tag2 L">A1</div></div>
+<div id="s8b" class="card row2" style="top:240px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="tx">یه برنامه‌ی روشن</div></div>
+<div id="s8m" class="card" style="position:absolute;left:140px;right:140px;top:480px;height:300px;padding:40px 50px">
+ <div style="font:900 50px V;text-align:right" dir="rtl">شانس ویزا</div>
+ <div style="position:relative;margin-top:40px;height:56px;border-radius:28px;background:rgba(255,255,255,.12);overflow:hidden;direction:ltr"><i id="s8bar" style="position:absolute;left:0;top:0;bottom:0;width:22%;border-radius:28px;background:linear-gradient(90deg,#ff7a5a,#f5c451,#2ed47a)"></i></div>
+ <div id="s8up" style="text-align:right;margin-top:22px;font:900 46px V;color:var(--green)" dir="rtl">خیلی بیشتر ↑</div>
+</div></div>
+<div id="s9" class="clip stage" data-start="47.45" data-duration="7.05" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow><div id="s9w" class="card" style="position:absolute;left:90px;right:90px;top:40px;height:330px;display:flex;gap:16px;padding:40px 36px;direction:ltr"><div class="day" style="flex:1"><div class="dn">Mo</div><div class="dc"><i id="s9d0"></i></div></div><div class="day" style="flex:1"><div class="dn">Di</div><div class="dc"><i id="s9d1"></i></div></div><div class="day" style="flex:1"><div class="dn">Mi</div><div class="dc"><i id="s9d2"></i></div></div><div class="day" style="flex:1"><div class="dn">Do</div><div class="dc"><i id="s9d3"></i></div></div><div class="day" style="flex:1"><div class="dn">Fr</div><div class="dc"><i id="s9d4"></i></div></div><div class="day" style="flex:1"><div class="dn">Sa</div><div class="dc"><i id="s9d5"></i></div></div><div class="day" style="flex:1"><div class="dn">So</div><div class="dc"><i id="s9d6"></i></div></div></div><div id="s9c" style="position:absolute;left:0;right:0;top:420px;text-align:center;direction:ltr"><span id="s9n" style="font:900 220px/1 I;color:var(--gold)">0</span></div><div id="s9t" class="big" style="top:670px;font-size:64px" dir="rtl">ساعت در هفته · <span class="L">Intensivkurs</span></div></div>
+<div id="s10" class="clip stage" data-start="54.50" data-duration="1.70" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s10a" class="card tile2" style="left:110px"><div class="ico icr" style=""><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg></div><div class="tx">کلاس شبانه</div><div class="xs">✕</div></div>
+<div id="s10b" class="card tile2" style="left:570px"><div class="ico icr" style=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="tx">آخر هفته</div><div class="xs">✕</div></div></div>
+<div id="s11" class="clip stage" data-start="56.25" data-duration="5.35" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow><div id="s11l" style="position:absolute;left:120px;right:120px;top:300px;height:20px;border-radius:10px;background:rgba(255,255,255,.12);direction:ltr"><i id="s11f" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:10px;background:linear-gradient(90deg,#2ed47a,#f5c451);transform-origin:0 50%"></i></div><div class="mk" style="left:calc(120px + (840px * 0/100) - 60px)"><b>3</b><span>ماه</span></div><div class="mk" style="left:calc(120px + (840px * 33/100) - 60px)"><b>6</b><span>ماه</span></div><div class="mk" style="left:calc(120px + (840px * 66/100) - 60px)"><b>9</b><span>ماه</span></div><div class="mk" style="left:calc(120px + (840px * 100/100) - 60px)"><b>12</b><span>ماه</span></div><div id="s11s" style="position:absolute;left:830px;top:100px;width:150px;height:150px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:900 34px I;color:#fff;direction:ltr;box-shadow:0 0 50px rgba(255,71,87,.5)">STOP</div><div id="s11t" class="big" style="top:600px;font-size:72px" dir="rtl">حداکثر یک سال · <span style="color:var(--red)">تمدید نمیشه</span></div></div>
+<div id="s12" class="clip stage" data-start="61.70" data-duration="8.90" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s12q" class="big" style="top:0;font-size:84px" dir="rtl">چقدر <span class="gold">پول</span> لازمه؟</div>
+<div id="s12c" style="position:absolute;left:180px;top:200px;width:720px;height:440px;border-radius:40px;background:linear-gradient(135deg,#1f3f8f,#0b1d4c 60%,#2a1d05);border:2px solid rgba(245,196,81,.5);box-shadow:0 50px 100px rgba(0,0,0,.6);padding:46px 54px;direction:ltr">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:900 44px I;letter-spacing:2px">Sperrkonto</div><div style="width:90px;height:66px;border-radius:12px;background:linear-gradient(135deg,#ffe08a,#c99000)"></div></div>
+ <div style="margin-top:70px;font:700 30px I;color:var(--muted)">pro Monat</div>
+ <div style="font:900 130px/1 I;color:var(--gold)"><span id="s12n">0</span> €</div>
+ <div style="position:absolute;right:50px;bottom:40px"><div class="ico" style="width:80px;height:80px"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div></div>
+</div>
+<div id="s12t" class="big" style="top:720px;font-size:56px" dir="rtl">خرج زندگی · حساب مسدودی</div></div>
+<div id="s13" class="clip stage" data-start="70.60" data-duration="3.95" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s13r" style="position:absolute;left:0;right:0;top:120px;text-align:center;font:900 84px I;direction:ltr"><span style="color:var(--muted)">12 × 1.100 €</span></div>
+<div id="s13bar" style="position:absolute;left:290px;right:290px;top:270px;height:6px;border-radius:3px;background:var(--gold)"></div>
+<div id="s13n" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:900 190px/1 I;direction:ltr;color:var(--gold);text-shadow:0 0 60px rgba(245,196,81,.4)">≈ <span id="s13v">0</span> €</div>
+<div id="s13t" class="big" style="top:600px;font-size:66px" dir="rtl">برای <span class="gold">یک سال</span></div></div>
+<div id="s14" class="clip stage" data-start="74.50" data-duration="5.70" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s14i" style="position:absolute;left:440px;top:20px;width:200px;height:200px"><div class="ico" style="width:100%;height:100%;border-radius:50px"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div></div>
+<div id="s14t" class="big" style="top:250px;font-size:70px" dir="rtl">پول <span class="gold">کلاس</span> جداست</div>
+<div id="s14r" style="position:absolute;left:140px;right:140px;top:470px;height:60px;border-radius:30px;background:rgba(255,255,255,.1);direction:ltr"><i id="s14f" style="position:absolute;left:12%;right:12%;top:0;bottom:0;border-radius:30px;background:linear-gradient(90deg,#f5c451,#ff9f43);transform-origin:0 50%"></i></div>
+<div id="s14a" style="position:absolute;left:130px;top:560px;font:900 70px I;direction:ltr">300 €</div>
+<div id="s14b" style="position:absolute;right:130px;top:560px;font:900 70px I;direction:ltr;color:var(--gold)">1.000 €</div>
+<div id="s14m" style="position:absolute;left:0;right:0;top:700px;text-align:center;font:900 48px V;color:var(--muted)" dir="rtl">برای هر ماه</div></div>
+<div id="s15" class="clip stage" data-start="80.15" data-duration="4.80" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s15a" class="mini" style="left:110px"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M2 16l20-8-6 12-3-6z"/></svg></div><span>بلیط</span></div>
+<div id="s15b" class="mini" style="left:420px"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div><span>بیمه</span></div>
+<div id="s15c" class="mini" style="left:730px"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M18 6a7 7 0 1 0 0 12M4 10h10M4 14h10"/></svg></div><span>زندگی + کلاس</span></div>
+<div id="s15n" style="position:absolute;left:0;right:0;top:400px;text-align:center;font:900 104px/1 I;white-space:nowrap;direction:ltr;color:var(--gold);text-shadow:0 0 60px rgba(245,196,81,.4)">17.000 – 27.000 €</div>
+<div id="s15t" class="big" style="top:600px;font-size:62px" dir="rtl">کل خرج <span class="gold">یک سال</span></div></div>
+<div id="s16" class="clip stage" data-start="84.90" data-duration="10.70" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s16q" class="big" style="top:0;font-size:84px" dir="rtl">میشه <span class="gold">کار</span> کرد؟</div>
+<div id="s16y" style="position:absolute;left:0;right:0;top:140px;text-align:center"><span id="s16yi" style="display:inline-block;padding:12px 60px;border-radius:50px;background:var(--green);color:#04220f;font:900 70px V">بله</span></div>
+<div id="s16c" style="position:absolute;left:340px;top:290px;width:400px;height:400px"><svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle id="s16r" cx="50" cy="50" r="42" fill="none" stroke="#f5c451" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr"><b id="s16n" style="font:900 140px/1 I">0</b><span style="font:900 34px V">ساعت در هفته</span></div></div>
+<div id="s16a" class="card half okc" style="left:90px" dir="rtl"><div class="ico icg" style=""><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></div><div class="tx">کارمند</div><div class="ok">✓</div></div>
+<div id="s16b" class="card half bad" style="left:560px" dir="rtl"><div class="ico icr" style=""><svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/></svg></div><div class="tx">کار آزاد</div><div class="no">✕</div></div></div>
+<div id="s17" class="clip stage" data-start="95.55" data-duration="10.55" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s17h" class="big" style="top:0;font-size:66px" dir="rtl">درآمد کار در برابر خرج‌ها</div>
+<div class="barrow" style="top:200px" dir="rtl"><div class="bl">خرج ماهانه</div><div class="bt"><i id="s17c" style="width:100%;background:linear-gradient(90deg,#ff7a85,#e3263a)"></i></div></div>
+<div class="barrow" style="top:380px" dir="rtl"><div class="bl">درآمد کار</div><div class="bt"><i id="s17i" style="width:55%;background:linear-gradient(90deg,#5ee8a0,#16a34a)"></i></div></div>
+<div id="s17g" class="card" style="position:absolute;left:140px;right:140px;top:600px;height:170px;display:flex;align-items:center;justify-content:center;font:900 54px V;color:var(--amber)" dir="rtl">کمک می‌کنه، ولی همه‌ش رو نه</div></div>
+<div id="s18" class="clip stage" data-start="106.00" data-duration="6.95" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s18q" class="big" style="top:0;font-size:80px" dir="rtl">بعدش <span class="gold">چی؟</span></div>
+<div id="s18a" class="card row2 bad" style="top:220px" dir="rtl"><div class="ico icr" style=""><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><div class="tx">خودبه‌خود اقامت نمیشه</div></div>
+<div id="s18b" class="card row2" style="top:450px;border-color:rgba(245,196,81,.6)" dir="rtl"><div class="ico" id="s18ri"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></div><div class="tx">تغییر هدف اقامت</div></div></div>
+<div id="s19" class="clip stage" data-start="112.85" data-duration="17.15" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="r1" class="card road" style="top:0" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/></svg></div><div class="tx"><b><span class="L">Ausbildung</span> با <span class="L">B1</span></b><div class="subs"><span id="f1">پرستاری</span><span id="f2">رستوران</span><span id="f3">فنی</span></div></div></div>
+<div id="r2" class="card road" style="top:300px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="tx"><b>پذیرش دانشگاه</b><div class="subs"><span class="L">Studium</span></div></div></div>
+<div id="r3" class="card road" style="top:600px" dir="rtl"><div class="ico" style=""><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="18" r="3"/><path d="M7 8h10M7 11h6"/></svg></div><div class="tx"><b>کار تخصصی</b><div class="subs"><span>مدرک تأییدشده</span></div></div></div></div>
+<div id="s22" class="clip stage" data-start="130.30" data-duration="3.90" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s22w" style="position:absolute;left:390px;top:0;width:300px;height:270px"><svg viewBox="0 0 100 90" style="width:100%;height:100%"><path d="M50 4 96 86H4Z" fill="#ffb020" stroke="#fff3c4" stroke-width="3" stroke-linejoin="round"/><path d="M50 30v28" stroke="#1a1405" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="72" r="5.5" fill="#1a1405"/></svg></div>
+<div id="s22f" style="position:absolute;left:340px;top:320px;width:400px;height:400px"><div class="ico" style="width:100%;height:100%;border-radius:80px;background:linear-gradient(160deg,#dfe6f5,#9fb0d4)"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="12" cy="12.5" r="2"/><path d="M3 20v-5a4 4 0 0 1 8 0M13 15a4 4 0 0 1 8 0v5M9.5 21a2.5 2.5 0 0 1 5 0"/></svg></div></div>
+<div id="s22x" class="xbig" style="left:640px;top:600px;width:160px;height:160px">✕</div>
+<div id="s22t" style="position:absolute;left:0;right:0;top:790px;text-align:center;font:900 54px I;direction:ltr;color:var(--red)">kein Familiennachzug</div></div>
+<div id="s23" class="clip stage" data-start="134.05" data-duration="3.75" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s23r" style="position:absolute;left:290px;top:40px;width:500px;height:500px"><svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/><circle id="s23g" cx="50" cy="50" r="44" fill="none" stroke="#f5c451" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font:900 64px V">۱ سال</b></div></div>
+<div id="s23p" style="position:absolute;left:470px;top:600px;font-size:120px">✈️</div>
+<div id="s23t" class="big" style="top:760px;font-size:76px" dir="rtl">باید <span style="color:var(--red)">برگردی</span></div></div>
+<div id="s24" class="clip stage" data-start="138.30" data-duration="4.05" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s24b" style="position:absolute;left:250px;top:20px;width:580px;height:480px"><div class="ico" style="width:100%;height:100%;border-radius:70px;background:linear-gradient(160deg,#ffe8a8,#e3a024)"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></div></div>
+<div id="s24f" style="position:absolute;left:740px;top:0;width:130px;height:86px;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)"><div style="height:33.3%;background:#000"></div><div style="height:33.3%;background:#dd0000"></div><div style="height:33.4%;background:#ffce00"></div></div>
+<div id="s24t" class="big" style="top:560px;font-size:64px" dir="rtl">سفارت یا کنسولگری آلمان</div>
+<div id="s24s" style="position:absolute;left:0;right:0;top:680px;text-align:center;font:900 50px V;color:var(--gold)" dir="rtl">توی کشور خودت</div></div>
+<div id="s25" class="clip stage" data-start="142.30" data-duration="4.30" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s25r" class="paper" style="left:290px;top:20px;width:500px;height:560px">
+ <div class="hd"><b>Gebühr</b><span>Visum<br>national</span></div>
+ <div style="margin-top:80px;text-align:center;font:900 150px/1 I;color:#1c2333"><span id="s25n">0</span> €</div>
+ <div class="ln" style="width:80%;margin:60px auto 0"></div><div class="ln" style="width:60%;margin:22px auto 0"></div>
+ <div class="wm">MUSTER</div>
+</div>
+<div id="s25s" class="stamp" style="left:250px;top:470px;font-size:50px">NICHT ERSTATTBAR</div>
+<div id="s25t" class="big" style="top:680px;font-size:58px" dir="rtl">اگه رد بشه <span style="color:var(--red)">پس نمیدن</span></div></div>
+<div id="s26" class="clip stage" data-start="146.60" data-duration="7.95" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow><div id="s26q" style="position:absolute;left:80px;right:80px;top:80px;height:300px;direction:ltr"><div class="pp" style="left:0px;opacity:1.00"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:100px;opacity:0.92"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:200px;opacity:0.84"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:300px;opacity:0.76"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:400px;opacity:0.68"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:500px;opacity:0.60"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:600px;opacity:0.52"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:700px;opacity:0.44"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div><div class="pp" style="left:800px;opacity:0.36"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-7 16-7 16 0"/></svg></div></div><div id="s26c" style="position:absolute;left:390px;top:300px;width:300px;height:300px"><div class="ico" style="width:100%;height:100%;border-radius:50%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div><div id="s26t" class="big" style="top:640px;font-size:70px" dir="rtl">صف انتظار <span class="gold">طولانیه</span></div><div id="s26e" class="card" style="position:absolute;left:180px;right:180px;top:790px;height:130px;display:flex;align-items:center;justify-content:center;gap:24px;font:900 48px V" dir="rtl">تهران: <span style="color:var(--amber)">خیلی محدود</span></div></div>
+<div id="s27" class="clip stage" data-start="154.50" data-duration="5.55" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s27c" class="card" style="position:absolute;left:170px;right:170px;top:60px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+ <div style="font:900 110px/1 I;color:var(--gold);direction:ltr">100%</div><div style="font:900 56px V" dir="rtl">ویزای حتمی!</div><div style="font:900 64px I;direction:ltr;color:#fff">€€€€</div></div>
+<div id="s27s" class="stamp" style="left:300px;top:360px;font-size:76px">VORSICHT</div>
+<div id="s27t" class="big" style="top:640px;font-size:76px" dir="rtl"><span style="color:var(--red)">اعتماد نکن</span></div></div>
+<div id="s28" class="clip stage" data-start="160.00" data-duration="5.20" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s28w" style="position:absolute;left:110px;right:110px;top:40px;height:560px;border-radius:30px;background:#f5f7fb;box-shadow:0 50px 100px rgba(0,0,0,.55);overflow:hidden;direction:ltr;color:#1c2333">
+ <div style="height:90px;background:#e3e8f1;display:flex;align-items:center;gap:14px;padding:0 30px"><i style="width:22px;height:22px;border-radius:50%;background:#ff5f57"></i><i style="width:22px;height:22px;border-radius:50%;background:#febc2e"></i><i style="width:22px;height:22px;border-radius:50%;background:#28c840"></i>
+ <div style="flex:1;margin-left:20px;height:54px;border-radius:27px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 30px I">🔒 <span id="s28u">deutsche-botschaft · visum</span></div></div>
+ <div style="padding:50px"><div style="height:26px;width:60%;border-radius:13px;background:#1c2333"></div><div style="margin-top:34px;height:18px;width:90%;border-radius:9px;background:#cfd6e3"></div><div style="margin-top:20px;height:18px;width:80%;border-radius:9px;background:#cfd6e3"></div><div style="margin-top:20px;height:18px;width:85%;border-radius:9px;background:#cfd6e3"></div><div style="margin-top:20px;height:18px;width:55%;border-radius:9px;background:#cfd6e3"></div></div>
+</div>
+<div id="s28k" style="position:absolute;left:780px;top:470px;width:190px;height:190px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 0 60px rgba(46,212,122,.5)"><svg viewBox="0 0 24 24" style="width:60%;height:60%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5 9-10"/></svg></div>
+<div id="s28t" class="big" style="top:700px;font-size:64px" dir="rtl">فقط از سایت <span class="gold">رسمی سفارت</span></div></div>
+<div id="s29" class="clip stage" data-start="165.10" data-duration="5.80" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s29p" style="position:absolute;left:330px;top:0;width:420px;height:780px;border-radius:60px;background:#0a0f1f;border:10px solid #2a2f45;box-shadow:0 60px 120px rgba(0,0,0,.6);overflow:hidden">
+ <div style="height:100%;background:radial-gradient(500px 600px at 50% 30%,#1d3f93,#081638);display:flex;flex-direction:column;align-items:center;padding-top:90px;gap:26px">
+  <img src="assets/logo-fa.png" style="width:170px;height:170px" />
+  <div style="font:900 40px I;color:var(--gold);direction:ltr;white-space:nowrap">Wegweiser News</div>
+  <div style="width:300px;height:70px;border-radius:20px;background:rgba(255,255,255,.12)"></div><div style="width:300px;height:70px;border-radius:20px;background:rgba(255,255,255,.12)"></div><div style="width:300px;height:70px;border-radius:20px;background:rgba(255,255,255,.12)"></div>
+ </div></div>
+<div id="s29u" class="card chip" style="top:830px;left:150px;right:150px;white-space:nowrap"><span class="lg wb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#1a1405" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="#1a1405" stroke-width="2"/></svg></span>wegweiser-news.de/fa</div></div>
+<div id="s30" class="clip stage" data-start="170.75" data-duration="4.69" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+<div id="s30s" class="ico" style="position:absolute;left:230px;top:80px;width:230px;height:230px;border-radius:50%"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></div>
+<div id="s30f" style="position:absolute;left:620px;top:80px;width:230px;height:230px"><div class="ico" style="width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#dfe6f5,#9fb0d4)"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="12" cy="12.5" r="2"/><path d="M3 20v-5a4 4 0 0 1 8 0M13 15a4 4 0 0 1 8 0v5M9.5 21a2.5 2.5 0 0 1 5 0"/></svg></div></div>
+<div id="s30t" class="big" style="top:350px;font-size:64px" dir="rtl">برای <span class="gold">فامیلت</span> بفرست</div>
+<div id="s30c" class="card" style="position:absolute;left:150px;right:150px;top:560px;height:230px;display:flex;align-items:center;gap:30px;padding:0 44px" dir="rtl"><div class="ico" style="width:120px;height:120px;flex:none"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div style="font:900 52px V">سؤالت رو توی کامنت بنویس</div></div>
+<div id="s30l" style="position:absolute;left:0;right:0;top:830px;display:flex;justify-content:center;gap:30px;direction:ltr"><span class="lg ig big2"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></span><span class="lg tt big2"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#25f4ee" stroke-width="2.4" transform="translate(-1 1)"/><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#fe2c55" stroke-width="2.4" transform="translate(1 -1)"/><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.4 4.3 5 4.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span><span class="lg wb big2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#1a1405" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="#1a1405" stroke-width="2"/></svg></span></div></div>
+
+<div id="cp0" class="cap clip" data-start="0.00" data-duration="2.54" data-track-index="9" dir="rtl"><span class="cw" data-a="0.00" data-b="0.43">فامیلت</span> <span class="cw" data-a="0.43" data-b="0.85">می‌خواد</span> <span class="cw" data-a="0.85" data-b="1.05">با</span> <span class="cw key" data-a="1.05" data-b="1.42">ویزای</span> <span class="cw key" data-a="1.42" data-b="1.74">زبان</span> <span class="cw" data-a="1.74" data-b="2.05">بیاد</span> <span class="cw key" data-a="2.05" data-b="2.42">آلمان؟</span></div>
+<div id="cp1" class="cap clip" data-start="2.77" data-duration="2.25" data-track-index="9" dir="rtl"><span class="cw" data-a="2.85" data-b="3.27">بذار</span> <span class="cw" data-a="3.27" data-b="3.68">کامل</span> <span class="cw" data-a="3.68" data-b="4.02">بگم</span> <span class="cw" data-a="4.02" data-b="4.37">این</span> <span class="cw" data-a="4.37" data-b="4.78">ویزا</span> <span class="cw key" data-a="4.78" data-b="5.12">چیه،</span></div>
+<div id="cp2" class="cap clip" data-start="5.04" data-duration="1.31" data-track-index="9" dir="rtl"><span class="cw key" data-a="5.12" data-b="5.39">کی</span> <span class="cw" data-a="5.39" data-b="5.96">می‌تونه</span> <span class="cw" data-a="5.96" data-b="6.45">بگیره،</span></div>
+<div id="cp3" class="cap clip" data-start="6.37" data-duration="3.46" data-track-index="9" dir="rtl"><span class="cw key" data-a="6.45" data-b="6.87">چقدر</span> <span class="cw" data-a="6.87" data-b="7.21">خرج</span> <span class="cw" data-a="7.21" data-b="7.63">داره</span> <span class="cw" data-a="7.63" data-b="7.89">و</span> <span class="cw" data-a="7.89" data-b="8.31">بعدش</span> <span class="cw" data-a="8.31" data-b="8.57">چه</span> <span class="cw key" data-a="8.57" data-b="9.29">شانس‌هایی</span> <span class="cw" data-a="9.29" data-b="9.71">داری.</span></div>
+<div id="cp4" class="cap clip" data-start="10.35" data-duration="1.57" data-track-index="9" dir="rtl"><span class="cw" data-a="10.43" data-b="10.85">اینجا</span> <span class="cw L key" data-a="10.85" data-b="11.54">Wegweiser</span> <span class="cw" data-a="11.54" data-b="12.02">فارسیه،</span></div>
+<div id="cp5" class="cap clip" data-start="11.94" data-duration="2.00" data-track-index="9" dir="rtl"><span class="cw" data-a="12.02" data-b="12.38">همه‌ی</span> <span class="cw" data-a="12.38" data-b="12.87">جزئیات</span> <span class="cw" data-a="12.87" data-b="13.10">رو</span> <span class="cw" data-a="13.10" data-b="13.45">کامل</span> <span class="cw" data-a="13.45" data-b="13.75">توی</span> <span class="cw" data-a="13.75" data-b="14.04">پیج</span></div>
+<div id="cp6" class="cap clip" data-start="13.96" data-duration="1.37" data-track-index="9" dir="rtl"><span class="cw" data-a="14.04" data-b="14.27">و</span> <span class="cw" data-a="14.27" data-b="14.62">سایت</span> <span class="cw" data-a="14.62" data-b="14.85">ما</span> <span class="cw" data-a="14.85" data-b="15.21">بخون.</span></div>
+<div id="cp7" class="cap clip" data-start="16.05" data-duration="1.57" data-track-index="9" dir="rtl"><span class="cw" data-a="16.13" data-b="16.33">این</span> <span class="cw" data-a="16.33" data-b="16.58">ویزا</span> <span class="cw" data-a="16.58" data-b="16.83">اسمش</span> <span class="cw key" data-a="16.83" data-b="17.13">ویزای</span> <span class="cw" data-a="17.13" data-b="17.43">دوره‌ی</span> <span class="cw" data-a="17.43" data-b="17.72">زبانه</span></div>
+<div id="cp8" class="cap clip" data-start="17.64" data-duration="1.09" data-track-index="9" dir="rtl"><span class="cw" data-a="17.72" data-b="17.88">و</span> <span class="cw" data-a="17.88" data-b="18.22">قانونش</span> <span class="cw L key" data-a="18.22" data-b="18.43">§&nbsp;16f</span> <span class="cw" data-a="18.43" data-b="18.63">هست.</span></div>
+<div id="cp9" class="cap clip" data-start="18.75" data-duration="3.19" data-track-index="9" dir="rtl"><span class="cw" data-a="18.83" data-b="19.37">یعنی</span> <span class="cw" data-a="19.37" data-b="19.90">میای</span> <span class="cw key" data-a="19.90" data-b="20.53">آلمان</span> <span class="cw" data-a="20.53" data-b="20.87">که</span> <span class="cw key" data-a="20.87" data-b="21.31">فقط</span> <span class="cw key" data-a="21.31" data-b="22.04">آلمانی</span></div>
+<div id="cp10" class="cap clip" data-start="21.96" data-duration="3.68" data-track-index="9" dir="rtl"><span class="cw" data-a="22.04" data-b="22.48">یاد</span> <span class="cw" data-a="22.48" data-b="23.11">بگیری،</span> <span class="cw" data-a="23.11" data-b="23.65">بدون</span> <span class="cw" data-a="23.65" data-b="24.28">اینکه</span> <span class="cw" data-a="24.28" data-b="24.92">پذیرش</span> <span class="cw key" data-a="24.92" data-b="25.74">دانشگاه</span></div>
+<div id="cp11" class="cap clip" data-start="25.66" data-duration="2.15" data-track-index="9" dir="rtl"><span class="cw" data-a="25.74" data-b="26.08">یا</span> <span class="cw key" data-a="26.08" data-b="26.52">کار</span> <span class="cw" data-a="26.52" data-b="27.15">داشته</span> <span class="cw" data-a="27.15" data-b="27.69">باشی.</span></div>
+<div id="cp12" class="cap clip" data-start="28.40" data-duration="1.16" data-track-index="9" dir="rtl"><span class="cw key" data-a="28.48" data-b="28.72">کی</span> <span class="cw" data-a="28.72" data-b="29.22">می‌تونه</span> <span class="cw" data-a="29.22" data-b="29.66">بگیره؟</span></div>
+<div id="cp13" class="cap clip" data-start="29.58" data-duration="1.67" data-track-index="9" dir="rtl"><span class="cw key" data-a="29.66" data-b="29.90">هر</span> <span class="cw" data-a="29.90" data-b="30.20">کسی</span> <span class="cw" data-a="30.20" data-b="30.44">از</span> <span class="cw key" data-a="30.44" data-b="30.67">هر</span> <span class="cw key" data-a="30.67" data-b="31.11">کشوری</span> <span class="cw" data-a="31.11" data-b="31.35">که</span></div>
+<div id="cp14" class="cap clip" data-start="31.27" data-duration="2.21" data-track-index="9" dir="rtl"><span class="cw" data-a="31.35" data-b="31.72">برای</span> <span class="cw" data-a="31.72" data-b="32.16">اومدن</span> <span class="cw" data-a="32.16" data-b="32.39">به</span> <span class="cw key" data-a="32.39" data-b="32.83">آلمان</span> <span class="cw" data-a="32.83" data-b="33.20">ویزا</span> <span class="cw" data-a="33.20" data-b="33.58">لازم</span></div>
+<div id="cp15" class="cap clip" data-start="33.50" data-duration="1.16" data-track-index="9" dir="rtl"><span class="cw" data-a="33.58" data-b="33.95">داره،</span> <span class="cw" data-a="33.95" data-b="34.32">مثلاً</span> <span class="cw key" data-a="34.32" data-b="34.76">ایران،</span></div>
+<div id="cp16" class="cap clip" data-start="34.68" data-duration="2.39" data-track-index="9" dir="rtl"><span class="cw key" data-a="34.76" data-b="35.47">افغانستان،</span> <span class="cw key" data-a="35.47" data-b="35.84">عراق،</span> <span class="cw key" data-a="35.84" data-b="36.28">سوریه</span> <span class="cw" data-a="36.28" data-b="36.51">یا</span> <span class="cw key" data-a="36.51" data-b="36.95">ترکیه.</span></div>
+<div id="cp17" class="cap clip" data-start="37.09" data-duration="0.93" data-track-index="9" dir="rtl"><span class="cw key" data-a="37.17" data-b="37.28">سن</span> <span class="cw" data-a="37.28" data-b="37.47">خاصی</span> <span class="cw" data-a="37.47" data-b="37.65">لازم</span> <span class="cw" data-a="37.65" data-b="37.83">نیست</span> <span class="cw" data-a="37.83" data-b="37.94">و</span> <span class="cw key" data-a="37.94" data-b="38.12">مدرک</span></div>
+<div id="cp18" class="cap clip" data-start="38.04" data-duration="1.12" data-track-index="9" dir="rtl"><span class="cw key" data-a="38.12" data-b="38.30">زبان</span> <span class="cw" data-a="38.30" data-b="38.42">هم</span> <span class="cw" data-a="38.42" data-b="38.53">از</span> <span class="cw" data-a="38.53" data-b="38.68">قبل</span> <span class="cw" data-a="38.68" data-b="38.86">لازم</span> <span class="cw" data-a="38.86" data-b="39.04">نیست.</span></div>
+<div id="cp19" class="cap clip" data-start="39.52" data-duration="1.88" data-track-index="9" dir="rtl"><span class="cw" data-a="39.60" data-b="39.80">ولی</span> <span class="cw key" data-a="39.80" data-b="40.09">سفارت</span> <span class="cw" data-a="40.09" data-b="40.42">می‌خواد</span> <span class="cw" data-a="40.42" data-b="40.71">ببینه</span> <span class="cw" data-a="40.71" data-b="40.95">هدفت</span> <span class="cw key" data-a="40.95" data-b="41.28">واقعیه.</span></div>
+<div id="cp20" class="cap clip" data-start="41.54" data-duration="1.44" data-track-index="9" dir="rtl"><span class="cw" data-a="41.62" data-b="41.81">پس</span> <span class="cw" data-a="41.81" data-b="42.05">اگه</span> <span class="cw" data-a="42.05" data-b="42.29">توی</span> <span class="cw" data-a="42.29" data-b="42.59">کشور</span> <span class="cw" data-a="42.59" data-b="42.89">خودت</span> <span class="cw" data-a="42.89" data-b="43.08">یه</span></div>
+<div id="cp21" class="cap clip" data-start="43.00" data-duration="1.60" data-track-index="9" dir="rtl"><span class="cw" data-a="43.08" data-b="43.27">کم</span> <span class="cw key" data-a="43.27" data-b="43.67">آلمانی</span> <span class="cw" data-a="43.67" data-b="44.02">خونده</span> <span class="cw" data-a="44.02" data-b="44.32">باشی</span> <span class="cw" data-a="44.32" data-b="44.51">و</span> <span class="cw" data-a="44.51" data-b="44.70">یه</span></div>
+<div id="cp22" class="cap clip" data-start="44.62" data-duration="1.38" data-track-index="9" dir="rtl"><span class="cw key" data-a="44.70" data-b="45.15">برنامه‌ی</span> <span class="cw" data-a="45.15" data-b="45.45">روشن</span> <span class="cw" data-a="45.45" data-b="45.80">داشته</span> <span class="cw" data-a="45.80" data-b="46.10">باشی،</span></div>
+<div id="cp23" class="cap clip" data-start="46.02" data-duration="1.25" data-track-index="9" dir="rtl"><span class="cw" data-a="46.10" data-b="46.45">شانست</span> <span class="cw" data-a="46.45" data-b="46.75">خیلی</span> <span class="cw" data-a="46.75" data-b="47.15">بیشتره.</span></div>
+<div id="cp24" class="cap clip" data-start="47.46" data-duration="2.82" data-track-index="9" dir="rtl"><span class="cw" data-a="47.54" data-b="48.08">شرط‌ها</span> <span class="cw" data-a="48.08" data-b="48.46">چیه؟</span> <span class="cw" data-a="48.46" data-b="48.92">کلاس</span> <span class="cw" data-a="48.92" data-b="49.38">باید</span> <span class="cw key" data-a="49.38" data-b="49.92">فشرده</span> <span class="cw" data-a="49.92" data-b="50.38">باشه،</span></div>
+<div id="cp25" class="cap clip" data-start="50.30" data-duration="2.24" data-track-index="9" dir="rtl"><span class="cw" data-a="50.38" data-b="50.84">یعنی</span> <span class="cw key" data-a="50.84" data-b="51.13">هر</span> <span class="cw" data-a="51.13" data-b="51.51">روز</span> <span class="cw" data-a="51.51" data-b="51.80">و</span> <span class="cw" data-a="51.80" data-b="52.35">حداقل</span> <span class="cw key" data-a="52.35" data-b="52.64">۱۸</span></div>
+<div id="cp26" class="cap clip" data-start="52.56" data-duration="1.41" data-track-index="9" dir="rtl"><span class="cw" data-a="52.64" data-b="53.10">ساعت</span> <span class="cw" data-a="53.10" data-b="53.39">در</span> <span class="cw" data-a="53.39" data-b="53.85">هفته.</span></div>
+<div id="cp27" class="cap clip" data-start="54.94" data-duration="1.20" data-track-index="9" dir="rtl"><span class="cw" data-a="55.02" data-b="55.17">کلاس</span> <span class="cw key" data-a="55.17" data-b="55.35">شبانه</span> <span class="cw" data-a="55.35" data-b="55.44">و</span> <span class="cw key" data-a="55.44" data-b="55.57">آخر</span> <span class="cw" data-a="55.57" data-b="55.72">هفته</span> <span class="cw" data-a="55.72" data-b="55.87">قبول</span> <span class="cw" data-a="55.87" data-b="56.02">نیست.</span></div>
+<div id="cp28" class="cap clip" data-start="56.25" data-duration="1.62" data-track-index="9" dir="rtl"><span class="cw" data-a="56.33" data-b="56.62">این</span> <span class="cw" data-a="56.62" data-b="56.99">ویزا</span> <span class="cw" data-a="56.99" data-b="57.21">از</span> <span class="cw key" data-a="57.21" data-b="57.44">۳</span> <span class="cw" data-a="57.44" data-b="57.74">ماه</span> <span class="cw" data-a="57.74" data-b="57.97">تا</span></div>
+<div id="cp29" class="cap clip" data-start="57.89" data-duration="1.95" data-track-index="9" dir="rtl"><span class="cw" data-a="57.97" data-b="58.46">حداکثر</span> <span class="cw key" data-a="58.46" data-b="58.69">یک</span> <span class="cw" data-a="58.69" data-b="59.05">ساله</span> <span class="cw" data-a="59.05" data-b="59.28">و</span> <span class="cw" data-a="59.28" data-b="59.70">بیشتر</span> <span class="cw" data-a="59.70" data-b="59.93">از</span></div>
+<div id="cp30" class="cap clip" data-start="59.85" data-duration="1.58" data-track-index="9" dir="rtl"><span class="cw key" data-a="59.93" data-b="60.16">یک</span> <span class="cw" data-a="60.16" data-b="60.46">سال</span> <span class="cw key" data-a="60.46" data-b="60.88">تمدید</span> <span class="cw" data-a="60.88" data-b="61.31">نمیشه.</span></div>
+<div id="cp31" class="cap clip" data-start="61.76" data-duration="1.15" data-track-index="9" dir="rtl"><span class="cw key" data-a="61.84" data-b="62.23">چقدر</span> <span class="cw" data-a="62.23" data-b="62.55">پول</span> <span class="cw" data-a="62.55" data-b="63.01">لازمه؟</span></div>
+<div id="cp32" class="cap clip" data-start="62.93" data-duration="2.04" data-track-index="9" dir="rtl"><span class="cw" data-a="63.01" data-b="63.40">باید</span> <span class="cw" data-a="63.40" data-b="63.79">نشون</span> <span class="cw" data-a="63.79" data-b="64.11">بدی</span> <span class="cw" data-a="64.11" data-b="64.50">برای</span> <span class="cw key" data-a="64.50" data-b="64.75">هر</span> <span class="cw" data-a="64.75" data-b="65.07">ماه</span></div>
+<div id="cp33" class="cap clip" data-start="64.99" data-duration="2.32" data-track-index="9" dir="rtl"><span class="cw" data-a="65.07" data-b="65.46">حدود</span> <span class="cw key" data-a="65.46" data-b="65.85">۱۱۰۰</span> <span class="cw" data-a="65.85" data-b="66.24">یورو</span> <span class="cw" data-a="66.24" data-b="66.56">خرج</span> <span class="cw" data-a="66.56" data-b="67.02">زندگی</span> <span class="cw" data-a="67.02" data-b="67.41">داری،</span></div>
+<div id="cp34" class="cap clip" data-start="67.33" data-duration="2.97" data-track-index="9" dir="rtl"><span class="cw" data-a="67.41" data-b="67.94">معمولاً</span> <span class="cw" data-a="67.94" data-b="68.19">با</span> <span class="cw" data-a="68.19" data-b="68.58">حساب</span> <span class="cw" data-a="68.58" data-b="69.12">مسدودی</span> <span class="cw" data-a="69.12" data-b="69.36">یا</span> <span class="cw L key" data-a="69.36" data-b="70.18">Sperrkonto.</span></div>
+<div id="cp35" class="cap clip" data-start="70.84" data-duration="3.63" data-track-index="9" dir="rtl"><span class="cw" data-a="70.92" data-b="71.40">یعنی</span> <span class="cw" data-a="71.40" data-b="71.89">برای</span> <span class="cw" data-a="71.89" data-b="72.20">یه</span> <span class="cw" data-a="72.20" data-b="72.59">سال</span> <span class="cw" data-a="72.59" data-b="73.07">حدود</span> <span class="cw key" data-a="73.07" data-b="73.38">۱۳</span> <span class="cw" data-a="73.38" data-b="73.87">هزار</span> <span class="cw" data-a="73.87" data-b="74.35">یورو.</span></div>
+<div id="cp36" class="cap clip" data-start="74.55" data-duration="1.65" data-track-index="9" dir="rtl"><span class="cw" data-a="74.63" data-b="75.01">پول</span> <span class="cw" data-a="75.01" data-b="75.47">کلاس</span> <span class="cw" data-a="75.47" data-b="75.76">هم</span> <span class="cw" data-a="75.76" data-b="76.30">جداست،</span></div>
+<div id="cp37" class="cap clip" data-start="76.22" data-duration="2.57" data-track-index="9" dir="rtl"><span class="cw" data-a="76.30" data-b="76.93">معمولاً</span> <span class="cw" data-a="76.93" data-b="77.30">بین</span> <span class="cw key" data-a="77.30" data-b="77.68">۳۰۰</span> <span class="cw" data-a="77.68" data-b="77.97">تا</span> <span class="cw key" data-a="77.97" data-b="78.43">۱۰۰۰</span> <span class="cw" data-a="78.43" data-b="78.89">یورو</span></div>
+<div id="cp38" class="cap clip" data-start="78.81" data-duration="1.33" data-track-index="9" dir="rtl"><span class="cw" data-a="78.89" data-b="79.35">برای</span> <span class="cw key" data-a="79.35" data-b="79.64">هر</span> <span class="cw" data-a="79.64" data-b="80.02">ماه.</span></div>
+<div id="cp39" class="cap clip" data-start="80.23" data-duration="1.20" data-track-index="9" dir="rtl"><span class="cw" data-a="80.31" data-b="80.55">با</span> <span class="cw" data-a="80.55" data-b="80.92">بلیط</span> <span class="cw" data-a="80.92" data-b="81.15">و</span> <span class="cw" data-a="81.15" data-b="81.53">بیمه،</span></div>
+<div id="cp40" class="cap clip" data-start="81.45" data-duration="1.67" data-track-index="9" dir="rtl"><span class="cw" data-a="81.53" data-b="81.76">کل</span> <span class="cw" data-a="81.76" data-b="82.07">خرج</span> <span class="cw" data-a="82.07" data-b="82.30">یه</span> <span class="cw" data-a="82.30" data-b="82.61">سال</span> <span class="cw" data-a="82.61" data-b="82.98">حدود</span> <span class="cw key" data-a="82.98" data-b="83.21">۱۷</span></div>
+<div id="cp41" class="cap clip" data-start="83.13" data-duration="1.79" data-track-index="9" dir="rtl"><span class="cw" data-a="83.21" data-b="83.45">تا</span> <span class="cw key" data-a="83.45" data-b="83.69">۲۷</span> <span class="cw" data-a="83.69" data-b="84.06">هزار</span> <span class="cw" data-a="84.06" data-b="84.43">یورو</span> <span class="cw" data-a="84.43" data-b="84.80">میشه.</span></div>
+<div id="cp42" class="cap clip" data-start="84.95" data-duration="1.62" data-track-index="9" dir="rtl"><span class="cw" data-a="85.03" data-b="85.65">میشه</span> <span class="cw key" data-a="85.65" data-b="86.16">کار</span> <span class="cw" data-a="86.16" data-b="86.67">کرد؟</span></div>
+<div id="cp43" class="cap clip" data-start="86.59" data-duration="2.80" data-track-index="9" dir="rtl"><span class="cw key" data-a="86.67" data-b="87.17">بله.</span> <span class="cw" data-a="87.17" data-b="87.57">با</span> <span class="cw" data-a="87.57" data-b="88.08">این</span> <span class="cw" data-a="88.08" data-b="88.70">ویزا</span> <span class="cw" data-a="88.70" data-b="89.09">تا</span> <span class="cw key" data-a="89.09" data-b="89.49">۲۰</span></div>
+<div id="cp44" class="cap clip" data-start="89.41" data-duration="3.93" data-track-index="9" dir="rtl"><span class="cw" data-a="89.49" data-b="90.11">ساعت</span> <span class="cw" data-a="90.11" data-b="90.50">در</span> <span class="cw" data-a="90.50" data-b="91.12">هفته</span> <span class="cw" data-a="91.12" data-b="91.97">می‌تونی</span> <span class="cw key" data-a="91.97" data-b="92.82">کارمند</span> <span class="cw" data-a="92.82" data-b="93.44">باشی،</span></div>
+<div id="cp45" class="cap clip" data-start="93.36" data-duration="2.23" data-track-index="9" dir="rtl"><span class="cw" data-a="93.44" data-b="93.95">ولی</span> <span class="cw key" data-a="93.95" data-b="94.45">کار</span> <span class="cw key" data-a="94.45" data-b="95.07">آزاد</span> <span class="cw" data-a="95.07" data-b="95.47">نه.</span></div>
+<div id="cp46" class="cap clip" data-start="95.72" data-duration="3.83" data-track-index="9" dir="rtl"><span class="cw" data-a="95.80" data-b="96.40">این</span> <span class="cw key" data-a="96.40" data-b="97.00">کار</span> <span class="cw" data-a="97.00" data-b="97.59">خرج</span> <span class="cw" data-a="97.59" data-b="98.32">کلاس</span> <span class="cw" data-a="98.32" data-b="98.79">و</span> <span class="cw" data-a="98.79" data-b="99.65">زندگی</span></div>
+<div id="cp47" class="cap clip" data-start="99.57" data-duration="2.50" data-track-index="9" dir="rtl"><span class="cw" data-a="99.65" data-b="100.12">رو</span> <span class="cw" data-a="100.12" data-b="100.72">کمی</span> <span class="cw key" data-a="100.72" data-b="101.31">سبک</span> <span class="cw" data-a="101.31" data-b="102.18">می‌کنه،</span></div>
+<div id="cp48" class="cap clip" data-start="102.10" data-duration="3.85" data-track-index="9" dir="rtl"><span class="cw" data-a="102.18" data-b="102.77">ولی</span> <span class="cw" data-a="102.77" data-b="103.77">معمولاً</span> <span class="cw key" data-a="103.77" data-b="104.50">همه‌ش</span> <span class="cw" data-a="104.50" data-b="104.97">رو</span> <span class="cw" data-a="104.97" data-b="105.83">نمیده.</span></div>
+<div id="cp49" class="cap clip" data-start="106.42" data-duration="1.96" data-track-index="9" dir="rtl"><span class="cw" data-a="106.50" data-b="106.78">بعد</span> <span class="cw" data-a="106.78" data-b="106.99">از</span> <span class="cw" data-a="106.99" data-b="107.33">کلاس</span> <span class="cw" data-a="107.33" data-b="107.55">چه</span> <span class="cw key" data-a="107.55" data-b="108.14">شانس‌هایی</span> <span class="cw" data-a="108.14" data-b="108.48">داری؟</span></div>
+<div id="cp50" class="cap clip" data-start="108.40" data-duration="1.99" data-track-index="9" dir="rtl"><span class="cw" data-a="108.48" data-b="108.76">این</span> <span class="cw" data-a="108.76" data-b="109.09">ویزا</span> <span class="cw" data-a="109.09" data-b="109.68">خودبه‌خود</span> <span class="cw key" data-a="109.68" data-b="110.08">اقامت</span> <span class="cw" data-a="110.08" data-b="110.48">نمیشه،</span></div>
+<div id="cp51" class="cap clip" data-start="110.40" data-duration="2.46" data-track-index="9" dir="rtl"><span class="cw" data-a="110.48" data-b="110.76">ولی</span> <span class="cw" data-a="110.76" data-b="111.23">می‌تونی</span> <span class="cw" data-a="111.23" data-b="111.50">هدف</span> <span class="cw" data-a="111.50" data-b="111.97">اقامتت</span> <span class="cw" data-a="111.97" data-b="112.18">رو</span> <span class="cw key" data-a="112.18" data-b="112.46">عوض</span> <span class="cw" data-a="112.46" data-b="112.74">کنی.</span></div>
+<div id="cp52" class="cap clip" data-start="112.90" data-duration="1.78" data-track-index="9" dir="rtl"><span class="cw" data-a="112.98" data-b="113.35">مثلاً</span> <span class="cw" data-a="113.35" data-b="113.65">اگه</span> <span class="cw" data-a="113.65" data-b="113.88">به</span> <span class="cw" data-a="113.88" data-b="114.18">سطح</span> <span class="cw L key" data-a="114.18" data-b="114.41">B1</span> <span class="cw" data-a="114.41" data-b="114.78">برسی</span></div>
+<div id="cp53" class="cap clip" data-start="114.70" data-duration="1.94" data-track-index="9" dir="rtl"><span class="cw" data-a="114.78" data-b="115.01">و</span> <span class="cw" data-a="115.01" data-b="115.31">جای</span> <span class="cw L key" data-a="115.31" data-b="116.08">Ausbildung</span> <span class="cw" data-a="116.08" data-b="116.44">پیدا</span> <span class="cw" data-a="116.44" data-b="116.74">کنی،</span></div>
+<div id="cp54" class="cap clip" data-start="116.66" data-duration="1.78" data-track-index="9" dir="rtl"><span class="cw" data-a="116.74" data-b="117.04">توی</span> <span class="cw" data-a="117.04" data-b="117.67">رشته‌هایی</span> <span class="cw" data-a="117.67" data-b="117.97">مثل</span> <span class="cw key" data-a="117.97" data-b="118.54">پرستاری،</span></div>
+<div id="cp55" class="cap clip" data-start="118.46" data-duration="2.24" data-track-index="9" dir="rtl"><span class="cw key" data-a="118.54" data-b="119.10">رستوران</span> <span class="cw" data-a="119.10" data-b="119.34">یا</span> <span class="cw" data-a="119.34" data-b="119.84">کارهای</span> <span class="cw key" data-a="119.84" data-b="120.14">فنی</span> <span class="cw" data-a="120.14" data-b="120.37">که</span> <span class="cw" data-a="120.37" data-b="120.80">نیروی</span></div>
+<div id="cp56" class="cap clip" data-start="120.72" data-duration="1.23" data-track-index="9" dir="rtl"><span class="cw" data-a="120.80" data-b="121.17">زیاد</span> <span class="cw" data-a="121.17" data-b="121.53">لازم</span> <span class="cw" data-a="121.53" data-b="121.90">دارن.</span></div>
+<div id="cp57" class="cap clip" data-start="121.97" data-duration="2.12" data-track-index="9" dir="rtl"><span class="cw" data-a="122.05" data-b="122.29">یا</span> <span class="cw" data-a="122.29" data-b="122.61">اگه</span> <span class="cw key" data-a="122.61" data-b="123.20">دانشگاه</span> <span class="cw key" data-a="123.20" data-b="123.73">پذیرشت</span> <span class="cw" data-a="123.73" data-b="124.04">کرد.</span></div>
+<div id="cp58" class="cap clip" data-start="124.11" data-duration="1.89" data-track-index="9" dir="rtl"><span class="cw" data-a="124.19" data-b="124.41">یا</span> <span class="cw" data-a="124.41" data-b="124.68">اگه</span> <span class="cw key" data-a="124.68" data-b="125.02">مدرک</span> <span class="cw" data-a="125.02" data-b="125.61">دانشگاهی</span> <span class="cw" data-a="125.61" data-b="125.82">یا</span> <span class="cw key" data-a="125.82" data-b="126.10">فنی</span></div>
+<div id="cp59" class="cap clip" data-start="126.02" data-duration="1.61" data-track-index="9" dir="rtl"><span class="cw" data-a="126.10" data-b="126.44">داری</span> <span class="cw" data-a="126.44" data-b="126.65">که</span> <span class="cw key" data-a="126.65" data-b="127.05">آلمان</span> <span class="cw" data-a="127.05" data-b="127.46">قبولش</span> <span class="cw" data-a="127.46" data-b="127.73">کنه،</span></div>
+<div id="cp60" class="cap clip" data-start="127.65" data-duration="2.02" data-track-index="9" dir="rtl"><span class="cw" data-a="127.73" data-b="128.19">می‌تونی</span> <span class="cw" data-a="128.19" data-b="128.60">دنبال</span> <span class="cw key" data-a="128.60" data-b="128.87">کار</span> <span class="cw key" data-a="128.87" data-b="129.27">تخصصی</span> <span class="cw" data-a="129.27" data-b="129.55">بری.</span></div>
+<div id="cp61" class="cap clip" data-start="130.48" data-duration="0.97" data-track-index="9" dir="rtl"><span class="cw" data-a="130.56" data-b="130.83">ولی</span> <span class="cw key" data-a="130.83" data-b="131.22">حواست</span> <span class="cw" data-a="131.22" data-b="131.55">باشه:</span></div>
+<div id="cp62" class="cap clip" data-start="131.47" data-duration="2.58" data-track-index="9" dir="rtl"><span class="cw key" data-a="131.55" data-b="132.12">خانواده‌ت</span> <span class="cw" data-a="132.12" data-b="132.34">رو</span> <span class="cw" data-a="132.34" data-b="132.55">با</span> <span class="cw" data-a="132.55" data-b="132.82">این</span> <span class="cw" data-a="132.82" data-b="133.15">ویزا</span> <span class="cw" data-a="133.15" data-b="133.66">نمی‌تونی</span> <span class="cw" data-a="133.66" data-b="134.05">بیاری.</span></div>
+<div id="cp63" class="cap clip" data-start="134.07" data-duration="1.42" data-track-index="9" dir="rtl"><span class="cw" data-a="134.15" data-b="134.34">و</span> <span class="cw" data-a="134.34" data-b="134.58">اگه</span> <span class="cw" data-a="134.58" data-b="134.82">توی</span> <span class="cw key" data-a="134.82" data-b="135.00">یک</span> <span class="cw" data-a="135.00" data-b="135.24">سال</span> <span class="cw" data-a="135.24" data-b="135.59">نتونی</span></div>
+<div id="cp64" class="cap clip" data-start="135.51" data-duration="2.14" data-track-index="9" dir="rtl"><span class="cw" data-a="135.59" data-b="135.83">راه</span> <span class="cw" data-a="135.83" data-b="136.12">بعدی</span> <span class="cw" data-a="136.12" data-b="136.31">رو</span> <span class="cw" data-a="136.31" data-b="136.60">پیدا</span> <span class="cw" data-a="136.60" data-b="136.84">کنی،</span> <span class="cw" data-a="136.84" data-b="137.13">باید</span> <span class="cw key" data-a="137.13" data-b="137.53">برگردی.</span></div>
+<div id="cp65" class="cap clip" data-start="138.48" data-duration="2.00" data-track-index="9" dir="rtl"><span class="cw" data-a="138.56" data-b="139.05">درخواست</span> <span class="cw" data-a="139.05" data-b="139.25">رو</span> <span class="cw" data-a="139.25" data-b="139.45">از</span> <span class="cw key" data-a="139.45" data-b="139.83">سفارت</span> <span class="cw" data-a="139.83" data-b="140.03">یا</span> <span class="cw key" data-a="140.03" data-b="140.58">کنسولگری</span></div>
+<div id="cp66" class="cap clip" data-start="140.50" data-duration="1.78" data-track-index="9" dir="rtl"><span class="cw key" data-a="140.58" data-b="140.95">آلمان</span> <span class="cw" data-a="140.95" data-b="141.21">توی</span> <span class="cw" data-a="141.21" data-b="141.53">کشور</span> <span class="cw" data-a="141.53" data-b="141.84">خودت</span> <span class="cw" data-a="141.84" data-b="142.16">میدی.</span></div>
+<div id="cp67" class="cap clip" data-start="142.39" data-duration="2.52" data-track-index="9" dir="rtl"><span class="cw" data-a="142.47" data-b="143.07">هزینه‌ی</span> <span class="cw" data-a="143.07" data-b="143.50">ویزا</span> <span class="cw key" data-a="143.50" data-b="143.78">۷۵</span> <span class="cw" data-a="143.78" data-b="144.38">یوروئه</span> <span class="cw" data-a="144.38" data-b="144.65">و</span> <span class="cw" data-a="144.65" data-b="145.01">اگه</span></div>
+<div id="cp68" class="cap clip" data-start="144.93" data-duration="1.63" data-track-index="9" dir="rtl"><span class="cw" data-a="145.01" data-b="145.29">رد</span> <span class="cw" data-a="145.29" data-b="145.65">بشه</span> <span class="cw" data-a="145.65" data-b="145.92">پس</span> <span class="cw key" data-a="145.92" data-b="146.44">نمیدن.</span></div>
+<div id="cp69" class="cap clip" data-start="146.70" data-duration="2.20" data-track-index="9" dir="rtl"><span class="cw" data-a="146.78" data-b="147.09">توی</span> <span class="cw" data-a="147.09" data-b="147.47">خیلی</span> <span class="cw" data-a="147.47" data-b="147.72">از</span> <span class="cw" data-a="147.72" data-b="148.24">کشورها</span> <span class="cw" data-a="148.24" data-b="148.48">صف</span> <span class="cw" data-a="148.48" data-b="149.00">انتظار</span></div>
+<div id="cp70" class="cap clip" data-start="148.92" data-duration="2.61" data-track-index="9" dir="rtl"><span class="cw key" data-a="149.00" data-b="149.59">طولانیه،</span> <span class="cw" data-a="149.59" data-b="149.97">مثلاً</span> <span class="cw" data-a="149.97" data-b="150.28">بخش</span> <span class="cw key" data-a="150.28" data-b="150.73">ویزای</span> <span class="cw key" data-a="150.73" data-b="151.18">سفارت</span> <span class="cw key" data-a="151.18" data-b="151.63">آلمان</span></div>
+<div id="cp71" class="cap clip" data-start="151.55" data-duration="2.94" data-track-index="9" dir="rtl"><span class="cw" data-a="151.63" data-b="151.94">توی</span> <span class="cw key" data-a="151.94" data-b="152.39">تهران</span> <span class="cw" data-a="152.39" data-b="152.78">هنوز</span> <span class="cw" data-a="152.78" data-b="153.16">خیلی</span> <span class="cw key" data-a="153.16" data-b="153.61">محدود</span> <span class="cw key" data-a="153.61" data-b="153.92">کار</span> <span class="cw" data-a="153.92" data-b="154.37">می‌کنه.</span></div>
+<div id="cp72" class="cap clip" data-start="154.89" data-duration="2.07" data-track-index="9" dir="rtl"><span class="cw" data-a="154.97" data-b="155.20">پس</span> <span class="cw" data-a="155.20" data-b="155.43">به</span> <span class="cw" data-a="155.43" data-b="156.11">مؤسسه‌هایی</span> <span class="cw" data-a="156.11" data-b="156.34">که</span> <span class="cw" data-a="156.34" data-b="156.64">قول</span> <span class="cw key" data-a="156.64" data-b="157.06">ویزای</span></div>
+<div id="cp73" class="cap clip" data-start="156.98" data-duration="3.02" data-track-index="9" dir="rtl"><span class="cw key" data-a="157.06" data-b="157.42">حتمی</span> <span class="cw" data-a="157.42" data-b="157.78">میدن</span> <span class="cw" data-a="157.78" data-b="158.01">و</span> <span class="cw" data-a="158.01" data-b="158.31">پول</span> <span class="cw" data-a="158.31" data-b="158.66">زیاد</span> <span class="cw" data-a="158.66" data-b="159.16">می‌گیرن</span> <span class="cw key" data-a="159.16" data-b="159.65">اعتماد</span> <span class="cw" data-a="159.65" data-b="159.94">نکن.</span></div>
+<div id="cp74" class="cap clip" data-start="160.02" data-duration="2.10" data-track-index="9" dir="rtl"><span class="cw" data-a="160.10" data-b="160.68">اطلاعات</span> <span class="cw" data-a="160.68" data-b="161.06">درست</span> <span class="cw" data-a="161.06" data-b="161.30">رو</span> <span class="cw key" data-a="161.30" data-b="161.61">فقط</span> <span class="cw" data-a="161.61" data-b="161.85">از</span> <span class="cw" data-a="161.85" data-b="162.22">سایت</span></div>
+<div id="cp75" class="cap clip" data-start="162.14" data-duration="2.91" data-track-index="9" dir="rtl"><span class="cw key" data-a="162.22" data-b="162.60">رسمی</span> <span class="cw key" data-a="162.60" data-b="163.05">سفارت</span> <span class="cw key" data-a="163.05" data-b="163.49">آلمان</span> <span class="cw" data-a="163.49" data-b="163.80">توی</span> <span class="cw" data-a="163.80" data-b="164.18">کشور</span> <span class="cw" data-a="164.18" data-b="164.55">خودت</span> <span class="cw" data-a="164.55" data-b="164.93">بگیر.</span></div>
+<div id="cp76" class="cap clip" data-start="165.27" data-duration="3.32" data-track-index="9" dir="rtl"><span class="cw" data-a="165.35" data-b="165.99">جزئیات</span> <span class="cw" data-a="165.99" data-b="166.46">کامل</span> <span class="cw" data-a="166.46" data-b="166.85">توی</span> <span class="cw" data-a="166.85" data-b="167.32">وب‌اپ</span> <span class="cw L key" data-a="167.32" data-b="168.22">Wegweiser</span> <span class="cw L key" data-a="168.22" data-b="168.69">News</span></div>
+<div id="cp77" class="cap clip" data-start="168.61" data-duration="2.05" data-track-index="9" dir="rtl"><span class="cw" data-a="168.69" data-b="169.08">هست،</span> <span class="cw" data-a="169.08" data-b="169.64">لینکش</span> <span class="cw" data-a="169.64" data-b="170.02">توی</span> <span class="cw" data-a="170.02" data-b="170.58">بیوئه.</span></div>
+<div id="cp78" class="cap clip" data-start="170.68" data-duration="2.27" data-track-index="9" dir="rtl"><span class="cw" data-a="170.76" data-b="171.05">این</span> <span class="cw" data-a="171.05" data-b="171.47">ویدیو</span> <span class="cw" data-a="171.47" data-b="171.69">رو</span> <span class="cw" data-a="171.69" data-b="172.05">برای</span> <span class="cw" data-a="172.05" data-b="172.53">فامیلت</span> <span class="cw key" data-a="172.53" data-b="172.95">بفرست.</span></div>
+<div id="cp79" class="cap clip" data-start="172.97" data-duration="1.97" data-track-index="9" dir="rtl"><span class="cw" data-a="173.05" data-b="173.45">سؤالت</span> <span class="cw" data-a="173.45" data-b="173.73">چیه؟</span> <span class="cw" data-a="173.73" data-b="174.01">توی</span> <span class="cw key" data-a="174.01" data-b="174.42">کامنت</span> <span class="cw" data-a="174.42" data-b="174.82">بنویس.</span></div>
+
+<audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+<audio id="sx0" class="clip" src="assets/sfx/whoosh.wav" data-start="2.70" data-duration="0.9" data-track-index="11" data-volume="0.5"></audio>
+<audio id="sx1" class="clip" src="assets/sfx/whoosh.wav" data-start="10.10" data-duration="0.9" data-track-index="12" data-volume="0.5"></audio>
+<audio id="sx2" class="clip" src="assets/sfx/whoosh.wav" data-start="15.90" data-duration="0.9" data-track-index="13" data-volume="0.5"></audio>
+<audio id="sx3" class="clip" src="assets/sfx/whoosh.wav" data-start="18.60" data-duration="0.9" data-track-index="14" data-volume="0.5"></audio>
+<audio id="sx4" class="clip" src="assets/sfx/whoosh.wav" data-start="28.30" data-duration="0.9" data-track-index="15" data-volume="0.5"></audio>
+<audio id="sx5" class="clip" src="assets/sfx/whoosh.wav" data-start="36.95" data-duration="0.9" data-track-index="16" data-volume="0.5"></audio>
+<audio id="sx6" class="clip" src="assets/sfx/whoosh.wav" data-start="39.30" data-duration="0.9" data-track-index="17" data-volume="0.5"></audio>
+<audio id="sx7" class="clip" src="assets/sfx/whoosh.wav" data-start="41.40" data-duration="0.9" data-track-index="18" data-volume="0.5"></audio>
+<audio id="sx8" class="clip" src="assets/sfx/whoosh.wav" data-start="47.35" data-duration="0.9" data-track-index="11" data-volume="0.5"></audio>
+<audio id="sx9" class="clip" src="assets/sfx/whoosh.wav" data-start="54.40" data-duration="0.9" data-track-index="12" data-volume="0.5"></audio>
+<audio id="sx10" class="clip" src="assets/sfx/whoosh.wav" data-start="56.15" data-duration="0.9" data-track-index="13" data-volume="0.5"></audio>
+<audio id="sx11" class="clip" src="assets/sfx/whoosh.wav" data-start="61.60" data-duration="0.9" data-track-index="14" data-volume="0.5"></audio>
+<audio id="sx12" class="clip" src="assets/sfx/whoosh.wav" data-start="70.50" data-duration="0.9" data-track-index="15" data-volume="0.5"></audio>
+<audio id="sx13" class="clip" src="assets/sfx/whoosh.wav" data-start="74.40" data-duration="0.9" data-track-index="16" data-volume="0.5"></audio>
+<audio id="sx14" class="clip" src="assets/sfx/whoosh.wav" data-start="80.05" data-duration="0.9" data-track-index="17" data-volume="0.5"></audio>
+<audio id="sx15" class="clip" src="assets/sfx/whoosh.wav" data-start="84.80" data-duration="0.9" data-track-index="18" data-volume="0.5"></audio>
+<audio id="sx16" class="clip" src="assets/sfx/whoosh.wav" data-start="95.45" data-duration="0.9" data-track-index="11" data-volume="0.5"></audio>
+<audio id="sx17" class="clip" src="assets/sfx/whoosh.wav" data-start="105.90" data-duration="0.9" data-track-index="12" data-volume="0.5"></audio>
+<audio id="sx18" class="clip" src="assets/sfx/whoosh.wav" data-start="112.75" data-duration="0.9" data-track-index="13" data-volume="0.5"></audio>
+<audio id="sx19" class="clip" src="assets/sfx/whoosh.wav" data-start="130.20" data-duration="0.9" data-track-index="14" data-volume="0.5"></audio>
+<audio id="sx20" class="clip" src="assets/sfx/whoosh.wav" data-start="133.95" data-duration="0.9" data-track-index="15" data-volume="0.5"></audio>
+<audio id="sx21" class="clip" src="assets/sfx/whoosh.wav" data-start="138.20" data-duration="0.9" data-track-index="16" data-volume="0.5"></audio>
+<audio id="sx22" class="clip" src="assets/sfx/whoosh.wav" data-start="142.20" data-duration="0.9" data-track-index="17" data-volume="0.5"></audio>
+<audio id="sx23" class="clip" src="assets/sfx/whoosh.wav" data-start="146.50" data-duration="0.9" data-track-index="18" data-volume="0.5"></audio>
+<audio id="sx24" class="clip" src="assets/sfx/whoosh.wav" data-start="154.40" data-duration="0.9" data-track-index="11" data-volume="0.5"></audio>
+<audio id="sx25" class="clip" src="assets/sfx/whoosh.wav" data-start="159.90" data-duration="0.9" data-track-index="12" data-volume="0.5"></audio>
+<audio id="sx26" class="clip" src="assets/sfx/whoosh.wav" data-start="165.00" data-duration="0.9" data-track-index="13" data-volume="0.5"></audio>
+<audio id="sx27" class="clip" src="assets/sfx/whoosh.wav" data-start="170.65" data-duration="0.9" data-track-index="14" data-volume="0.5"></audio>
+<audio id="sx28" class="clip" src="assets/sfx/ding.wav" data-start="0.30" data-duration="0.9" data-track-index="15" data-volume="0.45"></audio>
+<audio id="sx29" class="clip" src="assets/sfx/ding.wav" data-start="1.60" data-duration="0.9" data-track-index="16" data-volume="0.45"></audio>
+<audio id="sx30" class="clip" src="assets/sfx/ding.wav" data-start="17.00" data-duration="0.9" data-track-index="17" data-volume="0.45"></audio>
+<audio id="sx31" class="clip" src="assets/sfx/ding.wav" data-start="71.70" data-duration="0.9" data-track-index="18" data-volume="0.45"></audio>
+<audio id="sx32" class="clip" src="assets/sfx/ding.wav" data-start="79.00" data-duration="0.9" data-track-index="11" data-volume="0.45"></audio>
+<audio id="sx33" class="clip" src="assets/sfx/hit.wav" data-start="145.21" data-duration="0.9" data-track-index="12" data-volume="0.45"></audio>
+<audio id="sx34" class="clip" src="assets/sfx/hit.wav" data-start="159.16" data-duration="0.9" data-track-index="13" data-volume="0.45"></audio>
+<audio id="sx35" class="clip" src="assets/sfx/hit.wav" data-start="55.50" data-duration="0.9" data-track-index="14" data-volume="0.45"></audio>
+<audio id="sx36" class="clip" src="assets/sfx/hit.wav" data-start="55.75" data-duration="0.9" data-track-index="15" data-volume="0.45"></audio>
+<audio id="sx37" class="clip" src="assets/sfx/hit.wav" data-start="133.35" data-duration="0.9" data-track-index="16" data-volume="0.45"></audio>
+<audio id="sx38" class="clip" src="assets/sfx/hit.wav" data-start="94.65" data-duration="0.9" data-track-index="17" data-volume="0.45"></audio>
+<audio id="sx39" class="clip" src="assets/sfx/tick.wav" data-start="4.78" data-duration="0.9" data-track-index="18" data-volume="0.45"></audio>
+<audio id="sx40" class="clip" src="assets/sfx/tick.wav" data-start="5.12" data-duration="0.9" data-track-index="11" data-volume="0.45"></audio>
+<audio id="sx41" class="clip" src="assets/sfx/tick.wav" data-start="6.45" data-duration="0.9" data-track-index="12" data-volume="0.45"></audio>
+<audio id="sx42" class="clip" src="assets/sfx/tick.wav" data-start="8.57" data-duration="0.9" data-track-index="13" data-volume="0.45"></audio>
+<audio id="sx43" class="clip" src="assets/sfx/tick.wav" data-start="34.32" data-duration="0.9" data-track-index="14" data-volume="0.45"></audio>
+<audio id="sx44" class="clip" src="assets/sfx/tick.wav" data-start="34.76" data-duration="0.9" data-track-index="15" data-volume="0.45"></audio>
+<audio id="sx45" class="clip" src="assets/sfx/tick.wav" data-start="35.47" data-duration="0.9" data-track-index="16" data-volume="0.45"></audio>
+<audio id="sx46" class="clip" src="assets/sfx/tick.wav" data-start="35.84" data-duration="0.9" data-track-index="17" data-volume="0.45"></audio>
+<audio id="sx47" class="clip" src="assets/sfx/tick.wav" data-start="36.51" data-duration="0.9" data-track-index="18" data-volume="0.45"></audio>
+<audio id="sx48" class="clip" src="assets/sfx/tick.wav" data-start="117.97" data-duration="0.9" data-track-index="11" data-volume="0.45"></audio>
+<audio id="sx49" class="clip" src="assets/sfx/tick.wav" data-start="118.54" data-duration="0.9" data-track-index="12" data-volume="0.45"></audio>
+<audio id="sx50" class="clip" src="assets/sfx/tick.wav" data-start="119.84" data-duration="0.9" data-track-index="13" data-volume="0.45"></audio>
+<audio id="sx51" class="clip" src="assets/sfx/tick.wav" data-start="122.61" data-duration="0.9" data-track-index="14" data-volume="0.45"></audio>
+<audio id="sx52" class="clip" src="assets/sfx/tick.wav" data-start="124.68" data-duration="0.9" data-track-index="15" data-volume="0.45"></audio>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#compass",{rotation:0},{rotation:90,duration:175.44,ease:"none"},0);
+tl.fromTo("#beam",{x:-120},{x:120,duration:58.48,ease:"sine.inOut",yoyo:true,repeat:2},0);
+tl.fromTo("#grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px 1400px",duration:175.44,ease:"none"},0);
+document.querySelectorAll(".bk").forEach((b,i)=>{tl.fromTo(b,{y:0},{y:-500-(i%5)*120,duration:175.44,ease:"none"},0)});
+tl.from(["#hdr","#src"],{opacity:0,y:-30,duration:.6,ease:"expo.out",stagger:.1},.1);
+document.querySelectorAll(".cap").forEach(c=>{
+  const p0=+c.dataset.start;
+  tl.from(c,{opacity:0,y:24,filter:"blur(8px)",duration:.22,ease:"power3.out"},p0);
+  c.querySelectorAll(".cw").forEach(w=>{
+    const a=+w.dataset.a,b=+w.dataset.b,key=w.classList.contains("key");
+    tl.to(w,{opacity:1,color:key?"#f5c451":"#ffffff",scale:key?1.08:1.03,duration:.12,ease:"power2.out"},a);
+    tl.to(w,{scale:1,duration:.2,ease:"power2.out"},Math.max(a+.12,b-.05));
+  });
+});
+// s0
+
+tl.from("#s0glb",{scale:.6,opacity:0,duration:.8,ease:"expo.out"},0);
+tl.to("#s0p",{strokeDashoffset:0,duration:1.6,ease:"power2.inOut"},.3);
+tl.fromTo("#s0pl",{x:0,y:0,rotation:-35},{x:690,y:-330,rotation:15,duration:1.6,ease:"power2.inOut"},.3);
+tl.from("#s0de",{scale:0,duration:.4,ease:"back.out(2)"},1.6);
+tl.from("#s0t",{opacity:0,y:50,filter:"blur(12px)",duration:.6,ease:"expo.out"},.5);
+
+tl.to("#s0 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},2.45);
+// s1
+tl.from("#s1i0",{x:-300,opacity:0,filter:"blur(12px)",duration:.6,ease:"expo.out"},4.78);
+tl.from("#s1i1",{x:300,opacity:0,filter:"blur(12px)",duration:.6,ease:"expo.out"},5.12);
+tl.from("#s1i2",{x:-300,opacity:0,filter:"blur(12px)",duration:.6,ease:"expo.out"},6.45);
+tl.from("#s1i3",{x:300,opacity:0,filter:"blur(12px)",duration:.6,ease:"expo.out"},8.57);
+
+tl.to("#s1 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},9.80);
+// s2
+
+tl.from("#s2logo",{scale:0,rotation:-180,duration:.9,ease:"back.out(1.4)"},10.3);
+tl.fromTo("#s2ring",{scale:.6,opacity:.8},{scale:1.5,opacity:0,duration:1.2,ease:"power2.out"},10.7);
+tl.from("#s2t",{opacity:0,y:40,filter:"blur(12px)",duration:.6,ease:"expo.out"},10.9);
+tl.from(["#s2a","#s2b","#s2c"],{x:-160,opacity:0,duration:.6,ease:"expo.out",stagger:.18},11.4);
+tl.from("#s2 .lg",{scale:0,rotation:-30,duration:.5,ease:"back.out(2)",stagger:.18},11.6);
+
+tl.to("#s2 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},15.50);
+// s3
+
+tl.from("#s3k .lt",{opacity:0,y:60,filter:"blur(10px)",duration:.45,ease:"expo.out",stagger:.03},16.15);
+tl.from("#s3bar",{scaleX:0,duration:.8,ease:"expo.out"},16.6);
+tl.from("#s3p",{scale:.3,opacity:0,rotationX:70,duration:.7,ease:"back.out(1.5)"},17.0);
+tl.fromTo("#s3sh",{x:0},{x:900,duration:.9,ease:"power2.inOut"},17.6);
+tl.from("#s3s",{opacity:0,duration:.4},17.4);
+
+tl.to("#s3 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},18.45);
+// s4
+
+tl.from("#s4b",{y:-80,opacity:0,scale:.9,filter:"blur(12px)",duration:.7,ease:"expo.out"},18.9);
+tl.from("#s4x1",{x:300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},24.92);
+tl.from("#s4x2",{x:-300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},26.08);
+
+tl.to("#s4 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},27.90);
+// s5
+tl.from("#s5g",{scale:.5,opacity:0,rotation:-60,duration:.9,ease:"expo.out"},28.6);
+tl.fromTo("#s5g svg",{rotation:0},{rotation:40,duration:8,ease:"none"},28.6);
+tl.from("#s5t",{opacity:0,y:40,filter:"blur(12px)",duration:.6,ease:"expo.out"},30.44);
+tl.from("#s5c0",{scale:.3,opacity:0,y:40,duration:.5,ease:"back.out(1.8)"},34.22);
+tl.from("#s5c1",{scale:.3,opacity:0,y:40,duration:.5,ease:"back.out(1.8)"},34.66);
+tl.from("#s5c2",{scale:.3,opacity:0,y:40,duration:.5,ease:"back.out(1.8)"},35.37);
+tl.from("#s5c3",{scale:.3,opacity:0,y:40,duration:.5,ease:"back.out(1.8)"},35.74);
+tl.from("#s5c4",{scale:.3,opacity:0,y:40,duration:.5,ease:"back.out(1.8)"},36.41);
+tl.from("#s5m",{opacity:0,duration:.5},36.0);
+
+tl.to("#s5 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},36.80);
+// s6
+
+tl.from("#s6a",{x:300,opacity:0,filter:"blur(10px)",duration:.5,ease:"expo.out"},37.15);
+tl.from("#s6b",{x:-300,opacity:0,filter:"blur(10px)",duration:.5,ease:"expo.out"},37.94);
+
+tl.to("#s6 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},39.10);
+// s7
+
+tl.from("#s7b",{y:120,opacity:0,duration:.6,ease:"expo.out"},39.6);
+tl.from("#s7m",{scale:0,rotation:-40,duration:.5,ease:"back.out(1.8)"},39.9);
+tl.to("#s7m",{x:-120,y:-90,duration:.8,ease:"sine.inOut",yoyo:true,repeat:1},40.3);
+tl.from("#s7t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},40.2);
+
+tl.to("#s7 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},41.20);
+// s8
+
+tl.from("#s8a",{x:300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},43.27);
+tl.from("#s8b",{x:-300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},44.70);
+tl.from("#s8m",{y:100,opacity:0,duration:.6,ease:"expo.out"},45.10);
+tl.to("#s8bar",{width:"88%",duration:1.3,ease:"power3.inOut"},46.10);
+tl.from("#s8up",{opacity:0,y:20,duration:.4},46.75);
+
+tl.to("#s8 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},47.10);
+// s9
+tl.from("#s9w",{y:-80,opacity:0,duration:.6,ease:"expo.out"},47.7);
+tl.to(["#s9d0","#s9d1","#s9d2","#s9d3","#s9d4"],{scaleY:1,duration:.4,ease:"power2.out",stagger:.25},51.13);
+tl.from(["#s9c","#s9t"],{opacity:0,y:40,duration:.5,ease:"expo.out",stagger:.1},51.50);
+const c9={v:0};tl.to(c9,{v:18,duration:1.2,ease:"power2.out",onUpdate:()=>{document.getElementById("s9n").textContent=Math.round(c9.v)}},51.80);
+
+tl.to("#s9 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},54.20);
+// s10
+
+tl.from(["#s10a","#s10b"],{scale:.6,opacity:0,filter:"blur(12px)",duration:.45,ease:"back.out(1.6)",stagger:.25},54.8);
+tl.from(".xs",{scale:3,opacity:0,duration:.25,ease:"power4.in",stagger:.25},55.3);
+
+tl.to("#s10 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},55.90);
+// s11
+tl.from("#s11l",{opacity:0,duration:.4},56.4);
+tl.from("#s11f",{scaleX:0,duration:2.2,ease:"power2.inOut"},57.21);
+tl.from(".mk",{opacity:0,y:30,duration:.4,ease:"expo.out",stagger:.5},57.21);
+tl.from("#s11s",{scale:0,rotation:-90,duration:.5,ease:"back.out(2)"},60.06);
+tl.from("#s11t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},59.28);
+
+tl.to("#s11 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},61.30);
+// s12
+
+tl.from("#s12q",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},61.9);
+tl.from("#s12c",{rotationX:60,y:200,opacity:0,duration:.9,ease:"expo.out"},63.40);
+tl.to("#s12c",{rotationY:-8,rotationX:6,duration:5,ease:"sine.inOut"},64.30);
+const c12={v:0};tl.to(c12,{v:1100,duration:1.4,ease:"power3.out",onUpdate:()=>{document.getElementById("s12n").textContent=Math.round(c12.v).toLocaleString("de-DE")}},65.16);
+tl.from("#s12t",{opacity:0,y:30,duration:.5,ease:"expo.out"},68.58);
+
+tl.to("#s12 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},70.30);
+// s13
+
+tl.from("#s13r",{opacity:0,y:-40,filter:"blur(12px)",duration:.5,ease:"expo.out"},71.0);
+tl.from("#s13bar",{scaleX:0,duration:.5,ease:"expo.out"},71.4);
+tl.from(["#s13n","#s13t"],{opacity:0,y:40,duration:.5,ease:"expo.out",stagger:.15},71.6);
+const c13={v:0};tl.to(c13,{v:13000,duration:1.4,ease:"power3.out",onUpdate:()=>{document.getElementById("s13v").textContent=(Math.round(c13.v/100)*100).toLocaleString("de-DE")}},71.7);
+
+tl.to("#s13 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},74.25);
+// s14
+
+tl.from("#s14i",{scale:0,rotation:-30,duration:.5,ease:"back.out(1.8)"},74.75);
+tl.from("#s14t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},74.9);
+tl.from("#s14r",{opacity:0,duration:.3},76.90);
+tl.from("#s14f",{scaleX:0,duration:1.4,ease:"power2.inOut"},77.30);
+tl.from("#s14a",{opacity:0,y:30,duration:.4},77.30);
+tl.from("#s14b",{opacity:0,y:30,duration:.4},77.97);
+tl.from("#s14m",{opacity:0,duration:.4},79.34);
+
+tl.to("#s14 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},79.90);
+// s15
+
+tl.from("#s15a",{y:60,opacity:0,duration:.45,ease:"expo.out"},80.55);
+tl.from("#s15b",{y:60,opacity:0,duration:.45,ease:"expo.out"},81.15);
+tl.from("#s15c",{y:60,opacity:0,duration:.45,ease:"expo.out"},81.53);
+tl.from("#s15n",{scale:.6,opacity:0,filter:"blur(14px)",duration:.6,ease:"back.out(1.5)"},82.78);
+tl.from("#s15t",{opacity:0,y:30,duration:.4},83.45);
+
+tl.to("#s15 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},84.65);
+// s16
+
+tl.from("#s16q",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},85.1);
+tl.from("#s16yi",{scale:0,duration:.45,ease:"back.out(2)"},86.67);
+tl.from("#s16c",{scale:.6,opacity:0,duration:.6,ease:"expo.out"},88.08);
+tl.to("#s16r",{strokeDashoffset:263.9*(1-20/40),duration:1.3,ease:"power2.out"},88.89);
+const c16={v:0};tl.to(c16,{v:20,duration:1.3,ease:"power2.out",onUpdate:()=>{document.getElementById("s16n").textContent=Math.round(c16.v)}},88.89);
+tl.from("#s16a",{x:-300,opacity:0,filter:"blur(10px)",duration:.55,ease:"expo.out"},91.97);
+tl.from("#s16b",{x:300,opacity:0,filter:"blur(10px)",duration:.55,ease:"expo.out"},94.45);
+
+tl.to("#s16 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},95.30);
+// s17
+
+tl.from("#s17h",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},95.9);
+tl.from("#s17c",{scaleX:0,transformOrigin:"100% 50%",duration:1,ease:"power2.out"},97.00);
+tl.from("#s17i",{scaleX:0,transformOrigin:"100% 50%",duration:1.2,ease:"power2.out"},100.22);
+tl.from("#s17g",{y:80,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},102.18);
+
+tl.to("#s17 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},105.80);
+// s18
+
+tl.from("#s18q",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},106.6);
+tl.from("#s18a",{x:300,opacity:0,filter:"blur(10px)",duration:.55,ease:"expo.out"},109.09);
+tl.from("#s18b",{x:-300,opacity:0,filter:"blur(10px)",duration:.55,ease:"expo.out"},110.93);
+tl.fromTo("#s18ri svg",{rotation:0},{rotation:360,duration:1,ease:"power2.inOut"},112.18);
+
+tl.to("#s18 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},112.65);
+// s19
+
+tl.from("#r1",{x:300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},114.18);
+tl.from("#f1",{scale:0,opacity:0,duration:.4,ease:"back.out(2)"},117.97);
+tl.from("#f2",{scale:0,opacity:0,duration:.4,ease:"back.out(2)"},118.54);
+tl.from("#f3",{scale:0,opacity:0,duration:.4,ease:"back.out(2)"},119.84);
+tl.from("#r2",{x:-300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},122.61);
+tl.from("#r3",{x:300,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},124.68);
+tl.to("#r3",{borderColor:"rgba(245,196,81,.8)",duration:.4},128.87);
+
+tl.to("#s19 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},129.70);
+// s22
+
+tl.from("#s22w",{scale:.2,opacity:0,duration:.4,ease:"back.out(2.2)"},130.6);
+tl.from("#s22f",{y:120,opacity:0,duration:.6,ease:"expo.out"},131.55);
+tl.from("#s22x",{scale:3,opacity:0,duration:.25,ease:"power4.in"},133.15);
+tl.from("#s22t",{opacity:0,y:30,duration:.4},133.66);
+
+tl.to("#s22 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},133.90);
+// s23
+
+tl.from("#s23r",{scale:.5,opacity:0,duration:.5,ease:"expo.out"},134.2);
+tl.to("#s23g",{strokeDashoffset:276.5,duration:2.2,ease:"none"},134.4);
+tl.to("#s23g",{stroke:"#ff4757",duration:.5},135.9);
+tl.fromTo("#s23p",{x:0,y:0,rotation:200,opacity:0},{x:-380,y:-60,opacity:1,duration:1,ease:"power2.in"},136.73);
+tl.from("#s23t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},136.83);
+
+tl.to("#s23 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},137.50);
+// s24
+
+tl.from("#s24b",{y:160,opacity:0,scale:.9,duration:.7,ease:"expo.out"},138.6);
+tl.from("#s24f",{scaleY:0,transformOrigin:"50% 100%",duration:.5,ease:"back.out(2)"},139.1);
+tl.from("#s24t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},139.45);
+tl.from("#s24s",{opacity:0,y:30,duration:.4},141.21);
+
+tl.to("#s24 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},142.05);
+// s25
+
+tl.from("#s25r",{rotationX:50,y:250,opacity:0,duration:.7,ease:"expo.out"},142.5);
+const c25={v:0};tl.to(c25,{v:75,duration:.9,ease:"power3.out",onUpdate:()=>{document.getElementById("s25n").textContent=Math.round(c25.v)}},143.10);
+tl.from("#s25s",{scale:3,opacity:0,rotation:-20,duration:.28,ease:"power4.in"},145.01);
+tl.to("#s25s",{rotation:-9,duration:.01},145.29);
+tl.from("#s25t",{opacity:0,y:30,duration:.4},145.65);
+
+tl.to("#s25 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},146.30);
+// s26
+tl.from("#s26q .pp",{x:-200,opacity:0,duration:.5,ease:"expo.out",stagger:.08},146.95);
+tl.from("#s26c",{scale:0,duration:.5,ease:"back.out(2)"},147.5);
+tl.fromTo("#s26c svg",{rotation:0},{rotation:720,duration:6,ease:"none"},147.6);
+tl.from("#s26t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},148.60);
+tl.from("#s26e",{y:60,opacity:0,duration:.5,ease:"expo.out"},151.94);
+
+tl.to("#s26 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},154.25);
+// s27
+
+tl.from("#s27c",{y:120,opacity:0,scale:.9,filter:"blur(12px)",duration:.6,ease:"expo.out"},155.43);
+tl.from("#s27s",{scale:3,opacity:0,rotation:-25,duration:.28,ease:"power4.in"},158.96);
+tl.to("#s27s",{rotation:-10,duration:.01},159.24);
+tl.fromTo("#s27",{x:0},{x:14,duration:.05,yoyo:true,repeat:3,ease:"none"},159.24);
+tl.from("#s27t",{opacity:0,y:40,duration:.4},159.45);
+
+tl.to("#s27 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},159.75);
+// s28
+
+tl.from("#s28w",{rotationX:40,y:200,opacity:0,duration:.8,ease:"expo.out"},160.2);
+tl.from("#s28k",{scale:0,rotation:-90,duration:.5,ease:"back.out(2)"},162.22);
+tl.from("#s28t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},161.85);
+
+tl.to("#s28 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},164.90);
+// s29
+
+tl.from("#s29p",{y:400,rotationX:30,opacity:0,duration:.9,ease:"expo.out"},165.3);
+tl.to("#s29p",{rotationY:-10,duration:4.5,ease:"sine.inOut"},166.2);
+tl.from("#s29u",{y:60,opacity:0,duration:.5,ease:"expo.out"},166.6);
+
+tl.to("#s29 > *",{opacity:0,filter:"blur(16px)",scale:1.06,duration:.28,ease:"power3.in"},170.60);
+// s30
+
+tl.from("#s30s",{scale:0,rotation:-60,duration:.5,ease:"back.out(1.8)"},170.85);
+tl.from("#s30f",{scale:0,duration:.5,ease:"back.out(1.8)"},171.1);
+tl.fromTo("#s30s",{x:0},{x:120,duration:.5,ease:"power2.in",yoyo:true,repeat:1},171.6);
+tl.from("#s30t",{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"},171.0);
+tl.from("#s30c",{y:80,opacity:0,filter:"blur(10px)",duration:.6,ease:"expo.out"},173.1);
+tl.from("#s30l .lg",{scale:0,duration:.5,ease:"back.out(2)",stagger:.15},173.6);
+
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>
