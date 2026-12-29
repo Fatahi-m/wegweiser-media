@@ -38,12 +38,74 @@ T = [
 KEY = set('ویزای زبان آلمان چیه، کی چقدر شانس‌هایی Wegweiser §~16f فقط دانشگاه کار هر کشوری ایران، افغانستان، عراق، سوریه ترکیه. سن مدرک واقعیه. آلمانی برنامه‌ی فشرده ۱۸ شبانه آخر ۳ یک تمدید ۱۱۰۰ Sperrkonto. ۱۳ ۳۰۰ ۱۰۰۰ ۱۷ ۲۷ بله. ۲۰ کارمند آزاد سبک همه‌ش اقامت عوض B1 Ausbildung پرستاری، رستوران فنی پذیرشت تخصصی حواست خانواده‌ت برگردی. سفارت کنسولگری ۷۵ نمیدن. طولانیه، تهران محدود حتمی اعتماد رسمی News بفرست. کامنت'.split())
 LAT = r'[A-Za-zÄÖÜäöüß§0-9\-~.]+'
 WT = {}
+import numpy as np, subprocess
+_raw=subprocess.run(['ffmpeg','-loglevel','error','-i','/home/claude/work/svisa/voice-fa.wav','-ac','1','-ar','8000','-f','f32le','-'],capture_output=True).stdout
+_x=np.abs(np.frombuffer(_raw,np.float32)); _n=len(_x)//80*80
+ENV=np.convolve(_x[:_n].reshape(-1,80).mean(1),np.ones(3)/3,'same')
+PAUSES=[tuple(map(float,l.split())) for l in open('pauses.txt')]
 caps = ''; pid = 0; LASTEND=[0.0]
 for si, (s, e, txt) in enumerate(T):
-    ws = txt.split(); wt = [max(2, len(re.sub(r'[^\w]', '', w))) + 1.5 for w in ws]
-    tot = sum(wt); t = s; timed = []
-    for w, k in zip(ws, wt):
-        d = (e - s) * k / tot; timed.append((t, t + d, w)); WT[(si, w)] = t; t += d
+    ws = txt.split(); wt = [max(2, len(re.sub(r'[^\w]', '', w))) + 1.2 for w in ws]
+    # segments split at punctuation; anchor segment boundaries to real pauses
+    segs=[[]]
+    for i,w in enumerate(ws):
+        segs[-1].append(i)
+        if w[-1] in '،؟.:!' and i < len(ws)-1: segs.append([])
+    P=[(a,b) for a,b in PAUSES if a>s+0.15 and b<e-0.15]
+    tot=sum(wt); cum=0; expb=[]
+    for sg in segs[:-1]:
+        cum+=sum(wt[i] for i in sg); expb.append(s+(e-s)*cum/tot)
+    # DP on segment durations: each segment's speech length should match its text weight
+    nb=len(expb); npz=len(P)
+    segw=[sum(wt[i] for i in sg) for sg in segs]
+    import functools
+    R=((e-s)-sum(min(b_-a_,0.8) for a_,b_ in P if b_-a_>=0.15))/tot
+    @functools.lru_cache(None)
+    def go(j,prev_end_c):
+        prev_end=prev_end_c/100
+        if j==nb:
+            ex=segw[j]*R; return (abs((e-prev_end)-ex)/max(ex,0.4),())
+        # option none
+        pos=prev_end+segw[j]*R
+        c0,ch0=go(j+1,int(round(pos*100)))
+        best=(0.5+c0,(None,)+ch0)
+        for q in range(npz):
+            pa,pb=P[q]
+            if pa<=prev_end+0.2 or pb>=e-0.2: continue
+            d=pa-prev_end
+            if d>segw[j]*R*2.2+0.6: break
+            ex=segw[j]*R; c=abs(d-ex)/max(ex,0.4)-1.5*min(pb-pa,0.6)
+            c1,ch1=go(j+1,int(round(pb*100)))
+            if c+c1<best[0]: best=(c+c1,(q,)+ch1)
+        return best
+    choice=go(0,int(round(s*100)))[1]
+    bnd=[P[q] if q is not None else None for q in choice]
+    # recompute expected positions for 'none' boundaries sequentially
+    cur_=s
+    for j in range(nb):
+        if bnd[j]: cur_=bnd[j][1]
+        else: expb[j]=cur_+segw[j]*R; cur_=expb[j]
+    # build segment time ranges
+    rng=[]; cur=s
+    for j,sg in enumerate(segs):
+        if j<len(expb):
+            if bnd[j]: rng.append((cur,bnd[j][0])); cur=bnd[j][1]
+            else: rng.append((cur,expb[j])); cur=expb[j]
+        else: rng.append((cur,e))
+    timed=[]
+    for sg,(a0,b0) in zip(segs,rng):
+        # inside a segment also skip short inner pauses proportionally (speech-only time)
+        tt=sum(wt[i] for i in sg); t=a0; starts=[]
+        for i in sg:
+            starts.append(t); t+=(b0-a0)*wt[i]/tt
+        # snap inner word starts to nearest energy dip (+-0.14s)
+        for k in range(1,len(starts)):
+            c=int(starts[k]*100); lo=max(c-14,int(starts[k-1]*100)+8); hi=min(c+14,int(b0*100)-6)
+            if hi>lo:
+                seg=ENV[lo:hi]; m=lo+int(seg.argmin()); starts[k]=m/100+0.02
+        for k,i in enumerate(sg):
+            st=starts[k]; en=starts[k+1] if k+1<len(starts) else b0
+            timed.append((st,en,ws[i])); WT[(si,ws[i])]=st
     pages = []; cur = []
     for it in timed:
         cur.append(it)
@@ -66,7 +128,7 @@ for si, (s, e, txt) in enumerate(T):
         pid += 1
 
 def W(si, w, off=0.0):
-    return f'{WT[(si, w)] + off:.2f}'
+    return f'{WT[(si, w)] + off + 0.08:.2f}'
 
 # ---------- icons ----------
 I = dict(
