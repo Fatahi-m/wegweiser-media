@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:V;src:url(assets/fonts/Vazirmatn-Black.ttf);font-weight:900}
+@font-face{font-family:V;src:url(assets/fonts/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:I;src:url(assets/fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:I;src:url(assets/fonts/Inter-Bold.otf);font-weight:700}
+:root{--ground:#0a1a4a;--ink:#fff;--gold:#ffd166;--green:#2ecc71;--red:#ff4d5a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06112f}
+#root{position:relative;width:100%;height:100%;font-family:V,I;color:var(--ink);overflow:hidden}
+.L{direction:ltr;unicode-bidi:isolate;font-family:I}
+.g{color:var(--gold)}
+/* persistent world */
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 1300px at 50% 38%,#1d3f93 0%,#0e2463 45%,#06112f 100%)}
+#rays{position:absolute;left:50%;top:38%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.06) 0 6deg,transparent 6deg 15deg);border-radius:50%}
+#wm{position:absolute;left:50%;top:50%;width:760px;height:760px;margin:-380px 0 0 -380px;opacity:.06}
+#hdr{position:absolute;top:60px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+#hdr img{width:110px;height:110px}
+#hdr div{font:900 44px I;letter-spacing:2px}#hdr span{font:700 24px I;letter-spacing:6px;opacity:.7;margin-left:8px}
+#ftr{position:absolute;bottom:150px;left:0;right:0;text-align:center;font:700 26px/1.5 I;direction:ltr;color:rgba(255,255,255,.75)}
+#ftr b{color:var(--gold)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+/* scene 1 */
+.hl{position:absolute;left:60px;right:60px;text-align:center;font:900 104px/1.3 V}
+.w{display:inline-block}
+#meter{position:absolute;left:190px;top:640px;width:700px;height:620px;border-radius:44px;background:linear-gradient(170deg,#f3f5f8,#c9ced8);box-shadow:0 50px 100px rgba(0,0,0,.6),inset 0 0 0 8px rgba(255,255,255,.6);direction:ltr;color:#1b2340}
+#meter .t{position:absolute;top:44px;left:0;right:0;text-align:center;font:900 40px I;letter-spacing:5px}
+#digits{position:absolute;top:130px;left:70px;right:70px;height:150px;border-radius:20px;background:#111827;display:flex;justify-content:center;gap:10px;padding:18px;overflow:hidden}
+.dg{width:78px;height:114px;border-radius:10px;background:#1f2937;overflow:hidden;position:relative}
+.dg.last{background:#b91c1c}
+.dg .reel{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column}
+.dg .reel span{height:114px;line-height:114px;text-align:center;font:900 84px I;color:#fff}
+#meter .kwh{position:absolute;top:300px;left:0;right:0;text-align:center;font:900 38px I;color:#556}
+#disc{position:absolute;top:370px;left:50%;width:300px;height:26px;margin-left:-150px;border-radius:13px;background:#9aa3b5;overflow:hidden}
+#disc i{position:absolute;top:0;left:0;width:60px;height:100%;background:#e11d2e;border-radius:13px}
+#cam{position:absolute;left:50%;top:450px;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:#1b2340;display:grid;place-items:center;font-size:72px;box-shadow:0 0 0 8px var(--gold)}
+.pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;padding:18px 48px;border-radius:60px;background:linear-gradient(160deg,#ffe08a,#f2a900);color:#1a1405;font:900 58px V;white-space:nowrap}
+.tag{position:absolute;left:0;right:0;text-align:center;font:900 66px I;color:var(--gold);direction:ltr}
+/* scene 2 */
+.sub2{position:absolute;left:0;right:0;text-align:center;font:700 56px V;color:rgba(255,255,255,.85)}
+.adr{position:absolute;left:150px;right:150px;height:118px;border-radius:30px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);display:flex;align-items:center;gap:26px;padding:0 34px;direction:ltr;font:900 46px I}
+.adr i{font-style:normal;width:96px;height:62px;border-radius:14px;background:var(--gold);color:#1a1405;display:grid;place-items:center;font:900 28px I}
+/* scene 3 */
+#s3 .hl{font-size:86px;white-space:nowrap;left:20px;right:20px}
+#ctr{position:absolute;left:0;right:0;top:620px;text-align:center;direction:ltr}
+#ctr .n{font:900 230px/1 I;color:#fff}
+#ctr .u{font:900 54px I;color:rgba(255,255,255,.7);margin-left:14px}
+#bar{position:absolute;left:170px;right:170px;top:900px;height:46px;border-radius:23px;background:rgba(255,255,255,.12);overflow:hidden;direction:ltr}
+#bar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:23px;background:linear-gradient(90deg,#ff6b74,#e3262f)}
+.card{position:absolute;left:110px;right:110px;height:200px;border-radius:40px;background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;gap:34px;padding:0 44px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.card .k{width:120px;height:120px;border-radius:30px;display:grid;place-items:center;font:900 64px I;flex:none;background:linear-gradient(160deg,#5ee08f,#16a34a)}
+.card .tx{font:900 60px V;line-height:1.3}
+#eur{font-family:I;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.4" data-width="1080" data-height="1920" data-motion-blur="on">
+  <div id="world" class="clip" data-start="0" data-duration="28.4" data-track-index="0" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="bg"></div><div id="rays"></div><img id="wm" src="assets/logo-fa.png" />
+    <div id="hdr"><img src="assets/logo-fa.png" /><div>WEGWEISER<span>FARSI</span></div></div>
+    <div id="ftr">Quelle: Haushaltsbegleitgesetz 2027 · Verbraucherzentrale<br><b>wegweiser-news.de/fa</b> · IG @wegweiser_farsi · TikTok @wegweiser_farsi</div>
+  </div>
+
+  <!-- S1 hook 0–5.87 -->
+  <div id="s1" class="clip" data-start="0" data-duration="5.87" data-track-index="1" data-layout-allow-overlap>
+    <div dir="rtl" class="hl" style="top:330px"><span class="w">عکس</span> <span class="w">از</span> <span class="w g">کنتور برق!</span></div>
+    <div id="meter">
+      <div class="t">⚡ STROMZÄHLER</div>
+      <div id="digits">
+        <div class="dg"><div class="reel"><span>0</span><span>0</span></div></div>
+        <div class="dg"><div class="reel"><span>0</span><span>4</span></div></div>
+        <div class="dg"><div class="reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+        <div class="dg"><div class="reel"><span>0</span><span>1</span><span>2</span></div></div>
+        <div class="dg"><div class="reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div>
+        <div class="dg last"><div class="reel"><span>0</span><span>1</span></div></div>
+      </div>
+      <div class="kwh">kWh</div>
+      <div id="disc"><i></i></div>
+      <div id="cam">📸</div>
+    </div>
+    <div class="pill" id="p1" style="top:1300px">تا ۳۱ دسامبر</div>
+    <div class="tag" id="t1" style="top:1430px">Stromsteuer 2027</div>
+  </div>
+
+  <!-- S2 promo 5.87–10.81 -->
+  <div id="s2" class="clip" data-start="5.87" data-duration="4.94" data-track-index="1" data-layout-allow-overlap>
+    <div dir="rtl" class="hl" style="top:420px;font-size:92px"><span class="w">همه‌ی</span> <span class="w">مطالب</span> <span class="w g">کامل</span></div>
+    <div class="sub2" style="top:620px">توی پیج و سایت ما</div>
+    <div id="grow" style="position:absolute;left:150px;right:150px;top:780px;height:118px;border-radius:30px;background:#0e2463;opacity:0"></div>
+    <div class="adr" id="a1" style="top:780px"><i>WEB</i>wegweiser-news.de/fa</div>
+    <div class="adr" id="a2" style="top:930px"><i>IG</i>@wegweiser_farsi</div>
+    <div class="adr" id="a3" style="top:1080px"><i>TT</i>@wegweiser_farsi</div>
+  </div>
+
+  <!-- S3 Stromsteuer 10.81–28.4 -->
+  <div id="s3" class="clip" data-start="10.81" data-duration="17.59" data-track-index="1" data-layout-allow-overlap>
+    <div dir="rtl" class="hl" style="top:330px"><span class="L">Stromsteuer</span> <span class="w">تقریباً</span> <span class="w g">صفر</span></div>
+    <div class="tag" style="top:470px;font-size:50px;color:rgba(255,255,255,.7)" id="date3">ab 01.01.2027</div>
+    <div id="ctr"><span class="n" id="num">2.05</span><span class="u">ct/kWh</span></div>
+    <div id="bar"><i></i></div>
+    <div class="card" id="c1" style="top:1030px"><div class="k">✓</div><div class="tx">هر <span class="L">kWh</span> حدود ۲٫۵ سنت ارزون‌تر</div></div>
+    <div class="card" id="c2" style="top:1270px"><div class="k" style="background:linear-gradient(160deg,#ffe08a,#f2a900);color:#1a1405">€</div><div class="tx"><span class="L">3000 kWh</span>: حدود <span id="eur">0</span> یورو در سال</div></div>
+  </div>
+
+  <div id="flash" class="clip" data-start="0" data-duration="28.4" data-track-index="2"></div>
+  <audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-track-index="3" data-volume="1"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+// world: slow orbit of rays (3–5°/s)
+tl.fromTo("#rays",{rotation:0},{rotation:110,duration:28.4,ease:"none"},0);
+
+// ---------- S1 ----------
+tl.from("#s1 .w",{opacity:0,filter:"blur(8px)",duration:0.15,stagger:0.08},0);
+tl.from("#meter",{y:260,scale:0.85,opacity:0,duration:0.7,ease:"expo.out"},0.15);
+// odometer: each reel rolls to its last digit (048271)
+document.querySelectorAll("#digits .reel").forEach((r,i)=>{
+  const n=r.children.length-1;
+  tl.fromTo(r,{y:0},{y:-114*n,duration:1.1+i*0.12,ease:"power3.out"},0.45);
+});
+tl.fromTo("#disc i",{x:0},{x:240,duration:2.2,ease:"none"},0.4);
+// camera flash at the word "عکس بگیر"
+tl.fromTo("#cam",{scale:1},{scale:1.25,duration:0.12,ease:"power2.out",yoyo:true,repeat:1},1.75);
+tl.fromTo("#flash",{opacity:0},{opacity:0.85,duration:0.06},1.85).to("#flash",{opacity:0,duration:0.35,ease:"power2.out"},1.91);
+tl.from("#p1",{y:80,opacity:0,filter:"blur(8px)",duration:0.5,ease:"expo.out"},2.2);
+tl.from("#t1",{opacity:0,filter:"blur(8px)",duration:0.2},3.0);
+// exit: whip up
+tl.to("#s1 > *",{y:-260,opacity:0,filter:"blur(14px)",duration:0.25,ease:"power3.in",stagger:0.03},5.55);
+
+// ---------- S2 ----------
+tl.from("#s2 .w",{opacity:0,filter:"blur(8px)",duration:0.15,stagger:0.08},5.9);
+tl.from("#s2 .sub2",{opacity:0,duration:0.25},6.4);
+tl.from(["#a1","#a2","#a3"],{x:-140,opacity:0,filter:"blur(10px)",duration:0.5,ease:"expo.out",stagger:0.18},6.8);
+// object becomes the world: the WEB pill grows past the frame
+tl.to(["#s2 .hl","#s2 .sub2","#a1","#a2","#a3"],{opacity:0,filter:"blur(15px)",duration:0.25},10.1);
+tl.set("#grow",{opacity:1},10.1);
+tl.to("#grow",{scaleX:1.4,scaleY:17,borderRadius:0,duration:0.62,ease:"power2.inOut"},10.15);
+tl.to("#grow",{opacity:0,duration:0.25},10.8);
+
+// ---------- S3 ----------
+tl.from("#s3 .hl > *",{opacity:0,filter:"blur(8px)",duration:0.15,stagger:0.09},10.85);
+tl.from("#date3",{opacity:0,duration:0.25},11.4);
+tl.from(["#ctr","#bar"],{y:60,opacity:0,duration:0.5,ease:"expo.out",stagger:0.1},11.6);
+// count 2.05 -> 0.10 and the bar drains
+const c={v:2.05};
+tl.to(c,{v:0.10,duration:1.6,ease:"power3.inOut",onUpdate:()=>{document.getElementById("num").textContent=c.v.toFixed(2)}},13.4);
+tl.to("#bar i",{width:"5%",duration:1.6,ease:"power3.inOut"},13.4);
+tl.to("#bar i",{background:"linear-gradient(90deg,#5ee08f,#16a34a)",duration:0.4},14.6);
+tl.fromTo("#num",{color:"#ffffff"},{color:"#5ee08f",duration:0.4},14.6);
+tl.from("#c1",{y:90,opacity:0,filter:"blur(10px)",duration:0.55,ease:"expo.out"},18.1);
+tl.from("#c2",{y:90,opacity:0,filter:"blur(10px)",duration:0.55,ease:"expo.out"},22.55);
+const e={v:0};
+tl.to(e,{v:70,duration:1.4,ease:"power3.out",onUpdate:()=>{document.getElementById("eur").textContent=Math.round(e.v)}},24.6);
+tl.fromTo("#c2",{scale:1},{scale:1.04,duration:0.2,ease:"power2.out",yoyo:true,repeat:1},26.0);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
