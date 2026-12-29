@@ -358,7 +358,7 @@ scene('s11', 56.25, 61.6, h, js)
 # s12 Sperrkonto 1100/month
 scene('s12', 61.7, 70.6, f'''
 <div id="s12q" class="big" style="top:0;font-size:84px" dir="rtl">چەند <span class="gold">پارە</span> پێویستە؟</div>
-<div id="s12c" style="position:absolute;left:180px;top:200px;width:720px;height:440px;border-radius:40px;background:linear-gradient(135deg,#1f3f8f,#0b1d4c 60%,#2a1d05);border:2px solid rgba(245,196,81,.5);box-shadow:0 50px 100px rgba(0,0,0,.6);padding:46px 54px;direction:ltr">
+<div id="s12c" style="position:absolute;left:180px;top:200px;width:720px;height:440px;border-radius:40px;background:linear-gradient(135deg,#1f7a52,#0a3a28 60%,#2a1d05);border:2px solid rgba(245,196,81,.5);box-shadow:0 50px 100px rgba(0,0,0,.6);padding:46px 54px;direction:ltr">
  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:900 44px I;letter-spacing:2px">Sperrkonto</div><div style="width:90px;height:66px;border-radius:12px;background:linear-gradient(135deg,#ffe08a,#c99000)"></div></div>
  <div style="margin-top:70px;font:700 30px I;color:var(--muted)">pro Monat</div>
  <div style="font:900 130px/1 I;color:var(--gold)"><span id="s12n">0</span> €</div>
@@ -545,7 +545,7 @@ tl.from("#s28t",{{opacity:0,y:40,filter:"blur(12px)",duration:.5,ease:"expo.out"
 # s29 web app
 scene('s29', 165.1, 170.9, f'''
 <div id="s29p" style="position:absolute;left:330px;top:0;width:420px;height:780px;border-radius:60px;background:#0a0f1f;border:10px solid #2a2f45;box-shadow:0 60px 120px rgba(0,0,0,.6);overflow:hidden">
- <div style="height:100%;background:radial-gradient(500px 600px at 50% 30%,#1d3f93,#081638);display:flex;flex-direction:column;align-items:center;padding-top:90px;gap:26px">
+ <div style="height:100%;background:radial-gradient(500px 600px at 50% 30%,#167a50,#03170f);display:flex;flex-direction:column;align-items:center;padding-top:90px;gap:26px">
   <img src="assets/logo-ku.png" style="width:170px;height:170px" />
   <div style="font:900 40px I;color:var(--gold);direction:ltr;white-space:nowrap">Wegweiser News</div>
   <div style="width:300px;height:70px;border-radius:20px;background:rgba(255,255,255,.12)"></div><div style="width:300px;height:70px;border-radius:20px;background:rgba(255,255,255,.12)"></div><div style="width:300px;height:70px;border-radius:20px;background:rgba(255,255,255,.12)"></div>
