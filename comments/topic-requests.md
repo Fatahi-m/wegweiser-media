@@ -38,3 +38,9 @@
 - both | Medikamente ab 01.01.2027 teurer (Zuzahlung 7,50–15 €, Krankenhaus 15 €/Tag) – aber Belastungsgrenze 2 % / 1 % bleibt → Befreiung bei der Krankenkasse (law watch) – https://www.aponet.de/artikel/medikamente-werden-2027-teurer-zuzahlung-steigt-um-50-prozent-34196
 - ku | Syrer: BAMF prüft Widerruf jetzt auch bei Frauen/Familien mit Sozialleistungen (Berichte 15.–17.12., Verwaltungspraxis, kein neues Gesetz) – Anhörung § 73b AsylG nicht ignorieren, Frist 2 Wochen (law watch) – https://www.gegen-hartz.de/news/buergergeld-bundesamt-nimmt-syrer-verstaerkt-ins-visier
 - both | Wohngeld 2027 jetzt endgültig (Bundesrat 18.12.): 4 Änderungen ab Januar (law watch) – https://www.gegen-hartz.de/news/bundesrat-stimmt-zu-das-aendert-sich-beim-antrag-auf-wohngeld
+
+## 2026-12-30 (law watch)
+- both | Krank und Jobcenter? Ab 01.01.2027 holt das Jobcenter die eAU selbst – aber sofort selbst melden, sonst Ärger; Ausnahmen mit Papier (law watch) – https://www.gegen-hartz.de/news/buergergeld-jobcenter-und-krankschreibung-ab-januar-2027-5-dinge-die-sich-jetzt-aendern
+- both | Chancen-Aufenthalt (§ 104c) gehabt? Bis 30.06.2027 Antrag auf § 25a/§ 25b stellen – letzte 6 Monate (law watch) – https://www.asyl.net/view/gesetzesaenderungen-zum-jahreswechsel
+- fa | Über 63 + Jobcenter: keine Zwangsrente bis 30.06.2027 (BGBl. 2026 I Nr. 416) (law watch) – https://www.gegen-hartz.de/news/buergergeld-zwangsverrentung-ab-januar-abgewendet-schutz-gilt-jetzt-bis-ende-juni-2027
+- ku | Integrationskurs gestoppt für Duldung/Gestattung/§ 24 – welche Wege es noch gibt (Jobcenter-Verpflichtung, Berufssprachkurs, Erstorientierung) (law watch) – https://dip.euaa.europa.eu/developments/germany/bamf-issues-circular-halt-admissions-integration-courses-until-further-notice
