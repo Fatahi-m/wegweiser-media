@@ -106,3 +106,4 @@ fa/Wegweiser-25-3-Reel.mp4 | § 25 Abs. 3 (Abschiebungsverbot): 5 Dinge | Persis
 - fa | 2026-12-30 | Wegweiser-Ausbildung-Visum-Reel.mp4 | Ausbildungsvisum § 16a / § 17 AufenthG, cinematic HyperFrames (studio/hyperframes/ausb)
 - ku | 2026-12-30 | Kurdi-Ausbildung-Visum-Reel.mp4 | Ausbildungsvisum § 16a / § 17 AufenthG, cinematic HyperFrames (studio/hyperframes/ausb-ku)
 - ku | 2027-01-02 | Kurdi-Chancenkarte-Reel.mp4 | Chancenkarte § 20a AufenthG (Punkte, Sperrkonto, Folge-Chancenkarte), cinematic HyperFrames (studio/hyperframes/chance-ku)
+- fa | 2027-01-02 | Wegweiser-Chancenkarte-Reel.mp4 | Chancenkarte § 20a AufenthG (Punkte, Sperrkonto, Folge-Chancenkarte), cinematic HyperFrames (studio/hyperframes/chance-fa)
